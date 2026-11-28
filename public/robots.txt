@@ -1,6 +1,0 @@
-User-agent: *
-Disallow: /admin
-Disallow: /login
-Disallow: /pemilu/ballot
-Disallow: /pemilu/receipt
-Sitemap: /sitemap.xml

@@ -55,4 +55,20 @@ class SitemapController extends Controller
 
         return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
     }
+
+    public function robots(): Response
+    {
+        $sitemapUrl = route('sitemap');
+        $content = implode("\n", [
+            'User-agent: *',
+            'Disallow: /admin',
+            'Disallow: /login',
+            'Disallow: /pemilu/ballot',
+            'Disallow: /pemilu/receipt',
+            "Sitemap: {$sitemapUrl}",
+            '',
+        ]);
+
+        return response($content, 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
+    }
 }

@@ -51,6 +51,7 @@ Route::post('/kontak', [ContactController::class, 'store'])
     ->name('kontak.store');
 
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
+Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
 
 // Public E-Voting Routes (Token-Verified & Anonymous Ballot)
 Route::prefix('pemilu')->name('pemilu.')->group(function (): void {

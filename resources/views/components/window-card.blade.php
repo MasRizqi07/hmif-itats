@@ -8,6 +8,7 @@
     'fetchpriority' => null,
     'imgWidth' => 960,
     'imgHeight' => 600,
+    'sizes' => '(max-width: 767px) calc(100vw - 32px), 480px',
     'href' => null,
     'title' => null,
     'summary' => null,
@@ -21,6 +22,47 @@
     };
 
     $loadingAttr = $fetchpriority === 'high' ? 'eager' : 'lazy';
+
+    $webpSrcset = null;
+    $jpgSrcset = null;
+    $fallbackSrc = $image;
+
+    if ($image) {
+        $path = parse_url($image, PHP_URL_PATH) ?: $image;
+        $base = basename($path);
+        $stem = pathinfo($base, PATHINFO_FILENAME);
+
+        if (str_contains($path, '/image/') || str_starts_with($image, 'image/')) {
+            $webpCandidates = [];
+            foreach ([480, 960, 1400] as $width) {
+                $relWebp = "image/{$stem}-{$width}w.webp";
+                if (is_file(public_path($relWebp))) {
+                    $webpCandidates[] = asset($relWebp)." {$width}w";
+                }
+            }
+            if ($webpCandidates !== []) {
+                $webpSrcset = implode(', ', $webpCandidates);
+            }
+
+            $jpgCandidates = [];
+            foreach ([480, 960] as $width) {
+                $relJpg = "image/{$stem}-{$width}w.jpg";
+                if (is_file(public_path($relJpg))) {
+                    $jpgCandidates[] = asset($relJpg)." {$width}w";
+                }
+            }
+            if (is_file(public_path("image/{$stem}.jpg"))) {
+                $jpgCandidates[] = asset("image/{$stem}.jpg").' 1400w';
+            }
+            if ($jpgCandidates !== []) {
+                $jpgSrcset = implode(', ', $jpgCandidates);
+            }
+
+            if (is_file(public_path("image/{$stem}-960w.jpg"))) {
+                $fallbackSrc = asset("image/{$stem}-960w.jpg");
+            }
+        }
+    }
 @endphp
 
 <article {{ $attributes->merge(['class' => "rounded-[20px] border border-border bg-surface-raised shadow-card overflow-hidden transition-transform duration-200 {$tiltClasses}"]) }}>
@@ -40,16 +82,22 @@
 
     @if($image)
         <div class="{{ $aspect }} w-full overflow-hidden bg-bg-soft">
-            <img
-                src="{{ $image }}"
-                alt="{{ $alt }}"
-                width="{{ $imgWidth }}"
-                height="{{ $imgHeight }}"
-                loading="{{ $loadingAttr }}"
-                decoding="async"
-                @if($fetchpriority) fetchpriority="{{ $fetchpriority }}" @endif
-                class="h-full w-full object-cover"
-            >
+            <picture class="block h-full w-full">
+                @if($webpSrcset)
+                    <source type="image/webp" srcset="{{ $webpSrcset }}" sizes="{{ $sizes }}">
+                @endif
+                <img
+                    src="{{ $fallbackSrc }}"
+                    @if($jpgSrcset) srcset="{{ $jpgSrcset }}" sizes="{{ $sizes }}" @endif
+                    alt="{{ $alt }}"
+                    width="{{ $imgWidth }}"
+                    height="{{ $imgHeight }}"
+                    loading="{{ $loadingAttr }}"
+                    decoding="async"
+                    @if($fetchpriority) fetchpriority="{{ $fetchpriority }}" @endif
+                    class="h-full w-full object-cover"
+                >
+            </picture>
         </div>
     @endif
 

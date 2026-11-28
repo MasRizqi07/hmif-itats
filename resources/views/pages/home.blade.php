@@ -23,206 +23,274 @@
 </script>
 @endpush
 
-@section('content')
-    {{-- Hero Section --}}
-    <section class="relative overflow-hidden bg-band text-band-text">
-        <div class="absolute inset-0 bg-tech-grid opacity-80"></div>
-        <div class="absolute -top-32 right-0 h-96 w-96 rounded-full bg-primary/20 blur-3xl"></div>
-        <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
-            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-border bg-band/80 px-3.5 py-1.5 text-xs font-mono text-on-band">
-                        <span class="h-2 w-2 rounded-full bg-on-band"></span>
-                        @if($period)
-                            <span>PERIODE {{ $period->name }} &middot; {{ strtoupper($period->cabinet_name) }}</span>
-                        @else
-                            <span>HMIF ITATS SURABAYA</span>
-                        @endif
-                    </div>
+@php
+    $rawHeadline = trim((string) ($orgSettings['hero_headline'] ?? ''));
+    $rawHeadline = $rawHeadline !== '' ? $rawHeadline : 'Bertumbuh. Berjejaring. Berkarya.';
+    $headlineParts = preg_split('/\.\s+/', rtrim($rawHeadline, '.')) ?: [$rawHeadline];
+    $headlineLines = array_values(array_filter(array_map(
+        fn (string $part) => trim($part) !== '' ? trim($part).'.' : '',
+        array_slice($headlineParts, 0, 3)
+    )));
 
-                    <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12] text-band-text">
-                        {{ $orgSettings['hero_headline'] ?? 'Wadah Kolaborasi & Rekayasa Teknologi Mahasiswa Informatika ITATS' }}
+    $heroCardPrimary = $heroCards[0] ?? null;
+    $heroCardSecondary = $heroCards[1] ?? null;
+    $instagramUrl = ! empty($orgSettings['instagram_url'])
+        ? $orgSettings['instagram_url']
+        : 'https://www.instagram.com/hmif_itats/';
+@endphp
+
+@section('content')
+    <section class="bg-gradient-to-b from-bg to-bg-soft relative overflow-x-clip">
+        <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 lg:pt-14 pb-10 sm:pb-14 relative">
+            <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <div class="lg:col-span-6 space-y-5 sm:space-y-6">
+                    @if($period)
+                        <p class="font-editorial text-xl sm:text-2xl text-text-muted leading-snug">
+                            {{ $period->cabinet_name }} &middot; {{ $period->name }}
+                        </p>
+                    @endif
+
+                    <h1
+                        class="font-display font-extrabold text-text leading-[1.04] tracking-[-0.03em]"
+                        style="font-size: clamp(2.5rem, 1.5rem + 4.2vw, 4.75rem);"
+                    >
+                        @foreach($headlineLines as $index => $line)
+                            <span
+                                class="block hero-line"
+                                style="--reveal-delay: {{ $index * 80 }}ms;"
+                            >{{ $line }}</span>
+                        @endforeach
                     </h1>
 
-                    <p class="text-base sm:text-lg text-band-muted leading-relaxed max-w-2xl">
+                    <p class="text-base sm:text-lg text-text-muted leading-relaxed max-w-[52ch]">
                         {{ $orgSettings['hero_subtitle'] ?? 'Portal resmi program kerja, informasi kegiatan, arsip kepengurusan, dan layanan digital HMIF Institut Teknologi Adhi Tama Surabaya.' }}
                     </p>
 
-                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
-                        <a href="{{ route('proker.index') }}" class="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-on-primary shadow-card hover:bg-primary-hover transition">
-                            <span>Lihat Program Kerja</span>
-                            <span aria-hidden="true">&rarr;</span>
-                        </a>
-                        <a href="{{ route('kegiatan.index') }}" class="inline-flex items-center gap-2 rounded-xl border border-border bg-band/70 px-5 py-3 text-sm font-semibold text-band-text hover:border-on-band transition">
-                            Jelajahi Kegiatan
-                        </a>
-                    </div>
+                    <div class="flex flex-wrap items-center gap-3.5 pt-1">
+                        <x-button variant="primary" :href="route('kegiatan.index')">
+                            <span>Lihat kegiatan</span>
+                            <x-icon name="arrow-right" size="18" />
+                        </x-button>
 
-                    @if($openElection)
-                        <div class="rounded-xl border border-success bg-success-surface p-4 flex flex-wrap items-center justify-between gap-3">
-                            <div>
-                                <div class="text-xs font-mono uppercase tracking-wider text-success">Pemilu Sedang Berlangsung</div>
-                                <div class="text-sm font-semibold text-text">{{ $openElection->title }}</div>
+                        @if($oprecActivity)
+                            <x-button
+                                variant="secondary"
+                                :href="$oprecActivity->registration_url ?: route('kegiatan.show', $oprecActivity->slug)"
+                            >
+                                <span>Gabung HMIF</span>
+                            </x-button>
+                        @else
+                            <x-button variant="secondary" :href="route('proker.index')">
+                                <span>Lihat program kerja</span>
+                            </x-button>
+                        @endif
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 xl:pr-8">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+                        @if($heroCardPrimary)
+                            <div class="{{ $heroCardSecondary ? 'md:col-span-7 md:z-10' : 'md:col-span-10' }}">
+                                <x-window-card
+                                    :filename="$heroCardPrimary['filename']"
+                                    :date="$heroCardPrimary['date']"
+                                    :image="$heroCardPrimary['image']"
+                                    :alt="$heroCardPrimary['alt']"
+                                    :aspect="$heroCardPrimary['aspect']"
+                                    :img-width="$heroCardPrimary['imgWidth']"
+                                    :img-height="$heroCardPrimary['imgHeight']"
+                                    :tilt="$heroCardPrimary['tilt']"
+                                    :fetchpriority="$heroCardPrimary['fetchpriority']"
+                                    sizes="(max-width: 767px) calc(100vw - 32px), 340px"
+                                />
                             </div>
-                            <a href="{{ route('pemilu.index') }}" class="rounded-lg bg-primary px-4 py-2 text-xs font-bold text-on-primary hover:bg-primary-hover transition">
-                                Gunakan Hak Pilih &rarr;
-                            </a>
-                        </div>
-                    @endif
-                </div>
+                        @endif
 
-                <div class="lg:col-span-5">
-                    <div class="relative rounded-2xl border border-border bg-band/90 p-2.5 shadow-card">
-                        <img src="{{ asset('image/hmif-pmo.jpg') }}" alt="Pelatihan Manajemen Organisasi HMIF ITATS"
-                            class="w-full h-72 sm:h-88 object-cover rounded-xl">
-                        <div class="mt-3 px-2 pb-1 flex items-center justify-between text-xs font-mono text-band-muted">
-                            <span>HMIF // ITATS SURABAYA</span>
-                            <span>{{ $stats['divisions'] }} DIVISI AKTIF</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    {{-- Live Computed Metrics (Matches Database 1:1) --}}
-    <section class="border-b border-border bg-surface">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="border-l-2 border-link pl-4">
-                    <div class="font-mono text-xs uppercase text-text-muted">Divisi Aktif</div>
-                    <div class="font-display text-3xl font-extrabold text-text mt-1">{{ $stats['divisions'] }}</div>
-                </div>
-                <div class="border-l-2 border-accent pl-4">
-                    <div class="font-mono text-xs uppercase text-text-muted">Program Kerja</div>
-                    <div class="font-display text-3xl font-extrabold text-text mt-1">{{ $stats['programs'] }}</div>
-                </div>
-                <div class="border-l-2 border-success pl-4">
-                    <div class="font-mono text-xs uppercase text-text-muted">Proker Terlaksana</div>
-                    <div class="font-display text-3xl font-extrabold text-text mt-1">{{ $stats['completed_programs'] }}</div>
-                </div>
-                <div class="border-l-2 border-border-input pl-4">
-                    <div class="font-mono text-xs uppercase text-text-muted">Kegiatan Terdokumentasi</div>
-                    <div class="font-display text-3xl font-extrabold text-text mt-1">{{ $stats['activities'] }}</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    {{-- Divisions Overview --}}
-    <section class="py-16 bg-light-grid">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
-                <div>
-                    <div class="font-mono text-xs uppercase tracking-wider text-brand-600 font-semibold">Struktur Bidang Kerja</div>
-                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink-950 mt-1">Divisi HMIF ITATS</h2>
-                </div>
-                <a href="{{ route('divisi.index') }}" class="text-sm font-semibold text-brand-600 hover:text-brand-700">
-                    Lihat semua divisi &rarr;
-                </a>
-            </div>
-
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                @foreach($divisions as $division)
-                    <a href="{{ route('divisi.show', $division->slug) }}"
-                        class="group rounded-2xl border border-line bg-white p-6 hover:border-brand-500 hover:shadow-lg hover:shadow-slate-900/5 transition flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-3">
-                                <span class="font-mono text-xs font-semibold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-md">
-                                    {{ $division->code }}
-                                </span>
-                                <span class="font-mono text-xs text-ink-500">
-                                    {{ $division->work_programs_count }} Proker
-                                </span>
+                        @if($heroCardSecondary)
+                            <div class="hidden md:block md:col-span-5 md:mt-10">
+                                <x-window-card
+                                    :filename="$heroCardSecondary['filename']"
+                                    :date="$heroCardSecondary['date']"
+                                    :image="$heroCardSecondary['image']"
+                                    :alt="$heroCardSecondary['alt']"
+                                    :aspect="$heroCardSecondary['aspect']"
+                                    :img-width="$heroCardSecondary['imgWidth']"
+                                    :img-height="$heroCardSecondary['imgHeight']"
+                                    :tilt="$heroCardSecondary['tilt']"
+                                    sizes="240px"
+                                />
                             </div>
-                            <h3 class="font-display text-lg font-bold text-ink-950 group-hover:text-brand-600 transition">
-                                {{ $division->name }}
-                            </h3>
-                            <p class="mt-2 text-sm text-ink-500 leading-relaxed">
-                                {{ $division->short_description }}
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-line text-xs font-semibold text-ink-700 group-hover:text-brand-600">
-                            Detail bidang &rarr;
-                        </div>
-                    </a>
-                @endforeach
+                        @endif
+                    </div>
+                </div>
             </div>
+
+            <div
+                aria-hidden="true"
+                class="hidden xl:block pointer-events-none select-none absolute right-2 top-1/2 -translate-y-1/2 font-mono text-xs tracking-[0.22em] uppercase text-text-muted"
+                style="writing-mode: vertical-rl;"
+            >
+                Teknik Informatika
+            </div>
+        </div>
+
+        <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+            <x-stat-strip :stats="$statItems" />
         </div>
     </section>
 
-    {{-- Latest Activities & Announcements --}}
-    <section class="py-16 bg-white border-t border-line">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-12 gap-10">
-                <div class="lg:col-span-8">
-                    <div class="flex items-end justify-between mb-6">
-                        <div>
-                            <div class="font-mono text-xs uppercase tracking-wider text-link font-semibold">Dokumentasi Agenda</div>
-                            <h2 class="font-display text-2xl font-bold text-ink-950 mt-1">Kegiatan Terbaru</h2>
-                        </div>
-                        <a href="{{ route('kegiatan.index') }}" class="text-sm font-semibold text-brand-600 hover:text-brand-700">
-                            Semua kegiatan &rarr;
-                        </a>
-                    </div>
+    <x-ticker :slogan="$tickerSlogan" :items="$tickerAnnouncements" />
 
-                    <div class="grid sm:grid-cols-3 gap-5">
-                        @forelse($latestActivities as $activity)
-                            <article class="rounded-2xl border border-line bg-surface overflow-hidden flex flex-col hover:border-brand-500 transition">
-                                <img src="{{ $activity->cover_url }}" alt="{{ $activity->title }}" class="h-40 w-full object-cover">
-                                <div class="p-4 flex-1 flex flex-col">
-                                    <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-ink-500">
-                                        <span class="text-brand-700 font-semibold">{{ $activity->category }}</span>
-                                        <time datetime="{{ $activity->event_date->format('Y-m-d') }}">
-                                            {{ $activity->event_date->translatedFormat('d M Y') }}
-                                        </time>
-                                    </div>
-                                    <h3 class="mt-2 font-display text-base font-bold text-ink-950 line-clamp-2">
-                                        <a href="{{ route('kegiatan.show', $activity->slug) }}" class="hover:text-brand-600">
-                                            {{ $activity->title }}
-                                        </a>
-                                    </h3>
-                                    <p class="mt-2 text-xs text-ink-500 line-clamp-3 flex-1">{{ $activity->summary }}</p>
-                                </div>
-                            </article>
-                        @empty
-                            <p class="text-sm text-ink-500 col-span-3">Belum ada kegiatan yang dipublikasikan.</p>
-                        @endforelse
-                    </div>
-                </div>
-
+    <section class="py-16 lg:py-24 bg-bg">
+        <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-6 items-start">
                 <div class="lg:col-span-4">
-                    <div class="flex items-end justify-between mb-6">
-                        <div>
-                            <div class="font-mono text-xs uppercase tracking-wider text-brand-600 font-semibold">Informasi Resmi</div>
-                            <h2 class="font-display text-2xl font-bold text-ink-950 mt-1">Pengumuman</h2>
-                        </div>
-                        <a href="{{ route('pengumuman.index') }}" class="text-sm font-semibold text-brand-600 hover:text-brand-700">
-                            Arsip &rarr;
-                        </a>
-                    </div>
+                    <x-now-card
+                        :status="$nowCard['status']"
+                        :label="$nowCard['label']"
+                        :title="$nowCard['title']"
+                        :meta="$nowCard['meta']"
+                        :url="$nowCard['url']"
+                        :cta="$nowCard['cta']"
+                    />
+                </div>
 
-                    <div class="space-y-3.5">
-                        @forelse($latestAnnouncements as $announcement)
-                            <a href="{{ route('pengumuman.show', $announcement->slug) }}"
-                                class="block rounded-xl border border-line bg-surface p-4 hover:border-brand-500 hover:bg-white transition">
-                                <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-ink-500">
-                                    <span class="rounded bg-bg-soft px-2 py-0.5 text-text font-semibold">
-                                        {{ $announcement->category }}
-                                    </span>
-                                    <span>{{ optional($announcement->published_at)->translatedFormat('d M Y') }}</span>
-                                </div>
-                                <h3 class="mt-2 font-display text-sm font-bold text-ink-950 leading-snug">
-                                    {{ $announcement->title }}
-                                </h3>
-                                <p class="mt-1 text-xs text-ink-500 line-clamp-2">{{ $announcement->excerpt }}</p>
-                            </a>
-                        @empty
-                            <p class="text-sm text-ink-500">Belum ada pengumuman terbaru.</p>
-                        @endforelse
-                    </div>
+                <div class="lg:col-span-8">
+                    <x-bento-nav />
                 </div>
             </div>
+        </div>
+    </section>
+
+    <section aria-labelledby="home-activities-title" class="py-16 lg:py-24 border-t border-border bg-surface">
+        <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+            <x-section-header
+                id="home-activities-title"
+                title="Kegiatan terbaru"
+                action-label="Lihat semua"
+                :action-href="route('kegiatan.index')"
+                class="mb-8"
+            />
+
+            @if($latestActivities->isNotEmpty())
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    @foreach($latestActivities as $activity)
+                        @php
+                            $activityStatus = $activity->event_date->isFuture()
+                                ? 'upcoming'
+                                : ($activity->event_date->isToday() ? 'in_progress' : 'completed');
+                            $isWidescreen = $activity->cover_image === 'image/hmif-wisuda72.jpg';
+                        @endphp
+                        <div class="{{ $loop->index === 2 ? 'hidden lg:block' : '' }}">
+                            <x-window-card
+                                :filename="$activity->slug.'.jpg'"
+                                :date="$activity->event_date->translatedFormat('d M Y')"
+                                :image="$activity->cover_url"
+                                :alt="$activity->title"
+                                :aspect="$isWidescreen ? 'aspect-video' : 'aspect-[4/3]'"
+                                :img-width="960"
+                                :img-height="$isWidescreen ? 540 : 720"
+                                :href="route('kegiatan.show', $activity->slug)"
+                                :title="$activity->title"
+                                :summary="$activity->summary"
+                                sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1023px) 46vw, 380px"
+                                class="h-full"
+                            >
+                                <x-slot:badge>
+                                    <x-status-badge :status="$activityStatus" />
+                                </x-slot:badge>
+                            </x-window-card>
+                        </div>
+                    @endforeach
+                </div>
+            @else
+                <x-empty-state
+                    message="Belum ada kegiatan yang dipublikasikan. Lihat rencana program kerja kabinet."
+                    action-label="Lihat program kerja"
+                    :action-href="route('proker.index')"
+                />
+            @endif
+        </div>
+    </section>
+
+    <section aria-labelledby="home-divisions-title" class="py-16 lg:py-24 border-t border-border bg-bg">
+        <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+            <x-section-header
+                id="home-divisions-title"
+                title="Divisi"
+                action-label="Semua divisi"
+                :action-href="route('divisi.index')"
+                class="mb-6"
+            />
+
+            <div class="border-t border-border">
+                @forelse($divisions as $division)
+                    <x-division-item
+                        :name="$division->name"
+                        :description="$division->short_description"
+                        :href="route('divisi.show', $division->slug)"
+                        :count="$division->work_programs_count > 0 ? $division->work_programs_count.' program kerja' : null"
+                    />
+                @empty
+                    <x-empty-state
+                        message="Data divisi untuk periode ini belum ditambahkan."
+                        action-label="Tentang HMIF"
+                        :action-href="route('about')"
+                    />
+                @endforelse
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-band text-band-text border-t border-border-on-band py-14 sm:py-16">
+        <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            @if($oprecActivity)
+                <div class="space-y-2 max-w-[60ch]">
+                    <h2
+                        class="font-display font-bold text-band-text leading-[1.15] tracking-[-0.02em]"
+                        style="font-size: clamp(1.75rem, 1.1rem + 2.4vw, 2.5rem);"
+                    >
+                        Gabung HMIF
+                    </h2>
+                    <p class="text-base text-band-muted leading-relaxed">
+                        Pendaftaran terbuka untuk mahasiswa Teknik Informatika ITATS: {{ $oprecActivity->title }}.
+                    </p>
+                </div>
+
+                <div class="shrink-0">
+                    <x-button
+                        variant="primary"
+                        :href="$oprecActivity->registration_url ?: route('kegiatan.show', $oprecActivity->slug)"
+                    >
+                        <span>Gabung HMIF</span>
+                        <x-icon name="arrow-right" size="18" />
+                    </x-button>
+                </div>
+            @else
+                <div class="space-y-2 max-w-[60ch]">
+                    <h2
+                        class="font-display font-bold text-band-text leading-[1.15] tracking-[-0.02em]"
+                        style="font-size: clamp(1.75rem, 1.1rem + 2.4vw, 2.5rem);"
+                    >
+                        Ikuti kabar terbaru
+                    </h2>
+                    <p class="text-base text-band-muted leading-relaxed">
+                        Pantau agenda terbaru, dokumentasi kegiatan, dan informasi resmi HMIF ITATS melalui Instagram @hmif_itats.
+                    </p>
+                </div>
+
+                <div class="shrink-0">
+                    <x-button
+                        variant="primary"
+                        :href="$instagramUrl"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <span>Ikuti @hmif_itats</span>
+                        <x-icon name="arrow-up-right" size="18" />
+                    </x-button>
+                </div>
+            @endif
         </div>
     </section>
 @endsection

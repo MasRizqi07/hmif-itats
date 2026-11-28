@@ -20,7 +20,7 @@
     $colsClass = match ($visibleStats->count()) {
         1 => 'grid-cols-1',
         2 => 'grid-cols-2',
-        3 => 'grid-cols-2 lg:grid-cols-3',
+        3 => 'grid-cols-2 lg:grid-cols-3 [&>*:last-child]:col-span-2 lg:[&>*:last-child]:col-span-1',
         default => 'grid-cols-2 lg:grid-cols-4',
     };
 @endphp
