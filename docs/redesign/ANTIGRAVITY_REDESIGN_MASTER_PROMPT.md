@@ -170,7 +170,7 @@ Evidence: the data file path, the count table, the inconsistency list, and raw o
 
 **R1D-b (seed, after approval)**
 
-1. Create `Database\Seeders\OfficialDataSeeder`. `DatabaseSeeder` calls it in **every environment, production included**. It is **idempotent** (`updateOrCreate` keyed by slug; running it twice changes nothing). It creates only: period 2026/2027 "Kabinet Asakusa" (active), divisions, board members, advisors (name and position only), and work programs from the approved data file. No schema change. No invented members, positions, divisions, or programs.
+1. Create `Database\Seeders\OfficialDataSeeder`. `DatabaseSeeder` calls it in **every environment, production included**. It is **bootstrap-once**: it creates data **only when the `periods` table is empty** and otherwise does nothing (log a skip). It never overwrites, deletes-and-recreates, or resurrects anything an admin changed. The super admin is created only if no such user exists; an existing user's password is never reset (PRD AC-13.7). It creates only: period 2026/2027 "Kabinet Asakusa" (active), divisions, board members, advisors (name and position only), and work programs from the approved data file. No schema change. No invented members, positions, divisions, or programs.
 2. `DemoContentSeeder` stays **non-production only**. It must not create periods, divisions, board members, or work programs (official data owns those). It may create only sample activities, announcements, and an election, linked to the official period, and **every title must start with `[CONTOH]`** so a screenshot can never be mistaken for real content. Remove any real person's name from demo rows.
 3. There is **no archive period** until the owner supplies the live-site snapshot (PRD P2). Do not retype the 2025/2026 cabinet from the old site. The `/struktur` archive tab stays hidden when no archive period exists (PRD AC-4.3).
 4. Add tests: seeded counts equal the counts in the approved data file (AC-13.1); production seeding creates the official data and zero demo rows (AC-13.6); no NPM/NIP/phone/RAB pattern in any rendered public route (AC-13.3).
@@ -210,13 +210,37 @@ Evidence: raw `php artisan test`, `php artisan migrate:fresh --seed` output, a c
 
 ---
 
+## PHASE R2.1 — Production-state correctness and R2 gaps
+
+**Goal:** make `/` and the inner pages correct in the state that will actually ship (official data only, no activities, no announcements), close the evidence gaps from R2, and fix seeder semantics. See `DESIGN.md` section 8.5 and PRD AC-1.6 to AC-1.9, AC-2.5, AC-13.7.
+
+**Steps**
+
+1. **Production-state build.** Create a fresh database, seed with the production path (official data only, `APP_ENV=production`-equivalent with `ADMIN_SEED_*` set), serve, and review `/`, `/struktur`, `/divisi`, `/proker`. Implement the fallbacks in DESIGN 8.5 (now-card, hero photos, ticker, "Program kerja" section, closing band). Add a feature test for this state (200, no `[CONTOH]`, no bare empty card, "Kenali Kabinet Asakusa" present, program names present).
+2. **Hero headline = cabinet tagline** from `organization_settings` (report the key name; store the default via the official seeder), with the visually hidden `HMIF ITATS: ` prefix inside the `<h1>` and the one-line Indonesian subline from DESIGN 11. Test it.
+3. **Seeder semantics** per PRD AC-13.7. Add tests: edited member name survives a second `db:seed`; a deleted program does not reappear; an existing admin's password is not reset. If an **existing** test must change, stop and show the diff instead of changing it.
+4. **LCP.** R2 measured 3.4 s (target ≤ 2.5 s). Report the LCP element from the Lighthouse JSON, the render-blocking resources, and whether the hero animation or font loading delays it. Fix the cause (candidates: display-font preload, `fetchpriority`, `srcset`/`sizes` including 2× screens, animation starting hidden). Report before and after.
+5. **Measure on `/`, not on the styleguide:** touch-target size and gaps for every interactive element (≥ 44 px, ≥ 8 px), the first 25 tab stops with `document.activeElement`, visible focus, and the mobile drawer focus trap.
+
+**Evidence required**
+
+- Raw `php artisan test`, `vendor/bin/pint --test`, `npm run build`.
+- Screenshots of `/` in the **production-fresh** state at 360 px and 1280 px, light and dark (4 images), plus the same for `/struktur` at 360 light and 1280 dark. Compress each PNG (≤ 250 KB where possible) and report sizes.
+- Raw output of the three seeder-semantics tests.
+- Lighthouse before/after summary for `/` (mobile) including LCP and the LCP element.
+- The measurements from step 5.
+
+**Gate:** PRD AC-1.6 to AC-1.9, AC-2.5, AC-13.7 each VERIFIED / PARTIAL / UNVERIFIED with reason.
+
+---
+
 ## PHASE R3 — Inner pages
 
 **Goal:** `/about`, `/struktur`, `/divisi` (+ detail), `/proker`, `/kegiatan` (+ detail), `/pengumuman` (+ detail), `/kontak`, `/pemilu` (presentation only), plus bespoke 404 and 500 pages.
 
 **Steps**
 
-1. `/struktur`: branded banner per `DESIGN.md` 8.3 (navy `--band` gradient, Kabinet Asakusa logo on a light plate, cabinet name, period; **no group photo and no photo from another event** until the owner supplies a cabinet photo), core board, advisors if present in the approved data, per-division groups, period tabs (active/archive), empty states. **No NPM anywhere**, including HTML comments and `data-` attributes.
+1. `/struktur`: branded banner per `DESIGN.md` 8.3 (navy `--band` gradient, Kabinet Asakusa logo on a light plate, cabinet name, period; **no group photo and no photo from another event** until the owner supplies a cabinet photo), a separate section for the 5 Pelindung/Penasihat/Dosen Pembina (name and position only) above the core board, core board, per-division groups, period tabs (active/archive), empty states. **No NPM anywhere**, including HTML comments and `data-` attributes.
 2. `/kegiatan` and `/pengumuman`: lists and details per `DESIGN.md` 8.4 and PRD US-5, US-6. Dates come from database columns, formatted in Indonesian.
 3. `/kontak`: `x-form-field`, errors beside fields, focus moves to the first error, consistent action naming.
 4. `/pemilu`: restyle only. No logic, no route, no controller change. Closed state shows archive info and no form.
@@ -242,7 +266,7 @@ Evidence: raw `php artisan test`, `php artisan migrate:fresh --seed` output, a c
 
 **Steps**
 
-1. Run Lighthouse (mobile) via `npx` on `/`, `/struktur`, `/kegiatan`, `/pengumuman`, `/kontak`. Fix issues found **within the redesign's scope**. Do not chase scores by removing required content or accessibility features.
+1. Run Lighthouse (mobile) via `npx` on `/`, `/struktur`, `/kegiatan`, `/pengumuman`, `/kontak`. Fix issues found **within the redesign's scope**. `/` must reach LCP ≤ 2.5 s (PRD AC-2.5) if R2.1 did not already. Do not chase scores by removing required content or accessibility features.
 2. Keyboard pass on `/`: skip link first, tab order matches visual order, visible focus rings, mobile menu traps focus and closes on `Esc`, ticker pause works from keyboard. Fix what fails.
 3. Bundle budget: report gzip sizes of JS and CSS and font total; compare to PRD/DESIGN budgets.
 4. Image audit: no image above its display need; no 404 asset; every `<img>` has `alt` (decorative = empty) and dimensions.

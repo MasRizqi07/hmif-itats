@@ -1,6 +1,6 @@
 # PRD — Redesain Tampilan Website HMIF ITATS
 
-> Versi 1.2 · 28 November 2026 (v1.1: keputusan D1–D5 · v1.2: arsip, seeder resmi vs demo, avatar) · Pemilik produk: Kahim HMIF ITATS · Pelaksana: agen coding (Antigravity) di bawah pengawasan Kahim.
+> Versi 1.3 · 28 November 2026 (v1.1: keputusan D1–D5 · v1.2: arsip, seeder resmi vs demo, avatar · v1.3: keadaan produksi kosong, tagline kabinet, seeder sekali-jalan, target LCP) · Pemilik produk: Kahim HMIF ITATS · Pelaksana: agen coding (Antigravity) di bawah pengawasan Kahim.
 > Dokumen pendamping: `DESIGN.md` (visual) dan `ANTIGRAVITY_REDESIGN_MASTER_PROMPT.md` (eksekusi bertahap).
 
 ---
@@ -35,6 +35,9 @@ Redesain berjalan di repo lokal dan **tidak di-deploy** sebelum prasyarat tata k
 | D3 | **Halaman Merchandise:** disetujui dalam versi statis berbasis `config/merchandise.php`. Selama data belum diserahkan, rute memberi 404, tanpa menu, tanpa sitemap | Menunggu data item (nama, harga, foto, tautan pesan resmi) | Kahim + Divisi Dana dan Usaha |
 | D4 | **Aset resmi:** logo HMIF dan logo Kabinet Asakusa (JPG) sudah ada. Belum ada: SVG/PNG transparan, foto grup kabinet | Sebagian | Divisi Media |
 | D5 | **Palet:** diputuskan mengikuti logo resmi: navy + emas (Asakusa) + cerulean (HMIF). Magenta dibuang karena tidak ada di logo mana pun | **Selesai** | Kahim |
+| D6 | **Tagline kabinet:** "CONNECT. INNOVATE. EMPOWER." dipakai sebagai judul utama beranda (tiga baris). Nilainya disimpan di `organization_settings` sehingga bisa diganti tanpa mengubah kode | Diputuskan (default) | Kahim |
+| D7 | **Status 12 program kerja:** PDF tidak memuat status atau tanggal. Default semua `planned` tanpa tanggal; Kahim memperbaruinya lewat panel admin setelah tayang | Diputuskan (default) | Kahim |
+| D8 | **Program kerja lintas divisi:** skema mewajibkan satu divisi per program. Dipetakan ke divisi pengampu utama (Opsi A), kolaborator asli ditulis di deskripsi. Tabel pemetaan dikonfirmasi Kahim | Menunggu konfirmasi tabel | Kahim |
 
 ## 4. Prioritas
 
@@ -55,12 +58,17 @@ Setiap kriteria harus bisa dijadikan satu kasus uji. Kriteria yang tidak bisa di
 - **AC-1.3** Given tidak ada kegiatan mendatang tetapi ada pengumuman tersemat, Then kartu menampilkan pengumuman tersemat terbaru.
 - **AC-1.4** Given tidak ada satu pun dari tiga kondisi di atas, Then kartu menampilkan kegiatan selesai terakhir berlabel "Terakhir" dan tautan ke `/kegiatan`; teks "Belum ada kegiatan" tidak pernah tampil sendirian.
 - **AC-1.5** Dari `/`, halaman detail kegiatan terdekat bisa dicapai dalam ≤ 2 klik.
+- **AC-1.6** Given tidak ada pemilu, kegiatan, maupun pengumuman sama sekali (keadaan **produksi segar** setelah seeding resmi), When saya membuka `/`, Then `x-now-card` menampilkan ajakan "Kenali Kabinet Asakusa" (tautan ke `/struktur`) dan tautan Instagram resmi. Tidak ada kartu kosong, tidak ada teks "[CONTOH]", tidak ada "Belum ada kegiatan" sebagai satu-satunya isi.
+- **AC-1.7** Given keadaan AC-1.6, Then beranda tetap utuh: hero, strip statistik (hanya nilai > 0), ticker berisi slogan dan tagline, daftar divisi dari database, dan seksi **Program kerja** (dari `work_programs`) menggantikan "Kegiatan terbaru".
+- **AC-1.8** Given tidak ada kegiatan berfoto sampul, Then kartu jendela hero memakai set foto dokumentasi statis di `public/image/` dengan keterangan berupa **nama berkas saja** (tanpa judul kegiatan atau tanggal karangan).
+- **AC-1.9** Given keadaan produksi segar dan keadaan demo lokal, Then keduanya diverifikasi terpisah (tes + tangkapan layar); verifikasi hanya pada data demo tidak dianggap cukup.
 
 ### US-2 — Pengunjung HP mendapat pengalaman cepat dan rapi
 - **AC-2.1** Given viewport 360×800, When `/` dimuat, Then `document.documentElement.scrollWidth <= window.innerWidth`.
 - **AC-2.2** Given viewport 360px, Then semua elemen interaktif punya area sentuh ≥ 44×44px dan jarak antar-target ≥ 8px.
 - **AC-2.3** Gambar LCP di `/` berukuran ≤ 180 KB dan memiliki `fetchpriority="high"`; gambar lain di bawah lipatan `loading="lazy"`.
 - **AC-2.4** CLS pada `/` < 0,1.
+- **AC-2.5** Pada Lighthouse mobile untuk `/`, LCP ≤ 2,5 s dan Performance ≥ 90 (R2 mengukur LCP 3,4 s dan Performance 92; target LCP dikerjakan di R2.1/R4).
 
 ### US-3 — Pengunjung memilih tema terang atau gelap
 - **AC-3.1** Given perangkat memakai `prefers-color-scheme: dark` dan belum ada pilihan tersimpan, When halaman dimuat, Then atribut `data-theme="dark"` sudah terpasang sebelum render pertama (tanpa kedipan terang).
@@ -74,6 +82,7 @@ Setiap kriteria harus bisa dijadikan satu kasus uji. Kriteria yang tidak bisa di
 - **AC-4.3** Given ada periode arsip dan parameter `?periode=` berisi periode itu, Then yang tampil adalah periode itu dengan penanda "Arsip". Given tidak ada periode arsip, Then tab arsip tidak tampil.
 - **AC-4.4** Given sebuah divisi tanpa anggota, Then tampil `x-empty-state` "Anggota divisi ini belum ditambahkan." tanpa mengosongkan seksi.
 - **AC-4.5** Given foto anggota tidak ada, Then avatar bawaan sadar-tema tampil utuh (tidak terpotong, tidak menyilaukan di tema gelap) dan tidak ada permintaan gambar 404.
+- **AC-4.6** Given 5 Pelindung/Penasihat/Dosen Pembina di database (`is_core = false`, tanpa divisi), When saya membuka `/struktur`, Then mereka tampil di seksi tersendiri di atas BPH dengan nama dan jabatan saja (tanpa NIP, telepon, atau email).
 
 ### US-5 — Pengunjung menjelajahi kegiatan
 - **AC-5.1** Given kegiatan terbit, When saya membuka `/kegiatan`, Then daftar berurut `event_date` menurun dan tanggal tampil format Indonesia ("28 November 2025") dari kolom database.
@@ -119,12 +128,13 @@ Setiap kriteria harus bisa dijadikan satu kasus uji. Kriteria yang tidak bisa di
 - **AC-12.3** Tidak ada keranjang, checkout, pembayaran, atau tabel baru; tautan pesan hanya ke kanal resmi yang disetujui Kahim (bukan nomor pribadi pengurus).
 
 ### US-13 — Data resmi Kabinet Asakusa tampil benar dan aman
-- **AC-13.1** Given berkas `docs/redesign/data/kabinet-asakusa-2026-2027.md` yang disetujui Kahim, When `OfficialDataSeeder` dijalankan (ia dipanggil `DatabaseSeeder` di **semua** environment termasuk production, bersifat idempoten), Then jumlah BPH, divisi, anggota per divisi, pimpinan/pembina, dan program kerja di database sama persis dengan berkas itu (tes membandingkan hitungan).
+- **AC-13.1** Given berkas `docs/redesign/data/kabinet-asakusa-2026-2027.md` yang disetujui Kahim, When `OfficialDataSeeder` dijalankan (ia dipanggil `DatabaseSeeder` di **semua** environment termasuk production dan bersifat **bootstrap-sekali**: hanya membuat data bila tabel `periods` masih kosong), Then jumlah BPH, divisi, anggota per divisi, pimpinan/pembina, dan program kerja di database sama persis dengan berkas itu (tes membandingkan hitungan).
 - **AC-13.2** Periode 2026/2027 "Kabinet Asakusa" berstatus aktif. Periode arsip hanya ada bila datanya berasal dari snapshot situs live yang disetujui (prasyarat P2); sebelum itu tidak ada periode arsip dan tidak ada data karangan sebagai pengganti.
 - **AC-13.3** Tidak ada NPM, NIP, nomor telepon/WhatsApp, atau nominal RAB di berkas yang dilacak Git (`git grep` kosong), di seeder, dan di HTML semua rute publik.
 - **AC-13.4** PDF sumber tidak dilacak Git: `git ls-files docs/redesign/source` kosong dan `.gitignore` memuat `docs/redesign/source/` dan `docs/redesign/reference/`.
 - **AC-13.5** Tidak ada anggota, jabatan, divisi, atau program kerja yang tidak ada di PDF resmi (tidak ada data karangan).
 - **AC-13.6** `DemoContentSeeder` hanya berjalan di non-production, hanya membuat kegiatan, pengumuman, dan pemilu contoh (bukan periode, divisi, pengurus, atau proker), dan **semua judulnya berawalan "[CONTOH]"**. Ada tes yang membuktikan seeding production tidak menyentuh data contoh.
+- **AC-13.7** Seeder tidak boleh menimpa kerja admin. Given admin mengubah nama pengurus lalu `db:seed` dijalankan lagi di production, Then nama hasil suntingan bertahan. Given admin menghapus sebuah program kerja lalu seeder dijalankan lagi, Then program itu tidak muncul kembali. Given akun super admin sudah ada, Then seeder tidak mereset kata sandinya.
 
 ## 6. Di luar cakupan (eksplisit)
 
@@ -173,3 +183,6 @@ Deskripsi bukan bukti. Setiap baris hanya dicentang bila ada bukti mentah di lap
 | Agen membangun berlebihan | Repo membengkak, sulit dirawat | Out of scope mengikat; tangga YAGNI; dependensi dibatasi |
 | Data live belum dimigrasi ke database baru | Situs baru tampak kosong | Jangan deploy sebelum P2; seksi memakai keadaan kosong yang berguna |
 | Nama/foto pengurus tayang sebelum Sertijab sah | Masalah legitimasi | Keputusan D2 |
+| `db:seed` dijalankan ulang saat deploy dan menimpa suntingan admin atau mereset kata sandi | Data resmi dan akses admin rusak diam-diam | Seeder bootstrap-sekali (AC-13.7); jangan memanggil `db:seed` di skrip deploy |
+| Produksi segar tampak kosong (belum ada kegiatan/pengumuman) | Kesan pertama buruk walau kode benar | AC-1.6 sampai AC-1.9; isi kegiatan penting lewat panel admin sebelum tayang |
+| Riwayat Git publik memuat data pribadi | Kebocoran permanen | Pemindaian riwayat sebelum dan sesudah push; berhenti dan lapor bila ada temuan |

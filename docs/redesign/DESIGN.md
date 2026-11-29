@@ -1,6 +1,6 @@
 # DESIGN.md — Redesign Website HMIF ITATS
 
-> Versi 1.2 · 28 November 2026 (v1.1: palet logo asli · v1.2: perbaikan setelah review R1: avatar, token pita, kontras terukur) · Stack target: Laravel 12 + Blade + Tailwind CSS v4 + Vite (sudah ada di repo).
+> Versi 1.3 · 28 November 2026 (v1.1: palet logo asli · v1.2: avatar, token pita, kontras terukur · v1.3: tagline kabinet sebagai judul hero, dua keadaan data, seksi pembina) · Stack target: Laravel 12 + Blade + Tailwind CSS v4 + Vite (sudah ada di repo).
 > Dokumen ini adalah **sumber kebenaran visual**. Kalau ada konflik dengan view yang sudah ada, dokumen ini menang. Kalau ada konflik dengan `PRD.md`, PRD menang untuk *apa yang dibangun*, dokumen ini menang untuk *bagaimana tampilannya*.
 
 ---
@@ -277,9 +277,9 @@ Halaman galeri komponen `/_styleguide` **hanya terdaftar saat `APP_ENV=local`** 
 │  │ (logo) HMIF ITATS   Beranda Tentang Struktur Proker Kegiatan ... ◐ [Kontak HMIF] │ ← pil melayang
 │  ╰──────────────────────────────────────────────────────────────────╯  │
 │                                                                        │
-│  Bertumbuh.                                ┌─ wisuda-ke-73.jpg  ● ● ● ┐ │
-│  Berjejaring.                              │        [foto asli]       │ │
-│  Berkarya.                                 └──────────────────────────┘ │
+│  Connect.                                  ┌─ wisuda-ke-73.jpg  ● ● ● ┐ │
+│  Innovate.                                 │        [foto asli]       │ │
+│  Empower.                                  └──────────────────────────┘ │
 │                                                 ┌─ icc-2026.jpg ● ● ● ┐ │
 │  Kabinet Asakusa · 2026/2027  (serif italic)    │     [foto asli]     │ │
 │  [Lihat kegiatan]  [Gabung HMIF]                └─────────────────────┘ │
@@ -314,9 +314,9 @@ Footer
 ╭──────────────────────────╮
 │ (logo) HMIF ITATS  ◐  ☰  │
 ╰──────────────────────────╯
-Bertumbuh.
-Berjejaring.
-Berkarya.
+Connect.
+Innovate.
+Empower.
 Kabinet Asakusa · 2026/2027
 [Lihat kegiatan] [Gabung HMIF]
 ┌─ wisuda-ke-73.jpg ●●● ┐   ← satu kartu jendela, tanpa miring
@@ -336,11 +336,28 @@ Footer
 
 ### 8.3 Struktur Organisasi
 
-**Banner bermerek, bukan foto grup.** Selama belum ada foto kabinet bersama, header halaman memakai gradien navy (`--band`) lebar penuh dengan logo Kabinet Asakusa di atas pelat terang (logo JPG berlatar putih tidak boleh ditaruh telanjang di atas navy), nama kabinet (Fraunces italic) dan periode. Gaya editorial HMTC dipertahankan lewat tipografi besar dan teks vertikal, bukan lewat foto. Bila foto kabinet resmi diserahkan, banner boleh diganti foto dengan overlay yang lolos kontras 4,5:1 untuk teks di atasnya (gambar OG dan LCP ikut aturan bagian 10). Di bawahnya: Pengurus inti (BPH), pimpinan/pembina bila ada di data resmi, lalu tiap divisi: judul, deskripsi, koordinator, anggota. Pemilih periode (aktif / arsip) berupa tab dengan `aria-selected`; **tab arsip hanya tampil bila ada periode arsip** (arsip berasal dari snapshot situs live yang disetujui, bukan dari PDF kabinet baru). Divisi tanpa anggota memakai `x-empty-state`. Jumlah divisi **tidak dipatok**: periode 2026/2027 dan arsip 2025/2026 punya jumlah divisi berbeda, semuanya dari database.
+**Banner bermerek, bukan foto grup.** Selama belum ada foto kabinet bersama, header halaman memakai gradien navy (`--band`) lebar penuh dengan logo Kabinet Asakusa di atas pelat terang (logo JPG berlatar putih tidak boleh ditaruh telanjang di atas navy), nama kabinet (Fraunces italic) dan periode. Gaya editorial HMTC dipertahankan lewat tipografi besar dan teks vertikal, bukan lewat foto. Bila foto kabinet resmi diserahkan, banner boleh diganti foto dengan overlay yang lolos kontras 4,5:1 untuk teks di atasnya (gambar OG dan LCP ikut aturan bagian 10). Di bawahnya: Pengurus inti (BPH), seksi tersendiri untuk Pelindung, Penasihat, dan Dosen Pembina (nama dan jabatan saja) di atas BPH, lalu tiap divisi: judul, deskripsi, koordinator, anggota. Pemilih periode (aktif / arsip) berupa tab dengan `aria-selected`; **tab arsip hanya tampil bila ada periode arsip** (arsip berasal dari snapshot situs live yang disetujui, bukan dari PDF kabinet baru). Divisi tanpa anggota memakai `x-empty-state`. Jumlah divisi **tidak dipatok**: periode 2026/2027 dan arsip 2025/2026 punya jumlah divisi berbeda, semuanya dari database.
 
 ### 8.4 Kegiatan / Pengumuman
 
 Daftar: `x-window-card` bergrid 1/2/3 kolom, urut `event_date` menurun, ada `x-status-badge`. Detail: foto utama, judul `h1`, metadata (tanggal asli dari database, lokasi, kategori), isi dengan lebar baca 68ch, tombol pendaftaran jika `registration_url` ada.
+
+## 8.5 Dua keadaan data (wajib dirancang dan diverifikasi keduanya)
+
+Produksi segar setelah seeding resmi **tidak punya kegiatan, pengumuman, atau pemilu**; data demo lokal punya. Beranda yang hanya bagus di keadaan demo adalah beranda yang gagal di hari tayang.
+
+| Elemen | Keadaan kaya (ada kegiatan/pengumuman) | Produksi segar (hanya data resmi kabinet) |
+|---|---|---|
+| Kartu jendela hero | Sampul 1–2 kegiatan terbaru | Set foto dokumentasi statis di `public/image/`; keterangan = nama berkas saja |
+| `x-now-card` | Prioritas pemilu → kegiatan mendatang → pengumuman tersemat → kegiatan terakhir | "Kenali Kabinet Asakusa" (→ `/struktur`) + tautan Instagram resmi |
+| `x-ticker` | Slogan + 5 judul pengumuman terbaru | Tagline + nama kabinet + periode (tanpa judul karangan) |
+| Strip statistik | Nilai > 0 saja | Divisi, pengurus, program kerja, periode (nilai > 0 saja; "kegiatan selesai" tersembunyi) |
+| Seksi kedua | "Kegiatan terbaru" (kartu jendela) | "Program kerja" (3 teratas dari `work_programs`, tautan ke `/proker`) |
+| Pita penutup | "Gabung HMIF" hanya bila ada kegiatan oprec mendatang; selain itu "Ikuti kabar terbaru" | "Ikuti kabar terbaru" → Instagram |
+
+Aturan: tidak ada seksi yang tampil sebagai kotak kosong. Seksi tanpa isi disembunyikan atau digantikan sesuai tabel. Tidak ada teks "[CONTOH]" di produksi.
+
+---
 
 ---
 
@@ -361,6 +378,7 @@ Prinsip: gerak yang tidak dipicu pengguna dipakai **sangat sedikit**.
 - Hero memakai foto dokumentasi **asli** dari `public/image/` (mis. wisuda, ICC, baksos, PMO). Jangan foto stok, jangan gambar buatan AI.
 - Format WebP + cadangan JPEG, `srcset` 480/960/1600w, `loading="lazy"` kecuali gambar LCP (diberi `fetchpriority="high"`). Gambar LCP ≤ 180 KB.
 - Setiap gambar punya `width`/`height` atau `aspect-ratio` (CLS < 0.1) dan `alt` deskriptif. Foto dekoratif memakai `alt=""`.
+- Foto hero statis (dipakai bila tidak ada kegiatan berfoto): diambil dari dokumentasi HMIF yang sudah ada di `public/image/`, dengan varian WebP responsif; keterangan kartu jendela hanya nama berkas. `sizes`/`srcset` harus mencakup layar 2× agar tidak buram.
 - Gambar OG bawaan 1200×630 (logo + nama + slogan) untuk pratinjau tautan di WhatsApp/Instagram.
 - Logo: file yang ada berformat JPG berlatar putih. Di kedua tema logo ditaruh di atas **pelat terang** (radius 20px). Aset resmi yang diminta dari pengurus: SVG atau PNG transparan untuk logo HMIF dan Kabinet Asakusa. `Logo-Icon-Kabinet-Asakusa.jpg` (±2 MB, lembar sistem logo) **bukan aset web**: jangan taruh di `public/`; buat turunan ≤150 KB hanya bila dibutuhkan.
 - Data pribadi: dilarang tampil di halaman publik, HTML, komentar, atau atribut `data-`: NPM, NIP, nomor telepon/WhatsApp pribadi, alamat email pribadi, dan nominal RAB.
@@ -371,7 +389,7 @@ Prinsip: gerak yang tidak dipicu pengguna dipakai **sangat sedikit**.
 ## 11. Suara dan salinan
 
 - Bahasa Indonesia, sentence case, kalimat aktif, hindari slogan kosong.
-- Hero: judul tiga baris dari slogan yang sudah ada ("Bertumbuh. Berjejaring. Berkarya."). Dapat diubah lewat `organization_settings`.
+- Hero: judul tiga baris = **tagline resmi Kabinet Asakusa** "Connect. Innovate. Empower." (sumber: `organization_settings`, dapat diganti tanpa mengubah kode). `<h1>` memuat awalan tersembunyi untuk pembaca layar dan mesin pencari: `HMIF ITATS: `. Tepat di bawahnya satu kalimat Indonesia sebagai penjelas: "Himpunan Mahasiswa Informatika ITATS: tempat bertumbuh, berjejaring, dan berkarya." Slogan lama "Bertumbuh. Berjejaring. Berkarya." tidak lagi menjadi judul.
 - CTA menyebut hasilnya: "Lihat kegiatan", "Gabung HMIF", "Kirim pesan". Nama aksi konsisten sepanjang alur (tombol "Kirim pesan" → pesan sukses "Pesan terkirim").
 - Galat menjelaskan apa yang salah dan cara memperbaikinya, tanpa permintaan maaf berlebihan.
 - Keadaan kosong = ajakan bertindak, bukan suasana. Contoh: "Belum ada kegiatan terjadwal. Lihat kegiatan sebelumnya." + tautan.
@@ -415,6 +433,7 @@ Setiap butir harus punya bukti mentah di laporan fase (lihat `ANTIGRAVITY_REDESI
 - [ ] Dua tema benar-benar ditoggle dan di-screenshot di 360, 768, 1280px (6 gambar per halaman utama), bukan disimpulkan dari satu tema.
 - [ ] Tidak ada kedipan tema saat muat ulang; pilihan tema bertahan setelah reload.
 - [ ] Tidak ada scroll horizontal di 360px (`document.documentElement.scrollWidth <= window.innerWidth`).
+- [ ] **Dua keadaan data:** `/` dan halaman dalam diverifikasi pada data demo lokal **dan** pada produksi segar (seeding resmi saja); keduanya punya tes dan tangkapan layar.
 - [ ] Reduced-motion: ticker statis, animasi hero hilang.
 - [ ] Navigasi keyboard penuh di beranda: urutan fokus benar, menu mobile terkunci fokus, `Esc` menutup.
 - [ ] Lighthouse mobile pada `/`: Performance ≥ 85, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 95, CLS < 0.1. Bila Lighthouse tidak bisa dijalankan di environment agent, status = **UNVERIFIED**, bukan "lulus".
