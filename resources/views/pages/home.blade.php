@@ -25,7 +25,7 @@
 
 @php
     $rawHeadline = trim((string) ($orgSettings['hero_headline'] ?? ''));
-    $rawHeadline = $rawHeadline !== '' ? $rawHeadline : 'Bertumbuh. Berjejaring. Berkarya.';
+    $rawHeadline = $rawHeadline !== '' ? $rawHeadline : 'Connect. Innovate. Empower.';
     $headlineParts = preg_split('/\.\s+/', rtrim($rawHeadline, '.')) ?: [$rawHeadline];
     $headlineLines = array_values(array_filter(array_map(
         fn (string $part) => trim($part) !== '' ? trim($part).'.' : '',
@@ -37,7 +37,40 @@
     $instagramUrl = ! empty($orgSettings['instagram_url'])
         ? $orgSettings['instagram_url']
         : 'https://www.instagram.com/hmif_itats/';
+
+    $lcpPreloadSrcset = null;
+    $lcpPreloadHref = null;
+    if (! empty($heroCardPrimary['image'])) {
+        $lcpPath = parse_url((string) $heroCardPrimary['image'], PHP_URL_PATH) ?: (string) $heroCardPrimary['image'];
+        $lcpStem = pathinfo(basename($lcpPath), PATHINFO_FILENAME);
+        $webpSet = [];
+        foreach ([480, 720, 960, 1400] as $width) {
+            if (is_file(public_path("image/{$lcpStem}-{$width}w.webp"))) {
+                $webpSet[] = asset("image/{$lcpStem}-{$width}w.webp")." {$width}w";
+            }
+        }
+        if ($webpSet !== []) {
+            $lcpPreloadSrcset = implode(', ', $webpSet);
+            $lcpPreloadHref = is_file(public_path("image/{$lcpStem}-720w.webp"))
+                ? asset("image/{$lcpStem}-720w.webp")
+                : asset("image/{$lcpStem}-960w.webp");
+        } else {
+            $lcpPreloadHref = (string) $heroCardPrimary['image'];
+        }
+    }
 @endphp
+
+@if($lcpPreloadHref)
+    @push('head_preload')
+        <link
+            rel="preload"
+            as="image"
+            href="{{ $lcpPreloadHref }}"
+            @if($lcpPreloadSrcset) imagesrcset="{{ $lcpPreloadSrcset }}" imagesizes="(max-width: 767px) calc(100vw - 32px), 340px" @endif
+            fetchpriority="high"
+        >
+    @endpush
+@endif
 
 @section('content')
     <section class="bg-gradient-to-b from-bg to-bg-soft relative overflow-x-clip">
@@ -54,6 +87,7 @@
                         class="font-display font-extrabold text-text leading-[1.04] tracking-[-0.03em]"
                         style="font-size: clamp(2.5rem, 1.5rem + 4.2vw, 4.75rem);"
                     >
+                        <span class="sr-only">HMIF ITATS: </span>
                         @foreach($headlineLines as $index => $line)
                             <span
                                 class="block hero-line"
@@ -63,7 +97,7 @@
                     </h1>
 
                     <p class="text-base sm:text-lg text-text-muted leading-relaxed max-w-[52ch]">
-                        {{ $orgSettings['hero_subtitle'] ?? 'Portal resmi program kerja, informasi kegiatan, arsip kepengurusan, dan layanan digital HMIF Institut Teknologi Adhi Tama Surabaya.' }}
+                        {{ ! empty($orgSettings['hero_subtitle']) ? $orgSettings['hero_subtitle'] : 'Himpunan Mahasiswa Informatika ITATS: tempat bertumbuh, berjejaring, dan berkarya.' }}
                     </p>
 
                     <div class="flex flex-wrap items-center gap-3.5 pt-1">
@@ -139,7 +173,7 @@
         </div>
     </section>
 
-    <x-ticker :slogan="$tickerSlogan" :items="$tickerAnnouncements" />
+    <x-ticker :slogan="$tickerSlogan" :items="$tickerItems" />
 
     <section class="py-16 lg:py-24 bg-bg">
         <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
@@ -152,6 +186,8 @@
                         :meta="$nowCard['meta']"
                         :url="$nowCard['url']"
                         :cta="$nowCard['cta']"
+                        :secondary-url="$nowCard['secondary_url'] ?? null"
+                        :secondary-cta="$nowCard['secondary_cta'] ?? null"
                     />
                 </div>
 
@@ -162,17 +198,17 @@
         </div>
     </section>
 
-    <section aria-labelledby="home-activities-title" class="py-16 lg:py-24 border-t border-border bg-surface">
+    <section aria-labelledby="{{ $latestActivities->isNotEmpty() ? 'home-activities-title' : 'home-programs-title' }}" class="py-16 lg:py-24 border-t border-border bg-surface">
         <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-            <x-section-header
-                id="home-activities-title"
-                title="Kegiatan terbaru"
-                action-label="Lihat semua"
-                :action-href="route('kegiatan.index')"
-                class="mb-8"
-            />
-
             @if($latestActivities->isNotEmpty())
+                <x-section-header
+                    id="home-activities-title"
+                    title="Kegiatan terbaru"
+                    action-label="Lihat semua"
+                    :action-href="route('kegiatan.index')"
+                    class="mb-8"
+                />
+
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     @foreach($latestActivities as $activity)
                         @php
@@ -203,7 +239,61 @@
                         </div>
                     @endforeach
                 </div>
+            @elseif($featuredPrograms->isNotEmpty())
+                <x-section-header
+                    id="home-programs-title"
+                    title="Program kerja"
+                    action-label="Lihat semua"
+                    :action-href="route('proker.index')"
+                    class="mb-8"
+                />
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    @foreach($featuredPrograms as $program)
+                        <article class="rounded-[20px] border border-border bg-surface-raised p-6 shadow-card flex flex-col justify-between gap-4">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    @if($program->division)
+                                        <span class="font-mono text-xs font-medium text-text-muted">
+                                            {{ $program->division->code }} &middot; {{ $program->division->slug }}
+                                        </span>
+                                    @endif
+                                    <x-status-badge :status="$program->status" :label="$program->statusLabel()" />
+                                </div>
+
+                                <h3 class="font-display text-lg font-semibold leading-snug text-text">
+                                    {{ $program->title }}
+                                </h3>
+
+                                @if($program->description)
+                                    <p class="text-sm text-text-muted leading-relaxed line-clamp-3">
+                                        {{ $program->description }}
+                                    </p>
+                                @endif
+                            </div>
+
+                            <div class="pt-1">
+                                <a
+                                    href="{{ $program->division ? route('divisi.show', $program->division->slug) : route('proker.index') }}"
+                                    aria-label="{{ $program->division ? 'Lihat divisi '.$program->division->code.' untuk '.$program->title : 'Lihat program kerja '.$program->title }}"
+                                    class="min-h-11 min-w-11 inline-flex items-center gap-1.5 text-sm font-semibold text-link hover:underline"
+                                >
+                                    <span>{{ $program->division ? 'Divisi '.strtoupper($program->division->slug) : 'Lihat program kerja' }}</span>
+                                    <x-icon name="arrow-right" size="16" />
+                                </a>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
             @else
+                <x-section-header
+                    id="home-programs-title"
+                    title="Program kerja"
+                    action-label="Lihat semua"
+                    :action-href="route('proker.index')"
+                    class="mb-8"
+                />
+
                 <x-empty-state
                     message="Belum ada kegiatan yang dipublikasikan. Lihat rencana program kerja kabinet."
                     action-label="Lihat program kerja"

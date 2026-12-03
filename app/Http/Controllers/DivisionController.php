@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Division;
+use App\Models\OrganizationSetting;
 use App\Models\Period;
 use Illuminate\View\View;
 
@@ -34,6 +35,10 @@ class DivisionController extends Controller
             ])
             ->firstOrFail();
 
-        return view('pages.divisi.show', compact('period', 'division'));
+        $rawTaglines = OrganizationSetting::getValue('division_taglines', '{}');
+        $decodedTaglines = json_decode((string) $rawTaglines, true);
+        $divisionTagline = is_array($decodedTaglines) ? ($decodedTaglines[$division->slug] ?? null) : null;
+
+        return view('pages.divisi.show', compact('period', 'division', 'divisionTagline'));
     }
 }

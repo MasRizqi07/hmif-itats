@@ -9,6 +9,9 @@
             <a href="{{ route('divisi.index') }}" class="text-xs font-mono text-on-band hover:underline">&larr; Semua Divisi</a>
             <div class="mt-3 font-mono text-xs text-band-muted">{{ $division->code }}</div>
             <h1 class="mt-1 font-display text-3xl sm:text-4xl font-extrabold">{{ $division->name }}</h1>
+            @if(! empty($divisionTagline))
+                <p class="mt-2 font-editorial text-lg sm:text-xl text-on-band">{{ $divisionTagline }}</p>
+            @endif
             <p class="mt-3 text-band-muted max-w-2xl">{{ $division->description ?? $division->short_description }}</p>
         </div>
     </section>

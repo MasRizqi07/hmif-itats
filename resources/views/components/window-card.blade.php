@@ -34,7 +34,7 @@
 
         if (str_contains($path, '/image/') || str_starts_with($image, 'image/')) {
             $webpCandidates = [];
-            foreach ([480, 960, 1400] as $width) {
+            foreach ([480, 720, 960, 1400] as $width) {
                 $relWebp = "image/{$stem}-{$width}w.webp";
                 if (is_file(public_path($relWebp))) {
                     $webpCandidates[] = asset($relWebp)." {$width}w";
@@ -93,7 +93,7 @@
                     width="{{ $imgWidth }}"
                     height="{{ $imgHeight }}"
                     loading="{{ $loadingAttr }}"
-                    decoding="async"
+                    decoding="{{ $fetchpriority === 'high' ? 'sync' : 'async' }}"
                     @if($fetchpriority) fetchpriority="{{ $fetchpriority }}" @endif
                     class="h-full w-full object-cover"
                 >

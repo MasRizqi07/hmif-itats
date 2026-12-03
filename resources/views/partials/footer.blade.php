@@ -22,14 +22,19 @@
             <div class="lg:col-span-5 space-y-4">
                 <div class="flex items-center gap-3">
                     <span class="inline-flex h-12 w-12 items-center justify-center rounded-[12px] bg-plate p-1.5 border border-border-on-band shrink-0">
-                        <img
-                            src="{{ asset('image/icon-hmif.jpg') }}"
-                            alt="Logo HMIF ITATS"
-                            width="40"
-                            height="40"
-                            loading="lazy"
-                            class="h-9 w-9 rounded-md object-contain"
-                        >
+                        <picture>
+                            @if(is_file(public_path('image/icon-hmif-96w.webp')))
+                                <source type="image/webp" srcset="{{ asset('image/icon-hmif-96w.webp') }}">
+                            @endif
+                            <img
+                                src="{{ asset('image/icon-hmif.jpg') }}"
+                                alt="Logo HMIF ITATS"
+                                width="40"
+                                height="40"
+                                loading="lazy"
+                                class="h-9 w-9 rounded-md object-contain"
+                            >
+                        </picture>
                     </span>
                     <div>
                         <div class="font-display text-lg font-bold text-band-text">
@@ -66,15 +71,15 @@
                 <h2 class="font-display text-sm font-semibold text-band-text mb-3">
                     Navigasi portal
                 </h2>
-                <ul class="space-y-1 text-sm">
-                    <li><a href="{{ route('about') }}" class="min-h-11 inline-flex items-center text-band-muted hover:text-band-text hover:underline">Tentang HMIF ITATS</a></li>
-                    <li><a href="{{ route('struktur') }}" class="min-h-11 inline-flex items-center text-band-muted hover:text-band-text hover:underline">Struktur organisasi</a></li>
-                    <li><a href="{{ route('divisi.index') }}" class="min-h-11 inline-flex items-center text-band-muted hover:text-band-text hover:underline">Divisi</a></li>
-                    <li><a href="{{ route('proker.index') }}" class="min-h-11 inline-flex items-center text-band-muted hover:text-band-text hover:underline">Program kerja</a></li>
-                    <li><a href="{{ route('kegiatan.index') }}" class="min-h-11 inline-flex items-center text-band-muted hover:text-band-text hover:underline">Kegiatan</a></li>
-                    <li><a href="{{ route('pengumuman.index') }}" class="min-h-11 inline-flex items-center text-band-muted hover:text-band-text hover:underline">Pengumuman</a></li>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="{{ route('about') }}" class="min-h-11 min-w-11 inline-flex items-center text-band-muted hover:text-band-text hover:underline">Tentang HMIF ITATS</a></li>
+                    <li><a href="{{ route('struktur') }}" class="min-h-11 min-w-11 inline-flex items-center text-band-muted hover:text-band-text hover:underline">Struktur organisasi</a></li>
+                    <li><a href="{{ route('divisi.index') }}" class="min-h-11 min-w-11 inline-flex items-center text-band-muted hover:text-band-text hover:underline">Divisi</a></li>
+                    <li><a href="{{ route('proker.index') }}" class="min-h-11 min-w-11 inline-flex items-center text-band-muted hover:text-band-text hover:underline">Program kerja</a></li>
+                    <li><a href="{{ route('kegiatan.index') }}" class="min-h-11 min-w-11 inline-flex items-center text-band-muted hover:text-band-text hover:underline">Kegiatan</a></li>
+                    <li><a href="{{ route('pengumuman.index') }}" class="min-h-11 min-w-11 inline-flex items-center text-band-muted hover:text-band-text hover:underline">Pengumuman</a></li>
                     <li>
-                        <a href="{{ route('pemilu.index') }}" class="min-h-11 inline-flex items-center text-band-muted hover:text-band-text hover:underline">
+                        <a href="{{ route('pemilu.index') }}" class="min-h-11 min-w-11 inline-flex items-center text-band-muted hover:text-band-text hover:underline">
                             {{ $openElection ? 'Pemilu (berlangsung)' : 'Pemilu dan arsip' }}
                         </a>
                     </li>

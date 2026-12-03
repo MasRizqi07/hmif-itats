@@ -10,10 +10,12 @@ use App\Models\Election;
 use App\Models\ElectionCandidate;
 use App\Models\OrganizationSetting;
 use App\Models\Period;
+use App\Models\User;
 use App\Models\WorkProgram;
 use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\OfficialDataSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class OfficialDataSeederTest extends TestCase
@@ -198,6 +200,81 @@ class OfficialDataSeederTest extends TestCase
             ->assertSee('Kabinet Asakusa')
             ->assertDontSee('id="periode"', false)
             ->assertDontSee('>ARSIP<', false);
+    }
+
+    public function test_bootstrap_once_preserves_edited_board_member_name_on_second_seed(): void
+    {
+        $this->setSeedEnv('kahim@hmif-itats.site', 'UniqueProductionSecret#2026');
+        $this->app->detectEnvironment(fn () => 'production');
+        $this->artisan('db:seed', ['--force' => true])->assertSuccessful();
+
+        $member = BoardMember::query()->where('position', 'Ketua Umum')->firstOrFail();
+        $member->update(['name' => 'Ahmad Rizqi Mubarok (Suntingan Admin)']);
+
+        $this->artisan('db:seed', ['--force' => true])->assertSuccessful();
+
+        $this->assertSame('Ahmad Rizqi Mubarok (Suntingan Admin)', $member->fresh()->name);
+    }
+
+    public function test_bootstrap_once_does_not_recreate_deleted_work_program_on_second_seed(): void
+    {
+        $this->setSeedEnv('kahim@hmif-itats.site', 'UniqueProductionSecret#2026');
+        $this->app->detectEnvironment(fn () => 'production');
+        $this->artisan('db:seed', ['--force' => true])->assertSuccessful();
+
+        $program = WorkProgram::query()->where('slug', 'hmif-community')->firstOrFail();
+        $program->delete();
+        $this->assertSame(11, WorkProgram::count());
+
+        $this->artisan('db:seed', ['--force' => true])->assertSuccessful();
+
+        $this->assertSame(11, WorkProgram::count());
+        $this->assertNull(WorkProgram::query()->where('slug', 'hmif-community')->first());
+    }
+
+    public function test_bootstrap_once_does_not_reset_existing_admin_password_on_second_seed(): void
+    {
+        $this->setSeedEnv('kahim@hmif-itats.site', 'InitialAdminSecret#2026');
+        $this->app->detectEnvironment(fn () => 'production');
+        $this->artisan('db:seed', ['--force' => true])->assertSuccessful();
+
+        $admin = User::query()->where('email', 'kahim@hmif-itats.site')->firstOrFail();
+        $admin->update(['password' => Hash::make('RotatedOwnerSecret#9988')]);
+
+        $this->setSeedEnv('kahim@hmif-itats.site', 'AttemptedOverwrite#7766');
+        $this->artisan('db:seed', ['--force' => true])->assertSuccessful();
+
+        $freshAdmin = $admin->fresh();
+        $this->assertTrue(Hash::check('RotatedOwnerSecret#9988', $freshAdmin->password));
+        $this->assertFalse(Hash::check('AttemptedOverwrite#7766', $freshAdmin->password));
+    }
+
+    public function test_official_seeder_stores_division_taglines_separately_and_cleans_descriptions(): void
+    {
+        $this->seed(OfficialDataSeeder::class);
+
+        $this->assertSame('Connect. Innovate. Empower.', OrganizationSetting::getValue('hero_headline'));
+        $this->assertSame(
+            'Himpunan Mahasiswa Informatika ITATS: tempat bertumbuh, berjejaring, dan berkarya.',
+            OrganizationSetting::getValue('hero_subtitle')
+        );
+
+        $decoded = json_decode((string) OrganizationSetting::getValue('division_taglines'), true);
+        $this->assertSame([
+            'psdm' => 'DEVELOP PEOPLE, BUILD LEADERS.',
+            'litbang' => 'EXPLORE IDEAS, CREATE INNOVATION.',
+            'media-humas' => 'CONNECT PEOPLE, SHARE INFORMATION.',
+            'danus' => 'BUILD OPPORTUNITIES, UNLEASH POTENTIAL.',
+        ], $decoded);
+
+        foreach (Division::all() as $division) {
+            $this->assertStringNotContainsString('(Tagline:', (string) $division->description);
+
+            $response = $this->get(route('divisi.show', $division->slug));
+            $response->assertOk()
+                ->assertSee($decoded[$division->slug])
+                ->assertDontSee('(Tagline:');
+        }
     }
 
     private function setSeedEnv(?string $email, ?string $password): void

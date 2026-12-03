@@ -43,6 +43,7 @@
             }
         }
     @endphp
+    @stack('head_preload')
     @if($displayFontUrl)
         <link rel="preload" href="{{ $displayFontUrl }}" as="font" type="font/woff2" crossorigin>
     @endif

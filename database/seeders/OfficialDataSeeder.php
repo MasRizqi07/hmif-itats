@@ -12,10 +12,17 @@ use Illuminate\Database\Seeder;
 class OfficialDataSeeder extends Seeder
 {
     /**
-     * Seed official Kabinet Asakusa 2026/2027 data approved in R1D-a across every environment.
+     * Seed official Kabinet Asakusa 2026/2027 data once when periods is empty.
+     * Subsequent runs skip without touching admin edits or deletions (PRD AC-13.7).
      */
     public function run(): void
     {
+        if (Period::query()->exists()) {
+            $this->command?->info('Official period data already exists; skipping OfficialDataSeeder.');
+
+            return;
+        }
+
         OrganizationSetting::setMany([
             'org_name' => 'Himpunan Mahasiswa Teknik Informatika',
             'org_short_name' => 'HMIF ITATS',
@@ -27,8 +34,14 @@ class OfficialDataSeeder extends Seeder
             'github_url' => '',
             'linkedin_url' => '',
             'youtube_url' => '',
-            'hero_headline' => 'Bertumbuh. Berjejaring. Berkarya.',
-            'hero_subtitle' => 'Portal resmi program kerja, informasi kegiatan, arsip kepengurusan, dan layanan digital HMIF Institut Teknologi Adhi Tama Surabaya.',
+            'hero_headline' => 'Connect. Innovate. Empower.',
+            'hero_subtitle' => 'Himpunan Mahasiswa Informatika ITATS: tempat bertumbuh, berjejaring, dan berkarya.',
+            'division_taglines' => json_encode([
+                'psdm' => 'DEVELOP PEOPLE, BUILD LEADERS.',
+                'litbang' => 'EXPLORE IDEAS, CREATE INNOVATION.',
+                'media-humas' => 'CONNECT PEOPLE, SHARE INFORMATION.',
+                'danus' => 'BUILD OPPORTUNITIES, UNLEASH POTENTIAL.',
+            ], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
         ]);
 
         Period::query()
@@ -58,7 +71,7 @@ class OfficialDataSeeder extends Seeder
                 'slug' => 'psdm',
                 'name' => 'Pengembangan Sumber Daya Mahasiswa (PSDM)',
                 'short_description' => 'Pembinaan, kaderisasi, kepemimpinan, dan pengembangan kapasitas mahasiswa.',
-                'description' => 'Divisi yang berfokus pada pengembangan kualitas sumber daya mahasiswa melalui pembinaan, kaderisasi, peningkatan kapasitas, serta penguatan karakter dan kepemimpinan. PSDM berperan dalam menciptakan lingkungan organisasi yang mendorong setiap anggota untuk berkembang secara personal maupun profesional. (Tagline: DEVELOP PEOPLE, BUILD LEADERS.)',
+                'description' => 'Divisi yang berfokus pada pengembangan kualitas sumber daya mahasiswa melalui pembinaan, kaderisasi, peningkatan kapasitas, serta penguatan karakter dan kepemimpinan. PSDM berperan dalam menciptakan lingkungan organisasi yang mendorong setiap anggota untuk berkembang secara personal maupun profesional.',
                 'sort_order' => 1,
                 'members' => [
                     ['name' => 'Aryo Syarif Kamal Akbar', 'position' => 'Koordinator Divisi'],
@@ -76,7 +89,7 @@ class OfficialDataSeeder extends Seeder
                 'slug' => 'litbang',
                 'name' => 'Penelitian dan Pengembangan (Litbang)',
                 'short_description' => 'Penelitian, eksplorasi teknologi, inovasi, dan pengembangan wawasan.',
-                'description' => 'Divisi yang berfokus pada pengembangan wawasan, pengetahuan, dan kemampuan intelektual mahasiswa melalui penelitian, eksplorasi teknologi, serta pengembangan inovasi. Litbang menjadi wadah untuk mendorong budaya berpikir kritis, analitis, kreatif, dan solutif dalam menghadapi perkembangan teknologi informasi. (Tagline: EXPLORE IDEAS, CREATE INNOVATION.)',
+                'description' => 'Divisi yang berfokus pada pengembangan wawasan, pengetahuan, dan kemampuan intelektual mahasiswa melalui penelitian, eksplorasi teknologi, serta pengembangan inovasi. Litbang menjadi wadah untuk mendorong budaya berpikir kritis, analitis, kreatif, dan solutif dalam menghadapi perkembangan teknologi informasi.',
                 'sort_order' => 2,
                 'members' => [
                     ['name' => 'Wahyu Aditia Putra', 'position' => 'Koordinator Divisi'],
@@ -93,7 +106,7 @@ class OfficialDataSeeder extends Seeder
                 'slug' => 'media-humas',
                 'name' => 'Media Digital dan Hubungan Masyarakat (Media HUMAS)',
                 'short_description' => 'Publikasi, komunikasi, dokumentasi, dan citra organisasi.',
-                'description' => 'Divisi yang bertanggung jawab dalam mengelola komunikasi, informasi, publikasi, dan citra organisasi. Media HUMAS menjadi penghubung antara HMIF ITATS dengan mahasiswa serta pihak eksternal melalui pengelolaan media digital, produksi konten kreatif, dokumentasi, dan penyebaran informasi organisasi. (Tagline: CONNECT PEOPLE, SHARE INFORMATION.)',
+                'description' => 'Divisi yang bertanggung jawab dalam mengelola komunikasi, informasi, publikasi, dan citra organisasi. Media HUMAS menjadi penghubung antara HMIF ITATS dengan mahasiswa serta pihak eksternal melalui pengelolaan media digital, produksi konten kreatif, dokumentasi, dan penyebaran informasi organisasi.',
                 'sort_order' => 3,
                 'members' => [
                     ['name' => 'M. Farhan Magribi', 'position' => 'Koordinator Divisi'],
@@ -111,7 +124,7 @@ class OfficialDataSeeder extends Seeder
                 'slug' => 'danus',
                 'name' => 'Pengembangan Dana Usaha dan Minat Bakat (Danus)',
                 'short_description' => 'Kewirausahaan, pengembangan dana, minat, dan bakat mahasiswa.',
-                'description' => 'Divisi yang berfokus pada pengembangan potensi kewirausahaan, pengelolaan kegiatan usaha, serta penyaluran minat dan bakat mahasiswa. Danus berperan dalam mendukung kemandirian finansial organisasi sekaligus menyediakan ruang bagi mahasiswa untuk mengeksplorasi kreativitas, mengembangkan keterampilan, dan menyalurkan bakat di berbagai bidang. (Tagline: BUILD OPPORTUNITIES, UNLEASH POTENTIAL.)',
+                'description' => 'Divisi yang berfokus pada pengembangan potensi kewirausahaan, pengelolaan kegiatan usaha, serta penyaluran minat dan bakat mahasiswa. Danus berperan dalam mendukung kemandirian finansial organisasi sekaligus menyediakan ruang bagi mahasiswa untuk mengeksplorasi kreativitas, mengembangkan keterampilan, dan menyalurkan bakat di berbagai bidang.',
                 'sort_order' => 4,
                 'members' => [
                     ['name' => 'Ardhi Fadli', 'position' => 'Koordinator Divisi'],

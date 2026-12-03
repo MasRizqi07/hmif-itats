@@ -83,7 +83,8 @@
 ### 6.1 `DIV-01` — Pengembangan Sumber Daya Mahasiswa (PSDM) (`slug: psdm`, 8 Orang)
 
 - **Deskripsi ringkas (`short_description`):** Pembinaan, kaderisasi, kepemimpinan, dan pengembangan kapasitas mahasiswa. *(Ketetapan Kahim `APPROVE R1D-A`)*
-- **Deskripsi lengkap (`description`):** Divisi yang berfokus pada pengembangan kualitas sumber daya mahasiswa melalui pembinaan, kaderisasi, peningkatan kapasitas, serta penguatan karakter dan kepemimpinan. PSDM berperan dalam menciptakan lingkungan organisasi yang mendorong setiap anggota untuk berkembang secara personal maupun profesional. (Tagline: `DEVELOP PEOPLE, BUILD LEADERS.`) *(Ketetapan Kahim `APPROVE R1D-A`)*
+- **Deskripsi lengkap (`description`):** Divisi yang berfokus pada pengembangan kualitas sumber daya mahasiswa melalui pembinaan, kaderisasi, peningkatan kapasitas, serta penguatan karakter dan kepemimpinan. PSDM berperan dalam menciptakan lingkungan organisasi yang mendorong setiap anggota untuk berkembang secara personal maupun profesional. *(Ketetapan Kahim `APPROVE R1D-A`; dibersihkan pada R2.1)*
+- **Tagline divisi (`organization_settings.division_taglines['psdm']`):** `DEVELOP PEOPLE, BUILD LEADERS.`
 
 | Urut | Nama Lengkap | Jabatan | Status PDF | Sumber |
 |---|---|---|---|---|
@@ -101,7 +102,8 @@
 ### 6.2 `DIV-02` — Penelitian dan Pengembangan (Litbang) (`slug: litbang`, 7 Orang)
 
 - **Deskripsi ringkas (`short_description`):** Penelitian, eksplorasi teknologi, inovasi, dan pengembangan wawasan. *(Ketetapan Kahim `APPROVE R1D-A`)*
-- **Deskripsi lengkap (`description`):** Divisi yang berfokus pada pengembangan wawasan, pengetahuan, dan kemampuan intelektual mahasiswa melalui penelitian, eksplorasi teknologi, serta pengembangan inovasi. Litbang menjadi wadah untuk mendorong budaya berpikir kritis, analitis, kreatif, dan solutif dalam menghadapi perkembangan teknologi informasi. (Tagline: `EXPLORE IDEAS, CREATE INNOVATION.`) *(Ketetapan Kahim `APPROVE R1D-A`)*
+- **Deskripsi lengkap (`description`):** Divisi yang berfokus pada pengembangan wawasan, pengetahuan, dan kemampuan intelektual mahasiswa melalui penelitian, eksplorasi teknologi, serta pengembangan inovasi. Litbang menjadi wadah untuk mendorong budaya berpikir kritis, analitis, kreatif, dan solutif dalam menghadapi perkembangan teknologi informasi. *(Ketetapan Kahim `APPROVE R1D-A`; dibersihkan pada R2.1)*
+- **Tagline divisi (`organization_settings.division_taglines['litbang']`):** `EXPLORE IDEAS, CREATE INNOVATION.`
 
 | Urut | Nama Lengkap | Jabatan | Status PDF | Sumber |
 |---|---|---|---|---|
@@ -118,7 +120,8 @@
 ### 6.3 `DIV-03` — Media Digital dan Hubungan Masyarakat (Media HUMAS) (`slug: media-humas`, 8 Orang)
 
 - **Deskripsi ringkas (`short_description`):** Publikasi, komunikasi, dokumentasi, dan citra organisasi. *(Ketetapan Kahim `APPROVE R1D-A`)*
-- **Deskripsi lengkap (`description`):** Divisi yang bertanggung jawab dalam mengelola komunikasi, informasi, publikasi, dan citra organisasi. Media HUMAS menjadi penghubung antara HMIF ITATS dengan mahasiswa serta pihak eksternal melalui pengelolaan media digital, produksi konten kreatif, dokumentasi, dan penyebaran informasi organisasi. (Tagline: `CONNECT PEOPLE, SHARE INFORMATION.`) *(Ketetapan Kahim `APPROVE R1D-A`)*
+- **Deskripsi lengkap (`description`):** Divisi yang bertanggung jawab dalam mengelola komunikasi, informasi, publikasi, dan citra organisasi. Media HUMAS menjadi penghubung antara HMIF ITATS dengan mahasiswa serta pihak eksternal melalui pengelolaan media digital, produksi konten kreatif, dokumentasi, dan penyebaran informasi organisasi. *(Ketetapan Kahim `APPROVE R1D-A`; dibersihkan pada R2.1)*
+- **Tagline divisi (`organization_settings.division_taglines['media-humas']`):** `CONNECT PEOPLE, SHARE INFORMATION.`
 
 | Urut | Nama Lengkap | Jabatan | Status PDF | Sumber |
 |---|---|---|---|---|
@@ -136,7 +139,8 @@
 ### 6.4 `DIV-04` — Pengembangan Dana Usaha dan Minat Bakat (Danus) (`slug: danus`, 7 Orang)
 
 - **Deskripsi ringkas (`short_description`):** Kewirausahaan, pengembangan dana, minat, dan bakat mahasiswa. *(Ketetapan Kahim `APPROVE R1D-A`)*
-- **Deskripsi lengkap (`description`):** Divisi yang berfokus pada pengembangan potensi kewirausahaan, pengelolaan kegiatan usaha, serta penyaluran minat dan bakat mahasiswa. Danus berperan dalam mendukung kemandirian finansial organisasi sekaligus menyediakan ruang bagi mahasiswa untuk mengeksplorasi kreativitas, mengembangkan keterampilan, dan menyalurkan bakat di berbagai bidang. (Tagline: `BUILD OPPORTUNITIES, UNLEASH POTENTIAL.`) *(Ketetapan Kahim `APPROVE R1D-A`)*
+- **Deskripsi lengkap (`description`):** Divisi yang berfokus pada pengembangan potensi kewirausahaan, pengelolaan kegiatan usaha, serta penyaluran minat dan bakat mahasiswa. Danus berperan dalam mendukung kemandirian finansial organisasi sekaligus menyediakan ruang bagi mahasiswa untuk mengeksplorasi kreativitas, mengembangkan keterampilan, dan menyalurkan bakat di berbagai bidang. *(Ketetapan Kahim `APPROVE R1D-A`; dibersihkan pada R2.1)*
+- **Tagline divisi (`organization_settings.division_taglines['danus']`):** `BUILD OPPORTUNITIES, UNLEASH POTENTIAL.`
 
 | Urut | Nama Lengkap | Jabatan | Status PDF | Sumber |
 |---|---|---|---|---|

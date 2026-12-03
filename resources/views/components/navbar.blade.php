@@ -23,13 +23,18 @@
     <div class="mx-auto max-w-[1200px] rounded-full border border-border bg-surface px-2.5 sm:px-4 h-16 flex items-center justify-between gap-2 shadow-card">
         <a href="{{ route('home') }}" class="flex items-center gap-2 sm:gap-2.5 min-h-11 pr-1 sm:pr-2 rounded-full shrink-0 group">
             <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-plate p-1 border border-border shrink-0">
-                <img
-                    src="{{ asset('image/icon-hmif.jpg') }}"
-                    alt="Logo HMIF ITATS"
-                    width="28"
-                    height="28"
-                    class="h-7 w-7 rounded-md object-contain"
-                >
+                <picture>
+                    @if(is_file(public_path('image/icon-hmif-96w.webp')))
+                        <source type="image/webp" srcset="{{ asset('image/icon-hmif-96w.webp') }}">
+                    @endif
+                    <img
+                        src="{{ asset('image/icon-hmif.jpg') }}"
+                        alt="Logo HMIF ITATS"
+                        width="28"
+                        height="28"
+                        class="h-7 w-7 rounded-md object-contain"
+                    >
+                </picture>
             </span>
             <span class="font-display text-sm sm:text-base font-bold tracking-tight text-text whitespace-nowrap">
                 HMIF ITATS
@@ -92,13 +97,19 @@
         <div class="flex items-center justify-between gap-3 pb-4 border-b border-border">
             <a href="{{ route('home') }}" class="flex items-center gap-2.5 min-h-11">
                 <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-plate p-1 border border-border">
-                    <img
-                        src="{{ asset('image/icon-hmif.jpg') }}"
-                        alt="Logo HMIF ITATS"
-                        width="28"
-                        height="28"
-                        class="h-7 w-7 rounded-md object-contain"
-                    >
+                    <picture>
+                        @if(is_file(public_path('image/icon-hmif-96w.webp')))
+                            <source type="image/webp" srcset="{{ asset('image/icon-hmif-96w.webp') }}">
+                        @endif
+                        <img
+                            src="{{ asset('image/icon-hmif.jpg') }}"
+                            alt="Logo HMIF ITATS"
+                            width="28"
+                            height="28"
+                            loading="lazy"
+                            class="h-7 w-7 rounded-md object-contain"
+                        >
+                    </picture>
                 </span>
                 <span class="font-display text-base font-bold text-text">HMIF ITATS</span>
             </a>

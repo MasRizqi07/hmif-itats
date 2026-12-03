@@ -31,28 +31,36 @@ class DatabaseSeeder extends Seeder
             throw new RuntimeException('ADMIN_SEED_PASSWORD must be at least 12 characters long.');
         }
 
+        $hasExistingAdmin = User::query()
+            ->where('role', User::ROLE_SUPER_ADMIN)
+            ->orWhere('email', $adminEmail)
+            ->exists();
+
         if (app()->environment('production')) {
             if ($adminEmail === '' || $adminPassword === '') {
                 throw new RuntimeException('ADMIN_SEED_EMAIL and ADMIN_SEED_PASSWORD must be set in production before running DatabaseSeeder.');
             }
         } else {
             $adminEmail = $adminEmail !== '' ? $adminEmail : 'admin@hmif-itats.local';
-            if ($adminPassword === '') {
+        }
+
+        if ($hasExistingAdmin) {
+            $this->command?->info('Super admin account already exists; preserving existing credentials.');
+        } else {
+            if (! app()->environment('production') && $adminPassword === '') {
                 $adminPassword = Str::random(24);
                 $this->command?->warn("Generated local admin seed credentials: {$adminEmail} / {$adminPassword}");
             }
-        }
 
-        User::query()->updateOrCreate(
-            ['email' => $adminEmail],
-            [
+            User::query()->create([
                 'name' => 'Administrator HMIF ITATS',
+                'email' => $adminEmail,
                 'password' => Hash::make($adminPassword),
                 'role' => User::ROLE_SUPER_ADMIN,
                 'is_active' => true,
                 'email_verified_at' => now(),
-            ]
-        );
+            ]);
+        }
 
         // Official Kabinet Asakusa 2026/2027 data runs in every environment (production included).
         $this->call(OfficialDataSeeder::class);

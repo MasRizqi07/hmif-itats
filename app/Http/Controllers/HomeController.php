@@ -6,6 +6,7 @@ use App\Models\Activity;
 use App\Models\Announcement;
 use App\Models\BoardMember;
 use App\Models\Election;
+use App\Models\OrganizationSetting;
 use App\Models\Period;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -40,6 +41,9 @@ class HomeController extends Controller
             ['value' => $stats['programs'], 'label' => 'Program kerja'],
             ['value' => $stats['completed_programs'], 'label' => 'Proker terlaksana'],
         ];
+        if ($stats['completed_programs'] === 0 && $period) {
+            $statItems[] = ['value' => $period->name, 'label' => 'Periode aktif'];
+        }
 
         $divisions = $period
             ? $period->divisions()->withCount('workPrograms')->get()
@@ -51,6 +55,14 @@ class HomeController extends Controller
             ->latest('id')
             ->limit(3)
             ->get();
+
+        $featuredPrograms = ($latestActivities->isEmpty() && $period)
+            ? $period->workPrograms()
+                ->with('division')
+                ->orderBy('id')
+                ->limit(3)
+                ->get()
+            : collect();
 
         $heroCards = $this->buildHeroCards($latestActivities);
 
@@ -70,7 +82,11 @@ class HomeController extends Controller
 
         $tickerSlogan = ($period && $period->tagline)
             ? $period->tagline
-            : 'Informatika • Kolaboratif • Progresif';
+            : (OrganizationSetting::getValue('hero_headline', 'Connect. Innovate. Empower.') ?: 'Connect. Innovate. Empower.');
+
+        $tickerItems = $tickerAnnouncements->isNotEmpty()
+            ? $tickerAnnouncements
+            : ($period ? collect([$period->cabinet_name, 'Periode '.$period->name]) : collect());
 
         $openElection = Election::query()
             ->where('status', Election::STATUS_OPEN)
@@ -100,8 +116,10 @@ class HomeController extends Controller
             'divisions',
             'heroCards',
             'latestActivities',
+            'featuredPrograms',
             'latestAnnouncements',
             'tickerAnnouncements',
+            'tickerItems',
             'tickerSlogan',
             'openElection',
             'nowCard',
@@ -195,6 +213,25 @@ class HomeController extends Controller
             ];
         }
 
+        if (! Activity::published()->exists() && ! Announcement::published()->exists()) {
+            $period = Period::current();
+            $cabinetName = $period?->cabinet_name ?: 'Kabinet Asakusa';
+            $periodName = $period?->name ?: '2026/2027';
+            $instagramUrl = trim((string) OrganizationSetting::getValue('instagram_url', ''));
+
+            return [
+                'branch' => 'cabinet_intro',
+                'status' => 'in_progress',
+                'label' => "{$cabinetName} · {$periodName}",
+                'title' => "Kenali {$cabinetName}",
+                'meta' => 'Telusuri jajaran pengurus inti, pembina, dan empat divisi resmi HMIF ITATS.',
+                'url' => route('struktur'),
+                'cta' => 'Kenali Kabinet Asakusa',
+                'secondary_url' => $instagramUrl !== '' ? $instagramUrl : 'https://www.instagram.com/hmif_itats/',
+                'secondary_cta' => 'Instagram @hmif_itats',
+            ];
+        }
+
         return [
             'branch' => 'fallback',
             'status' => 'archived',
@@ -240,8 +277,8 @@ class HomeController extends Controller
 
             if (count($cards) === 1) {
                 $secondary = $cards[0]['image'] === asset('image/hmif-pmo.jpg')
-                    ? ['image' => asset('image/hmif-wisuda72.jpg'), 'filename' => 'wisuda-informatika.jpg', 'alt' => 'Pelepasan Wisudawan Teknik Informatika ITATS', 'aspect' => 'aspect-video', 'imgHeight' => 540]
-                    : ['image' => asset('image/hmif-pmo.jpg'), 'filename' => 'pmo-informatika.jpg', 'alt' => 'Pelatihan Manajemen Organisasi HMIF ITATS', 'aspect' => 'aspect-[4/3]', 'imgHeight' => 720];
+                    ? ['image' => asset('image/hmif-wisuda72.jpg'), 'filename' => 'hmif-wisuda72.jpg', 'alt' => 'Pelepasan Wisudawan Teknik Informatika ITATS', 'aspect' => 'aspect-video', 'imgHeight' => 540]
+                    : ['image' => asset('image/hmif-pmo.jpg'), 'filename' => 'hmif-pmo.jpg', 'alt' => 'Pelatihan Manajemen Organisasi HMIF ITATS', 'aspect' => 'aspect-[4/3]', 'imgHeight' => 720];
 
                 $cards[] = [
                     'filename' => $secondary['filename'],
@@ -261,7 +298,7 @@ class HomeController extends Controller
 
         return [
             [
-                'filename' => 'wisuda-informatika.jpg',
+                'filename' => 'hmif-wisuda72.jpg',
                 'date' => null,
                 'image' => asset('image/hmif-wisuda72.jpg'),
                 'alt' => 'Dokumentasi Wisudawan Teknik Informatika HMIF ITATS',
@@ -272,7 +309,7 @@ class HomeController extends Controller
                 'fetchpriority' => 'high',
             ],
             [
-                'filename' => 'kaderisasi-hmif.jpg',
+                'filename' => 'hmif-pmo.jpg',
                 'date' => null,
                 'image' => asset('image/hmif-pmo.jpg'),
                 'alt' => 'Dokumentasi Pelatihan Manajemen Organisasi HMIF ITATS',

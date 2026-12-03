@@ -20,6 +20,15 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         View::composer(['layouts.*', 'partials.*', 'components.*'], function ($view): void {
+            $request = app()->bound('request') ? request() : null;
+            $cacheAttr = '__hmif_view_shared';
+
+            if ($request && $request->attributes->has($cacheAttr)) {
+                $view->with($request->attributes->get($cacheAttr));
+
+                return;
+            }
+
             $settings = [];
             $activePeriod = null;
             $openElection = null;
@@ -43,11 +52,17 @@ class AppServiceProvider extends ServiceProvider
                 // Keep view rendering resilient if database is not yet initialized.
             }
 
-            $view->with([
+            $shared = [
                 'orgSettings' => $settings,
                 'activePeriod' => $activePeriod,
                 'openElection' => $openElection,
-            ]);
+            ];
+
+            if ($request) {
+                $request->attributes->set($cacheAttr, $shared);
+            }
+
+            $view->with($shared);
         });
     }
 }

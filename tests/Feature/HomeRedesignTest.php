@@ -260,4 +260,35 @@ class HomeRedesignTest extends TestCase
             ->assertOk()
             ->assertSee('Sitemap: '.route('sitemap'));
     }
+
+    public function test_home_renders_production_fresh_cabinet_state_without_demo_content(): void
+    {
+        Activity::query()->delete();
+        Announcement::query()->delete();
+        Election::query()->delete();
+
+        $resolved = HomeController::resolveNowCard();
+        $this->assertSame('cabinet_intro', $resolved['branch']);
+        $this->assertSame(route('struktur'), $resolved['url']);
+        $this->assertSame('Kenali Kabinet Asakusa', $resolved['title']);
+
+        $response = $this->get(route('home'));
+        $response->assertOk()
+            ->assertSee('<span class="sr-only">HMIF ITATS: </span>', false)
+            ->assertSee('Connect.')
+            ->assertSee('Innovate.')
+            ->assertSee('Empower.')
+            ->assertSee('Himpunan Mahasiswa Informatika ITATS: tempat bertumbuh, berjejaring, dan berkarya.')
+            ->assertSee('Kenali Kabinet Asakusa')
+            ->assertSee(route('struktur'), false)
+            ->assertSee('https://www.instagram.com/hmif_itats/', false)
+            ->assertSee('hmif-wisuda72.jpg')
+            ->assertSee('hmif-pmo.jpg')
+            ->assertSee('Program kerja')
+            ->assertSee('Musyawarah Himpunan (MUSHIM) HMIF ITATS 2026')
+            ->assertSee('Ikuti kabar terbaru')
+            ->assertDontSee('Kegiatan terbaru')
+            ->assertDontSee('[CONTOH]')
+            ->assertDontSee('Belum ada kegiatan');
+    }
 }
