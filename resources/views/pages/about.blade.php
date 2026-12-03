@@ -1,63 +1,107 @@
 @extends('layouts.app')
 
-@section('title', 'Tentang HMIF ITATS — Profil, Visi & Misi Organisasi')
-@section('meta_description', 'Profil resmi, visi, misi, dan jajaran pimpinan inti Himpunan Mahasiswa Teknik Informatika Institut Teknologi Adhi Tama Surabaya.')
+@section('title', 'Tentang HMIF ITATS — Profil, Visi & Misi')
+@section('meta_description', 'Profil resmi, visi, misi, dan Badan Pengurus Harian Himpunan Mahasiswa Teknik Informatika Institut Teknologi Adhi Tama Surabaya.')
 
 @section('content')
-    <section class="bg-band text-band-text py-14 border-b border-border bg-tech-grid">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="font-mono text-xs text-on-band uppercase tracking-wider">Profil Organisasi</div>
-            <h1 class="mt-2 font-display text-3xl sm:text-4xl font-extrabold">Tentang HMIF ITATS</h1>
-            <p class="mt-3 text-band-muted max-w-2xl">
-                Himpunan Mahasiswa Teknik Informatika — Institut Teknologi Adhi Tama Surabaya.
-                Ruang bertumbuh bagi mahasiswa informatika dalam riset, rekayasa perangkat lunak, dan pengabdian kampus.
+    <section class="bg-band text-band-text border-b border-border-on-band">
+        <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-4">
+            @if($period)
+                <p class="font-editorial text-xl sm:text-2xl text-on-band leading-snug">
+                    {{ $period->cabinet_name }} &middot; {{ $period->name }}
+                </p>
+            @endif
+
+            <h1
+                class="font-display font-extrabold text-band-text leading-[1.05] tracking-[-0.025em]"
+                style="font-size: clamp(2.25rem, 1rem + 4vw, 3.75rem);"
+            >
+                Tentang HMIF ITATS
+            </h1>
+
+            <p class="text-base text-band-muted leading-relaxed max-w-[68ch]">
+                Himpunan Mahasiswa Teknik Informatika Institut Teknologi Adhi Tama Surabaya: ruang bertumbuh bagi mahasiswa informatika dalam akademik, kepemimpinan, kreativitas, dan pengabdian kampus.
             </p>
         </div>
     </section>
 
-    <section class="py-14 bg-white border-b border-line">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+    <section class="py-14 lg:py-20 bg-bg border-b border-border">
+        <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div class="lg:col-span-6">
-                <img src="{{ asset('image/hmif-webinar.jpg') }}" alt="Kegiatan Akademik HMIF ITATS" class="w-full h-80 object-cover rounded-2xl border border-line shadow-sm">
+                <x-window-card
+                    filename="hmif-webinar.jpg"
+                    :image="asset('image/hmif-webinar.jpg')"
+                    alt="Kegiatan seminar teknologi Himpunan Mahasiswa Teknik Informatika ITATS"
+                    aspect="aspect-[4/3]"
+                    :imgWidth="960"
+                    :imgHeight="720"
+                    sizes="(max-width: 1023px) calc(100vw - 32px), 560px"
+                    fetchpriority="high"
+                />
             </div>
-            <div class="lg:col-span-6 space-y-4">
-                <div class="font-mono text-xs font-semibold uppercase tracking-wider text-brand-600">
-                    @if($period)
-                        Periode Aktif {{ $period->name }} &middot; {{ $period->cabinet_name }}
-                    @else
-                        HMIF ITATS
-                    @endif
+
+            <div class="lg:col-span-6 space-y-4 max-w-[68ch]">
+                @if($period)
+                    <p class="font-mono text-xs text-link font-medium">
+                        Periode aktif {{ $period->name }} &middot; {{ $period->cabinet_name }}
+                    </p>
+                @endif
+
+                <h2
+                    class="font-display font-bold text-text leading-[1.15] tracking-[-0.02em]"
+                    style="font-size: clamp(1.75rem, 1.1rem + 2.2vw, 2.5rem);"
+                >
+                    Wadah aspirasi dan kolaborasi mahasiswa informatika
+                </h2>
+
+                <p class="text-base text-text-muted leading-relaxed">
+                    HMIF ITATS merupakan organisasi kemahasiswaan tingkat program studi S-1 Teknik Informatika di Institut Teknologi Adhi Tama Surabaya yang menjembatani aspirasi akademik, membangun budaya eksplorasi teknologi, serta membina kepemimpinan mahasiswa.
+                </p>
+
+                <p class="text-base text-text-muted leading-relaxed">
+                    Seluruh informasi kepengurusan, program kerja empat divisi, jadwal kegiatan, pengumuman resmi, hingga arsip pemilu raya dikelola terpusat oleh pengurus aktif melalui portal ini.
+                </p>
+
+                <div class="flex flex-wrap gap-3 pt-2">
+                    <x-button variant="primary" :href="route('struktur')">
+                        <span>Lihat struktur pengurus</span>
+                        <x-icon name="arrow-right" size="16" />
+                    </x-button>
+                    <x-button variant="secondary" :href="route('divisi.index')">
+                        <span>Jelajahi divisi</span>
+                    </x-button>
                 </div>
-                <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink-950">Wadah Aspirasi &amp; Inovasi Informatika</h2>
-                <p class="text-ink-700 leading-relaxed">
-                    HMIF ITATS merupakan organisasi kemahasiswaan tingkat program studi S-1 Teknik Informatika yang berperan menjembatani aspirasi akademik, membangun budaya rekayasa teknologi, serta membina soft-skill kepemimpinan mahasiswa.
-                </p>
-                <p class="text-ink-700 leading-relaxed">
-                    Seluruh data kepengurusan, program kerja divisi, agenda kegiatan, serta layanan pemilu dikelola terpusat oleh pengurus resmi dan tim Divisi Pengembangan &amp; Sistem Digital.
-                </p>
             </div>
         </div>
     </section>
 
     @if($period)
-        <section class="py-14 bg-surface border-b border-line">
-            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div class="mb-8">
-                    <div class="font-mono text-xs font-semibold uppercase tracking-wider text-brand-600">Arah Gerak Kabinet</div>
-                    <h2 class="font-display text-2xl font-bold text-ink-950 mt-1">Visi &amp; Misi {{ $period->cabinet_name }}</h2>
-                </div>
+        <section aria-labelledby="about-vision-title" class="py-14 lg:py-20 bg-surface border-b border-border">
+            <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-8">
+                <x-section-header
+                    id="about-vision-title"
+                    :title="'Visi & Misi '.$period->cabinet_name"
+                />
 
                 <div class="grid md:grid-cols-12 gap-6">
-                    <div class="md:col-span-5 rounded-2xl border border-line bg-white p-6">
-                        <div class="font-mono text-xs uppercase text-link font-semibold mb-2">Visi</div>
-                        <p class="text-ink-900 leading-relaxed font-medium">{{ $period->vision }}</p>
+                    <div class="md:col-span-5 rounded-[20px] border border-border bg-surface-raised p-6 sm:p-8 shadow-card space-y-3">
+                        <span class="inline-flex items-center rounded-full border border-border bg-bg-soft px-3 py-1 font-mono text-xs font-medium text-text">
+                            Visi kabinet
+                        </span>
+                        <p class="text-base text-text leading-relaxed">
+                            {{ $period->vision }}
+                        </p>
                     </div>
-                    <div class="md:col-span-7 rounded-2xl border border-line bg-white p-6">
-                        <div class="font-mono text-xs uppercase text-brand-600 font-semibold mb-3">Misi</div>
-                        <ol class="space-y-3 text-sm text-ink-700">
+
+                    <div class="md:col-span-7 rounded-[20px] border border-border bg-surface-raised p-6 sm:p-8 shadow-card space-y-4">
+                        <span class="inline-flex items-center rounded-full border border-border bg-bg-soft px-3 py-1 font-mono text-xs font-medium text-text">
+                            Misi kabinet
+                        </span>
+
+                        <ol class="space-y-4 text-base text-text-muted">
                             @foreach((array) $period->mission as $index => $missionItem)
-                                <li class="flex gap-3">
-                                    <span class="font-mono text-xs font-bold text-brand-700 bg-brand-50 h-6 w-6 rounded-md flex items-center justify-center flex-shrink-0">
+                                <li class="flex gap-3.5 items-start">
+                                    <span class="font-mono text-xs font-semibold text-on-primary bg-primary h-7 w-7 rounded-full inline-flex items-center justify-center shrink-0 mt-0.5">
                                         0{{ $index + 1 }}
                                     </span>
                                     <span class="leading-relaxed">{{ $missionItem }}</span>
@@ -70,38 +114,28 @@
         </section>
     @endif
 
-    <section class="py-14 bg-white">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
-                <div>
-                    <div class="font-mono text-xs font-semibold uppercase tracking-wider text-brand-600">Pimpinan Inti</div>
-                    <h2 class="font-display text-2xl font-bold text-ink-950 mt-1">Badan Pengurus Harian</h2>
-                </div>
-                <a href="{{ route('struktur') }}" class="text-sm font-semibold text-brand-600 hover:text-brand-700">
-                    Lihat struktur lengkap &rarr;
-                </a>
-            </div>
+    <section aria-labelledby="about-bph-title" class="py-14 lg:py-20 bg-bg">
+        <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-8">
+            <x-section-header
+                id="about-bph-title"
+                title="Badan Pengurus Harian"
+                action-label="Lihat struktur lengkap"
+                :action-href="route('struktur')"
+            />
 
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                @foreach($coreMembers as $member)
-                    <div class="rounded-2xl border border-line bg-surface p-6 text-center">
-                        @if($member->photo_path)
-                            <img src="{{ $member->photo_url }}" alt="{{ $member->name }}"
-                                class="mx-auto h-24 w-24 rounded-full object-cover border-2 border-border bg-surface-raised">
-                        @else
-                            <svg viewBox="0 0 160 160" fill="none" aria-hidden="true" class="mx-auto h-24 w-24 rounded-full border-2 border-border bg-surface-raised text-text-muted">
-                                <circle cx="80" cy="60" r="24" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-opacity="0.55" stroke-width="4" />
-                                <path d="M40 132C44 108 60 98 80 98C100 98 116 108 120 132" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round" />
-                            </svg>
-                        @endif
-                        <h3 class="mt-4 font-display text-base font-bold text-ink-950">{{ $member->name }}</h3>
-                        <p class="mt-1 text-sm font-medium text-brand-700">{{ $member->position }}</p>
-                        @if($period)
-                            <p class="mt-1 font-mono text-xs text-ink-500">Periode {{ $period->name }}</p>
-                        @endif
-                    </div>
-                @endforeach
-            </div>
+            @if($coreMembers->isNotEmpty())
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    @foreach($coreMembers as $member)
+                        <x-member-card
+                            :name="$member->name"
+                            :position="$member->position"
+                            :photo-url="$member->photo_path ? $member->photo_url : null"
+                        />
+                    @endforeach
+                </div>
+            @else
+                <x-empty-state message="Data Badan Pengurus Harian untuk periode ini belum ditambahkan." />
+            @endif
         </div>
     </section>
 @endsection

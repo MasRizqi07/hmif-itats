@@ -28,11 +28,16 @@ class ContactController extends Controller
             'message' => ['required', 'string', 'min:10', 'max:3000'],
         ], [
             'name.required' => 'Nama lengkap wajib diisi.',
+            'name.min' => 'Nama lengkap minimal 2 karakter.',
+            'name.max' => 'Nama lengkap maksimal 120 karakter.',
             'email.required' => 'Alamat email wajib diisi.',
             'email.email' => 'Format alamat email tidak valid.',
             'subject.required' => 'Subjek pesan wajib diisi.',
+            'subject.min' => 'Subjek pesan minimal 4 karakter.',
+            'subject.max' => 'Subjek pesan maksimal 180 karakter.',
             'message.required' => 'Isi pesan wajib diisi.',
             'message.min' => 'Isi pesan minimal 10 karakter.',
+            'message.max' => 'Isi pesan maksimal 3000 karakter.',
         ]);
 
         ContactMessage::create([
@@ -44,6 +49,6 @@ class ContactController extends Controller
             'ip_address' => $request->ip(),
         ]);
 
-        return redirect()->route('kontak')->with('success', 'Pesan berhasil dikirim ke pengurus HMIF ITATS. Terima kasih atas aspirasi Anda.');
+        return redirect()->route('kontak')->with('success', 'Pesan terkirim ke pengurus HMIF ITATS. Terima kasih atas aspirasi Anda.');
     }
 }

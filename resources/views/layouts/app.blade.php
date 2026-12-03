@@ -7,11 +7,13 @@
     <meta name="description" content="@yield('meta_description', 'Portal resmi Himpunan Mahasiswa Teknik Informatika (HMIF) Institut Teknologi Adhi Tama Surabaya: program kerja, kegiatan, pengumuman, dan layanan digital mahasiswa.')">
     <link rel="canonical" href="@yield('canonical', url()->current())">
     <meta property="og:site_name" content="HMIF ITATS">
-    <meta property="og:title" content="@yield('title', 'HMIF ITATS')">
+    <meta property="og:title" content="@yield('title', 'HMIF ITATS — Himpunan Mahasiswa Teknik Informatika')">
     <meta property="og:description" content="@yield('meta_description', 'Portal resmi Himpunan Mahasiswa Teknik Informatika Institut Teknologi Adhi Tama Surabaya.')">
     <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="@yield('og_image', asset('image/hmif-pmo.jpg'))">
+    <meta property="og:image" content="@yield('og_image', asset('image/og-hmif-itats.jpg'))">
+    <meta property="og:image:width" content="@yield('og_image_width', '1200')">
+    <meta property="og:image:height" content="@yield('og_image_height', '630')">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="{{ asset('image/favicon.png') }}">
 

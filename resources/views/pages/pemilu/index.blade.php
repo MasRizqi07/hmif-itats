@@ -1,133 +1,188 @@
 @extends('layouts.app')
 
-@section('title', 'Pemilu & E-Voting HMIF ITATS')
-@section('meta_description', 'Sistem E-Voting terverifikasi berbasis token sekali pakai dan arsip hasil Pemilu Raya HMIF ITATS.')
+@section('title', 'Pemilu Raya & E-Voting — HMIF ITATS')
+@section('meta_description', 'Sistem E-Voting terverifikasi token sekali pakai dan arsip resmi hasil Pemilu Raya HMIF ITATS.')
 
 @section('content')
-    <section class="bg-band text-band-text py-14 border-b border-border bg-tech-grid">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="font-mono text-xs text-on-band uppercase tracking-wider">Demokrasi Kampus</div>
-            <h1 class="mt-2 font-display text-3xl sm:text-4xl font-extrabold">Pemilu Raya HMIF ITATS</h1>
-            <p class="mt-2 text-band-muted max-w-2xl">
-                Sistem E-Voting dengan verifikasi Daftar Pemilih Tetap (DPT), tautan token sekali pakai melalui email terdaftar, serta pemisahan identitas pemilih dan suara untuk menjamin asas Luber Jurdil.
+    <section class="bg-band text-band-text border-b border-border-on-band">
+        <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-4">
+            <h1
+                class="font-display font-extrabold text-band-text leading-[1.05] tracking-[-0.025em]"
+                style="font-size: clamp(2.25rem, 1rem + 4vw, 3.75rem);"
+            >
+                Pemilu Raya HMIF ITATS
+            </h1>
+
+            <p class="text-base text-band-muted leading-relaxed max-w-[68ch]">
+                Sistem E-Voting dengan verifikasi Daftar Pemilih Tetap (DPT), tautan token sekali pakai melalui email terdaftar, serta pemisahan identitas pemilih dan surat suara untuk menjaga asas Luber Jurdil.
             </p>
         </div>
     </section>
 
-    <section class="py-12 bg-surface">
-        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-8">
+    <section class="py-14 lg:py-20 bg-bg">
+        <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-8">
             @if(! $election)
-                <div class="rounded-2xl border border-line bg-white p-10 text-center text-sm text-ink-500">
-                    Belum ada jadwal atau arsip Pemilu Raya yang dipublikasikan.
-                </div>
+                <x-empty-state
+                    message="Belum ada jadwal atau arsip Pemilu Raya yang dipublikasikan untuk saat ini."
+                    action-label="Kembali ke beranda"
+                    :action-href="route('home')"
+                />
             @elseif($election->isCurrentlyOpen())
                 <div class="grid lg:grid-cols-12 gap-8 items-start">
-                    <div class="lg:col-span-7 space-y-4">
-                        <div class="rounded-2xl border border-success bg-success-surface p-5">
-                            <div class="font-mono text-xs font-bold uppercase text-success">PEMUNGUTAN SUARA DIBUKA</div>
-                            <h2 class="mt-1 font-display text-xl font-bold text-text">{{ $election->title }}</h2>
-                            <p class="mt-1 text-sm text-text-muted">{{ $election->description }}</p>
-                            <div class="mt-2 font-mono text-xs text-success">
-                                Jadwal: {{ $election->starts_at->timezone('Asia/Jakarta')->format('d M Y H:i') }} &mdash;
-                                {{ $election->ends_at->timezone('Asia/Jakarta')->format('d M Y H:i') }} WIB
-                            </div>
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="rounded-[20px] border border-success bg-success-surface p-6 space-y-2">
+                            <x-status-badge status="open" label="Pemungutan suara dibuka" />
+
+                            <h2 class="font-display text-2xl font-bold text-text pt-1">
+                                {{ $election->title }}
+                            </h2>
+
+                            @if($election->description)
+                                <p class="text-sm sm:text-base text-text-muted leading-relaxed">
+                                    {{ $election->description }}
+                                </p>
+                            @endif
+
+                            <p class="font-mono text-xs text-success pt-1">
+                                Jadwal: {{ $election->starts_at->timezone('Asia/Jakarta')->translatedFormat('d M Y, H:i') }} &mdash;
+                                {{ $election->ends_at->timezone('Asia/Jakarta')->translatedFormat('d M Y, H:i') }} WIB
+                            </p>
                         </div>
 
-                        <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="grid sm:grid-cols-2 gap-5">
                             @foreach($election->candidates as $candidate)
-                                <div class="rounded-2xl border border-line bg-white p-5">
+                                <article class="rounded-[20px] border border-border bg-surface-raised p-6 shadow-card space-y-3">
                                     <div class="flex items-center gap-3">
-                                        <span class="font-mono text-lg font-extrabold text-white bg-brand-600 h-10 w-10 rounded-xl flex items-center justify-center">
+                                        <span class="font-mono text-base font-extrabold text-band-text bg-band h-10 w-10 rounded-[12px] inline-flex items-center justify-center shrink-0">
                                             0{{ $candidate->candidate_number }}
                                         </span>
-                                        <div>
-                                            <div class="font-display font-bold text-ink-950">{{ $candidate->ketua_name }}</div>
+                                        <div class="min-w-0">
+                                            <h3 class="font-display font-bold text-text leading-snug">
+                                                {{ $candidate->ketua_name }}
+                                            </h3>
                                             @if($candidate->wakil_name)
-                                                <div class="text-xs text-ink-500">&amp; {{ $candidate->wakil_name }}</div>
+                                                <div class="text-xs text-text-muted">&amp; {{ $candidate->wakil_name }}</div>
                                             @endif
                                         </div>
                                     </div>
+
                                     @if($candidate->tagline)
-                                        <p class="mt-3 text-xs font-semibold text-brand-700">&ldquo;{{ $candidate->tagline }}&rdquo;</p>
+                                        <p class="font-editorial text-sm text-link">
+                                            &ldquo;{{ $candidate->tagline }}&rdquo;
+                                        </p>
                                     @endif
-                                    <div class="mt-3 text-xs text-ink-600 whitespace-pre-line leading-relaxed">{{ $candidate->vision_mission }}</div>
-                                </div>
+
+                                    <div class="text-xs text-text-muted whitespace-pre-line leading-relaxed">
+                                        {{ $candidate->vision_mission }}
+                                    </div>
+                                </article>
                             @endforeach
                         </div>
                     </div>
 
                     <div class="lg:col-span-5">
-                        <form method="POST" action="{{ route('pemilu.request-token') }}" class="rounded-2xl border border-line bg-white p-6 space-y-4 shadow-sm">
+                        <form
+                            method="POST"
+                            action="{{ route('pemilu.request-token') }}"
+                            data-focus-first-error
+                            class="rounded-[20px] border border-border bg-surface-raised p-6 sm:p-7 shadow-card space-y-5"
+                        >
                             @csrf
                             <input type="hidden" name="election_id" value="{{ $election->id }}">
 
-                            <div class="font-mono text-xs uppercase text-brand-600 font-semibold">Langkah 1 // Verifikasi Pemilih</div>
-                            <h3 class="font-display text-lg font-bold text-ink-950">Minta Tautan Surat Suara</h3>
-                            <p class="text-xs text-ink-500 leading-relaxed">
-                                Masukkan NPM (mahasiswa) atau NIDN (dosen) beserta alamat email yang terdaftar pada DPT. Tautan rahasia sekali pakai akan dikirim ke email Anda.
-                            </p>
-
-                            <div>
-                                <label for="identifier" class="block text-xs font-semibold text-ink-900 mb-1">NPM / NIDN</label>
-                                <input type="text" id="identifier" name="identifier" value="{{ old('identifier') }}" required
-                                    placeholder="Contoh: 06.2024.1.00001"
-                                    class="w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm font-mono focus:border-brand-500 focus:outline-none">
+                            <div class="space-y-1.5">
+                                <div class="font-mono text-xs font-medium text-link">
+                                    Verifikasi pemilih DPT
+                                </div>
+                                <h2 class="font-display text-xl font-bold text-text">
+                                    Minta tautan surat suara
+                                </h2>
+                                <p class="text-xs sm:text-sm text-text-muted leading-relaxed">
+                                    Masukkan NPM (mahasiswa) atau NIDN (dosen) beserta alamat email yang terdaftar pada DPT. Tautan rahasia sekali pakai dikirim ke email tersebut.
+                                </p>
                             </div>
 
-                            <div>
-                                <label for="email" class="block text-xs font-semibold text-ink-900 mb-1">Email Terdaftar (Wajib)</label>
-                                <input type="email" id="email" name="email" value="{{ old('email') }}" required
-                                    placeholder="nama@itats.ac.id / email terdaftar di DPT"
-                                    class="w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm focus:border-brand-500 focus:outline-none">
-                            </div>
+                            <x-form-field
+                                id="pemilu-identifier"
+                                name="identifier"
+                                label="NPM / NIDN terdaftar"
+                                placeholder="Contoh: NPM mahasiswa atau NIDN dosen terdaftar"
+                                required
+                            />
 
-                            <button type="submit" class="w-full rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white hover:bg-brand-700 transition">
-                                Kirim Tautan Surat Suara
-                            </button>
+                            <x-form-field
+                                id="pemilu-email"
+                                name="email"
+                                type="email"
+                                label="Email terdaftar"
+                                placeholder="email@itats.ac.id / email terdaftar di DPT"
+                                required
+                            />
+
+                            <x-button type="submit" variant="primary" class="w-full justify-center">
+                                <span>Kirim tautan surat suara</span>
+                                <x-icon name="arrow-right" size="16" />
+                            </x-button>
                         </form>
                     </div>
                 </div>
             @else
-                <div class="rounded-2xl border border-line bg-white p-6 sm:p-8 space-y-6">
-                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
-                        <div>
-                            <span class="inline-block rounded-full bg-bg-soft border border-border px-3 py-1 font-mono text-xs font-semibold text-text-muted">
-                                SESI PEMILU {{ strtoupper($election->statusLabel()) }}
-                            </span>
-                            <h2 class="mt-2 font-display text-2xl font-bold text-ink-950">{{ $election->title }}</h2>
-                            <p class="mt-1 text-sm text-ink-600">{{ $election->description }}</p>
+                <article class="rounded-[20px] border border-border bg-surface-raised p-6 sm:p-8 shadow-card space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-6">
+                        <div class="space-y-2 max-w-[68ch]">
+                            <x-status-badge
+                                :status="$election->status === \App\Models\Election::STATUS_CLOSED ? 'closed' : 'upcoming'"
+                                :label="'Sesi pemilu '.strtolower($election->statusLabel())"
+                            />
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-text">
+                                {{ $election->title }}
+                            </h2>
+                            @if($election->description)
+                                <p class="text-sm sm:text-base text-text-muted leading-relaxed">
+                                    {{ $election->description }}
+                                </p>
+                            @endif
                         </div>
-                        <div class="text-right font-mono text-xs text-ink-500">
-                            <div>Total Suara Masuk: <strong class="text-ink-950">{{ $totalVotes }}</strong></div>
-                            <div>Total DPT: <strong class="text-ink-950">{{ $totalEligible }}</strong></div>
+
+                        <div class="font-mono text-xs text-text-muted space-y-1 sm:text-right shrink-0">
+                            <div>Total suara masuk: <strong class="text-text">{{ $totalVotes }}</strong></div>
+                            <div>Total DPT: <strong class="text-text">{{ $totalEligible }}</strong></div>
                         </div>
                     </div>
 
                     @if($election->status === \App\Models\Election::STATUS_CLOSED && $results->isNotEmpty())
-                        <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="grid sm:grid-cols-2 gap-5">
                             @foreach($results as $row)
                                 @php
                                     $pct = $totalVotes > 0 ? round(($row['votes'] / $totalVotes) * 100, 1) : 0;
                                 @endphp
-                                <div class="rounded-xl border border-line bg-surface p-5">
-                                    <div class="flex items-center justify-between">
-                                        <span class="font-mono text-xs font-bold text-brand-700">PASLON 0{{ $row['candidate']->candidate_number }}</span>
-                                        <span class="font-mono text-sm font-bold text-ink-950">{{ $row['votes'] }} suara ({{ $pct }}%)</span>
+                                <div class="rounded-[16px] border border-border bg-surface p-5 space-y-3">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="font-mono text-xs font-semibold text-link">
+                                            PASLON 0{{ $row['candidate']->candidate_number }}
+                                        </span>
+                                        <span class="font-mono text-sm font-bold text-text">
+                                            {{ $row['votes'] }} suara ({{ $pct }}%)
+                                        </span>
                                     </div>
-                                    <div class="mt-2 font-display text-lg font-bold text-ink-950">
+                                    <div class="font-display text-lg font-bold text-text leading-snug">
                                         {{ $row['candidate']->ketua_name }}
                                         @if($row['candidate']->wakil_name)
                                             &amp; {{ $row['candidate']->wakil_name }}
                                         @endif
                                     </div>
-                                    <div class="mt-3 h-2 w-full rounded-full bg-bg-soft overflow-hidden">
-                                        <div class="h-full bg-brand-600 rounded-full" style="width: {{ $pct }}%"></div>
+                                    <div class="h-2.5 w-full rounded-full bg-bg-soft overflow-hidden border border-border">
+                                        <div class="h-full bg-primary rounded-full" style="width: {{ $pct }}%"></div>
                                     </div>
                                 </div>
                             @endforeach
                         </div>
+                    @elseif($election->status === \App\Models\Election::STATUS_CLOSED)
+                        <p class="text-sm text-text-muted">
+                            Sesi pemilu telah ditutup. Arsip perolehan suara tersedia setelah proses rekapitulasi selesai.
+                        </p>
                     @endif
-                </div>
+                </article>
             @endif
         </div>
     </section>

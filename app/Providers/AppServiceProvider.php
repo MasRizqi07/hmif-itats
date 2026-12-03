@@ -19,7 +19,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        View::composer(['layouts.*', 'partials.*', 'components.*'], function ($view): void {
+        View::composer(['layouts.*', 'partials.*', 'components.*', 'pages.*'], function ($view): void {
             $request = app()->bound('request') ? request() : null;
             $cacheAttr = '__hmif_view_shared';
 

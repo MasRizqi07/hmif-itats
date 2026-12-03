@@ -1,43 +1,73 @@
 @extends('layouts.app')
 
-@section('title', $activity->title.' — Kegiatan HMIF ITATS')
-@section('meta_description', $activity->summary)
+@section('title', \Illuminate\Support\Str::limit($activity->title, 43).' — HMIF ITATS')
+@section('meta_description', \Illuminate\Support\Str::limit((string) $activity->summary, 158))
 @section('og_type', 'article')
 @section('og_image', $activity->cover_url)
 
-@section('content')
-    <article class="bg-white border-b border-line">
-        <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12">
-            <a href="{{ route('kegiatan.index') }}" class="text-xs font-mono text-brand-600 hover:underline">&larr; Kembali ke Kegiatan</a>
+@php
+    $activityStatus = $activity->event_date->isFuture()
+        ? 'upcoming'
+        : ($activity->event_date->isToday() ? 'in_progress' : 'completed');
+@endphp
 
-            <div class="mt-4 flex flex-wrap items-center gap-3 text-xs font-mono text-ink-500">
-                <span class="rounded bg-brand-50 px-2.5 py-1 text-brand-700 font-semibold">{{ $activity->category }}</span>
-                <time datetime="{{ $activity->event_date->format('Y-m-d') }}">
+@section('content')
+    <article class="bg-bg border-b border-border">
+        <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-6">
+            <div>
+                <a
+                    href="{{ route('kegiatan.index') }}"
+                    class="min-h-11 inline-flex items-center gap-1.5 text-sm font-medium text-link hover:underline"
+                >
+                    <span aria-hidden="true">&larr;</span>
+                    <span>Semua kegiatan</span>
+                </a>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 text-xs text-text-muted">
+                <x-status-badge :status="$activityStatus" />
+                <span class="rounded-full border border-border bg-surface px-3 py-1 font-medium text-text">
+                    {{ $activity->category }}
+                </span>
+                <time datetime="{{ $activity->event_date->format('Y-m-d') }}" class="font-mono">
                     {{ $activity->event_date->translatedFormat('d F Y') }}
                 </time>
                 @if($activity->location)
-                    <span>&middot; {{ $activity->location }}</span>
+                    <span class="font-mono">&middot; {{ $activity->location }}</span>
                 @endif
             </div>
 
-            <h1 class="mt-3 font-display text-3xl sm:text-4xl font-extrabold text-ink-950 leading-tight">
+            <h1
+                class="font-display font-extrabold text-text leading-[1.08] tracking-[-0.025em]"
+                style="font-size: clamp(2rem, 1rem + 3vw, 3.25rem);"
+            >
                 {{ $activity->title }}
             </h1>
 
             @if($activity->workProgram)
-                <p class="mt-3 text-sm text-ink-500">
-                    Bagian dari Program Kerja:
-                    <strong class="text-ink-900">{{ $activity->workProgram->title }}</strong>
+                <p class="text-sm text-text-muted">
+                    Bagian dari program kerja:
+                    <strong class="text-text font-semibold">{{ $activity->workProgram->title }}</strong>
                     @if($activity->workProgram->division)
                         ({{ $activity->workProgram->division->name }})
                     @endif
                 </p>
             @endif
 
-            <img src="{{ $activity->cover_url }}" alt="{{ $activity->title }}" class="mt-8 w-full max-h-[460px] object-cover rounded-2xl border border-line">
+            <x-window-card
+                :filename="$activity->slug.'.jpg'"
+                :date="$activity->event_date->translatedFormat('d M Y')"
+                :image="$activity->cover_url"
+                :alt="$activity->title"
+                aspect="aspect-[16/10]"
+                :imgWidth="960"
+                :imgHeight="600"
+                sizes="(max-width: 896px) calc(100vw - 32px), 832px"
+                fetchpriority="high"
+            />
 
-            <div class="mt-8 space-y-4 text-ink-700 leading-relaxed text-base">
-                @foreach(preg_split("/\r\n|\n|\r/", $activity->content) as $paragraph)
+            <div class="max-w-[68ch] space-y-4 text-base text-text leading-relaxed pt-2">
+                @foreach(preg_split("/\r\n|\n|\r/", (string) $activity->content) as $paragraph)
                     @if(trim($paragraph) !== '')
                         <p>{{ $paragraph }}</p>
                     @endif
@@ -45,30 +75,63 @@
             </div>
 
             @if($activity->registration_url)
-                <div class="mt-8 rounded-2xl border border-brand-200 bg-brand-50 p-5 flex flex-wrap items-center justify-between gap-4">
-                    <div>
-                        <div class="font-display font-bold text-ink-950">Tautan Pendaftaran Kegiatan</div>
-                        <div class="text-sm text-ink-600">Daftar melalui formulir resmi yang disediakan panitia.</div>
+                <div class="max-w-[68ch] rounded-[20px] border border-border bg-surface-raised p-6 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <h2 class="font-display text-lg font-bold text-text">
+                            Pendaftaran kegiatan
+                        </h2>
+                        <p class="text-sm text-text-muted">
+                            Daftar melalui tautan formulir resmi yang disediakan panitia.
+                        </p>
                     </div>
-                    <a href="{{ $activity->registration_url }}" target="_blank" rel="noopener noreferrer"
-                        class="rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 transition">
-                        Daftar Sekarang &nearr;
-                    </a>
+                    <x-button
+                        variant="primary"
+                        :href="$activity->registration_url"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="shrink-0"
+                    >
+                        <span>Daftar sekarang</span>
+                        <x-icon name="arrow-up-right" size="16" />
+                    </x-button>
                 </div>
             @endif
         </div>
     </article>
 
     @if($related->isNotEmpty())
-        <section class="py-12 bg-surface">
-            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <h2 class="font-display text-xl font-bold text-ink-950 mb-5">Kegiatan Lainnya</h2>
-                <div class="grid sm:grid-cols-3 gap-5">
+        <section aria-labelledby="related-activities-title" class="py-14 lg:py-20 bg-surface">
+            <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-8">
+                <x-section-header
+                    id="related-activities-title"
+                    title="Kegiatan lainnya"
+                    action-label="Lihat semua"
+                    :action-href="route('kegiatan.index')"
+                />
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     @foreach($related as $item)
-                        <a href="{{ route('kegiatan.show', $item->slug) }}" class="rounded-xl border border-line bg-white p-4 hover:border-brand-500 transition">
-                            <div class="font-mono text-xs text-ink-500">{{ $item->event_date->translatedFormat('d M Y') }}</div>
-                            <div class="mt-1 font-display font-bold text-ink-950">{{ $item->title }}</div>
-                        </a>
+                        @php
+                            $itemStatus = $item->event_date->isFuture()
+                                ? 'upcoming'
+                                : ($item->event_date->isToday() ? 'in_progress' : 'completed');
+                        @endphp
+                        <x-window-card
+                            :filename="$item->slug.'.jpg'"
+                            :date="$item->event_date->translatedFormat('d M Y')"
+                            :image="$item->cover_url"
+                            :alt="$item->title"
+                            aspect="aspect-[4/3]"
+                            :imgWidth="720"
+                            :imgHeight="540"
+                            :href="route('kegiatan.show', $item->slug)"
+                            :title="$item->title"
+                            :summary="$item->summary"
+                        >
+                            <x-slot:badge>
+                                <x-status-badge :status="$itemStatus" />
+                            </x-slot:badge>
+                        </x-window-card>
                     @endforeach
                 </div>
             </div>

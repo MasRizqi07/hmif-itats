@@ -1,103 +1,174 @@
 @extends('layouts.app')
 
-@section('title', 'Program Kerja HMIF ITATS — Realisasi & Rencana Kabinet')
-@section('meta_description', 'Daftar program kerja resmi HMIF ITATS beserta status pelaksanaan dan penanggung jawab divisi.')
+@section('title', 'Program Kerja — HMIF ITATS')
+@section('meta_description', 'Daftar resmi program kerja kabinet HMIF ITATS lengkap dengan divisi pengampu, kolaborator, dan status pelaksanaan.')
 
 @section('content')
-    <section class="bg-band text-band-text py-14 border-b border-border bg-tech-grid">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="font-mono text-xs text-on-band uppercase tracking-wider">Transparansi Kerja</div>
-            <h1 class="mt-2 font-display text-3xl sm:text-4xl font-extrabold">Program Kerja</h1>
-            <p class="mt-2 text-band-muted max-w-2xl">
+    <section class="bg-band text-band-text border-b border-border-on-band">
+        <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-6">
+            <div class="space-y-4">
                 @if($period)
-                    Daftar terpadu program kerja Periode {{ $period->name }} ({{ $period->cabinet_name }}).
-                @else
-                    Daftar terpadu program kerja HMIF ITATS.
+                    <p class="font-editorial text-xl sm:text-2xl text-on-band leading-snug">
+                        {{ $period->cabinet_name }} &middot; {{ $period->name }}
+                    </p>
                 @endif
-            </p>
 
-            <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl">
-                <div class="rounded-xl border border-border bg-band/80 p-4">
-                    <div class="font-mono text-xs text-band-muted">Total Proker</div>
-                    <div class="font-display text-2xl font-bold mt-1">{{ $summary['total'] }}</div>
+                <h1
+                    class="font-display font-extrabold text-band-text leading-[1.05] tracking-[-0.025em]"
+                    style="font-size: clamp(2.25rem, 1rem + 4vw, 3.75rem);"
+                >
+                    Program Kerja
+                </h1>
+
+                <p class="text-base text-band-muted leading-relaxed max-w-[68ch]">
+                    @if($period)
+                        Daftar program kerja resmi {{ $period->cabinet_name }} periode {{ $period->name }} beserta divisi pengampu dan catatan penanggung jawab.
+                    @else
+                        Daftar program kerja resmi HMIF ITATS.
+                    @endif
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl">
+                <div class="rounded-[16px] border border-border-on-band px-4 py-3.5">
+                    <div class="text-xs text-band-muted">Total program kerja</div>
+                    <div class="font-display text-2xl font-bold text-band-text mt-1">{{ $summary['total'] }}</div>
                 </div>
-                <div class="rounded-xl border border-border bg-band/80 p-4">
-                    <div class="font-mono text-xs text-on-band">Terlaksana</div>
-                    <div class="font-display text-2xl font-bold mt-1">{{ $summary['completed'] }}</div>
+                <div class="rounded-[16px] border border-border-on-band px-4 py-3.5">
+                    <div class="text-xs text-band-muted">Direncanakan</div>
+                    <div class="font-display text-2xl font-bold text-on-band mt-1">{{ $summary['planned'] }}</div>
                 </div>
-                <div class="rounded-xl border border-border bg-band/80 p-4">
-                    <div class="font-mono text-xs text-on-band">Berjalan</div>
-                    <div class="font-display text-2xl font-bold mt-1">{{ $summary['in_progress'] }}</div>
+                <div class="rounded-[16px] border border-border-on-band px-4 py-3.5">
+                    <div class="text-xs text-band-muted">Berjalan</div>
+                    <div class="font-display text-2xl font-bold text-band-text mt-1">{{ $summary['in_progress'] }}</div>
                 </div>
-                <div class="rounded-xl border border-border bg-band/80 p-4">
-                    <div class="font-mono text-xs text-band-muted">Direncanakan</div>
-                    <div class="font-display text-2xl font-bold mt-1">{{ $summary['planned'] }}</div>
+                <div class="rounded-[16px] border border-border-on-band px-4 py-3.5">
+                    <div class="text-xs text-band-muted">Terlaksana</div>
+                    <div class="font-display text-2xl font-bold text-band-text mt-1">{{ $summary['completed'] }}</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="py-12 bg-surface">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <form method="GET" action="{{ route('proker.index') }}" class="mb-8 flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-white p-4">
-                <select name="divisi" class="rounded-lg border border-line bg-surface px-3 py-2 text-sm">
-                    <option value="">Semua Divisi</option>
-                    @foreach($divisions as $division)
-                        <option value="{{ $division->slug }}" @selected($selectedDivision === $division->slug)>
-                            {{ $division->code }} — {{ $division->name }}
-                        </option>
-                    @endforeach
-                </select>
-                <select name="status" class="rounded-lg border border-line bg-surface px-3 py-2 text-sm">
-                    <option value="">Semua Status</option>
-                    @foreach(\App\Models\WorkProgram::STATUSES as $key => $label)
-                        <option value="{{ $key }}" @selected($selectedStatus === $key)>{{ $label }}</option>
-                    @endforeach
-                </select>
-                <button type="submit" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition">
-                    Terapkan Filter
-                </button>
-                @if($selectedDivision || $selectedStatus)
-                    <a href="{{ route('proker.index') }}" class="text-sm font-medium text-ink-500 hover:text-ink-950">Reset</a>
-                @endif
+    <section class="py-14 lg:py-20 bg-bg">
+        <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-8">
+            <form
+                method="GET"
+                action="{{ route('proker.index') }}"
+                class="rounded-[20px] border border-border bg-surface-raised p-4 sm:p-5 shadow-card flex flex-col sm:flex-row flex-wrap sm:items-end gap-4"
+            >
+                <div class="flex-1 min-w-[200px] space-y-1.5">
+                    <label for="filter-divisi" class="block text-sm font-semibold text-text">
+                        Divisi pengampu
+                    </label>
+                    <select
+                        id="filter-divisi"
+                        name="divisi"
+                        class="w-full min-h-11 rounded-[12px] border border-border-input bg-surface px-3.5 py-2.5 text-sm text-text"
+                    >
+                        <option value="">Semua divisi</option>
+                        @foreach($divisions as $division)
+                            <option value="{{ $division->slug }}" @selected($selectedDivision === $division->slug)>
+                                {{ $division->code }} — {{ $division->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="sm:w-56 space-y-1.5">
+                    <label for="filter-status" class="block text-sm font-semibold text-text">
+                        Status
+                    </label>
+                    <select
+                        id="filter-status"
+                        name="status"
+                        class="w-full min-h-11 rounded-[12px] border border-border-input bg-surface px-3.5 py-2.5 text-sm text-text"
+                    >
+                        <option value="">Semua status</option>
+                        @foreach(\App\Models\WorkProgram::STATUSES as $key => $label)
+                            <option value="{{ $key }}" @selected($selectedStatus === $key)>{{ $label }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <x-button type="submit" variant="primary">
+                        Terapkan filter
+                    </x-button>
+
+                    @if($selectedDivision || $selectedStatus)
+                        <x-button variant="secondary" :href="route('proker.index')">
+                            Reset
+                        </x-button>
+                    @endif
+                </div>
             </form>
 
-            <div class="grid md:grid-cols-2 gap-5">
-                @forelse($programs as $program)
-                    @php
-                        $badgeColor = match ($program->status) {
-                            'completed' => 'bg-success-surface text-success border-success',
-                            'in_progress' => 'bg-warning-surface text-text border-border',
-                            default => 'bg-bg-soft text-text-muted border-border',
-                        };
-                    @endphp
-                    <article class="rounded-2xl border border-line bg-white p-6 flex flex-col justify-between">
-                        <div>
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="font-mono text-xs text-brand-700 font-semibold">
-                                    {{ $program->division->code }} &middot; {{ $program->division->name }}
-                                </span>
-                                <span class="font-mono text-xs px-2.5 py-1 rounded-full border font-semibold {{ $badgeColor }}">
-                                    {{ $program->statusLabel() }}
-                                </span>
-                            </div>
-                            <h2 class="mt-3 font-display text-lg font-bold text-ink-950">{{ $program->title }}</h2>
-                            <p class="mt-2 text-sm text-ink-600 leading-relaxed">{{ $program->description }}</p>
-                        </div>
+            @if($programs->isNotEmpty())
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    @foreach($programs as $program)
+                        @php
+                            $rawDesc = (string) ($program->description ?? '');
+                            $collaboratorNote = null;
+                            if (preg_match('/Penanggung jawab PDF:\s*([^.)]+)/i', $rawDesc, $m)) {
+                                $collaboratorNote = trim($m[1]);
+                            }
+                        @endphp
+                        <article class="rounded-[20px] border border-border bg-surface-raised p-6 shadow-card flex flex-col justify-between gap-5 min-w-0">
+                            <div class="space-y-3">
+                                <div class="flex flex-wrap items-center justify-between gap-3">
+                                    @if($program->division)
+                                        <a
+                                            href="{{ route('divisi.show', $program->division->slug) }}"
+                                            class="min-h-11 inline-flex items-center font-mono text-xs font-semibold text-link hover:underline"
+                                        >
+                                            {{ $program->division->code }} &middot; {{ $program->division->name }}
+                                        </a>
+                                    @endif
 
-                        <div class="mt-5 pt-4 border-t border-line flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-ink-500">
-                            <span>Target: {{ optional($program->target_date)->translatedFormat('d M Y') ?? 'Fleksibel' }}</span>
-                            @if($program->target_participants)
-                                <span>Sasaran: {{ $program->target_participants }} peserta</span>
-                            @endif
-                        </div>
-                    </article>
-                @empty
-                    <div class="md:col-span-2 rounded-2xl border border-line bg-white p-10 text-center text-sm text-ink-500">
-                        Tidak ada program kerja yang cocok dengan filter yang dipilih.
-                    </div>
-                @endforelse
-            </div>
+                                    <x-status-badge
+                                        :status="$program->status"
+                                        :label="$program->statusLabel()"
+                                    />
+                                </div>
+
+                                <h2 class="font-display text-lg sm:text-xl font-bold text-text leading-snug">
+                                    {{ $program->title }}
+                                </h2>
+
+                                @if($rawDesc !== '')
+                                    <p class="text-sm text-text-muted leading-relaxed">
+                                        {{ $rawDesc }}
+                                    </p>
+                                @endif
+                            </div>
+
+                            <div class="pt-4 border-t border-border space-y-2 text-xs text-text-muted">
+                                @if($collaboratorNote)
+                                    <div class="font-medium text-text">
+                                        Penanggung jawab &amp; kolaborator: <span class="text-text-muted font-normal">{{ $collaboratorNote }}</span>
+                                    </div>
+                                @endif
+
+                                <div class="font-mono flex flex-wrap items-center justify-between gap-2">
+                                    <span>
+                                        Target: {{ $program->target_date ? $program->target_date->translatedFormat('d F Y') : 'Belum dijadwalkan' }}
+                                    </span>
+                                    @if($program->target_participants)
+                                        <span>Sasaran: {{ $program->target_participants }} peserta</span>
+                                    @endif
+                                </div>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+            @else
+                <x-empty-state
+                    message="Tidak ada program kerja yang cocok dengan filter yang dipilih."
+                    action-label="Tampilkan semua program kerja"
+                    :action-href="route('proker.index')"
+                />
+            @endif
         </div>
     </section>
 @endsection

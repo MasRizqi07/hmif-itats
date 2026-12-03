@@ -18,6 +18,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DivisionController;
 use App\Http\Controllers\ElectionController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\MerchandiseController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\WorkProgramController;
 use Illuminate\Support\Facades\Route;
@@ -49,6 +50,8 @@ Route::get('/kontak', [ContactController::class, 'index'])->name('kontak');
 Route::post('/kontak', [ContactController::class, 'store'])
     ->middleware('throttle:5,1')
     ->name('kontak.store');
+
+Route::get('/merchandise', [MerchandiseController::class, 'index'])->name('merchandise');
 
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');

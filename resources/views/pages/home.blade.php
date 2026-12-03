@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'HMIF ITATS — Portal Resmi Himpunan Mahasiswa Teknik Informatika ITATS')
-@section('meta_description', 'Portal resmi Himpunan Mahasiswa Teknik Informatika Institut Teknologi Adhi Tama Surabaya: informasi program kerja, divisi, kegiatan, dan pengumuman resmi.')
+@section('title', 'HMIF ITATS — Himpunan Mahasiswa Teknik Informatika')
+@section('meta_description', 'Portal resmi HMIF Institut Teknologi Adhi Tama Surabaya: informasi program kerja, divisi, kegiatan, dan pengumuman resmi.')
 
 @push('structured_data')
 <script type="application/ld+json">

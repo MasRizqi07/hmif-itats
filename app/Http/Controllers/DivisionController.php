@@ -19,7 +19,11 @@ class DivisionController extends Controller
                 ->get()
             : collect();
 
-        return view('pages.divisi.index', compact('period', 'divisions'));
+        $rawTaglines = OrganizationSetting::getValue('division_taglines', '{}');
+        $decodedTaglines = json_decode((string) $rawTaglines, true);
+        $divisionTaglines = is_array($decodedTaglines) ? $decodedTaglines : [];
+
+        return view('pages.divisi.index', compact('period', 'divisions', 'divisionTaglines'));
     }
 
     public function show(string $slug): View

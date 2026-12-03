@@ -7,6 +7,7 @@ use App\Models\Announcement;
 use App\Models\Division;
 use App\Models\Period;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Route;
 
 class SitemapController extends Controller
 {
@@ -23,7 +24,16 @@ class SitemapController extends Controller
             ['loc' => route('kegiatan.index'), 'lastmod' => now()->toAtomString(), 'priority' => '0.9'],
             ['loc' => route('pengumuman.index'), 'lastmod' => now()->toAtomString(), 'priority' => '0.9'],
             ['loc' => route('kontak'), 'lastmod' => now()->toAtomString(), 'priority' => '0.7'],
+            ['loc' => route('pemilu.index'), 'lastmod' => now()->toAtomString(), 'priority' => '0.7'],
         ]);
+
+        if (! empty(config('merchandise.items', [])) && Route::has('merchandise')) {
+            $urls->push([
+                'loc' => route('merchandise'),
+                'lastmod' => now()->toAtomString(),
+                'priority' => '0.7',
+            ]);
+        }
 
         if ($period) {
             Division::query()->where('period_id', $period->id)->get()->each(function (Division $div) use ($urls): void {

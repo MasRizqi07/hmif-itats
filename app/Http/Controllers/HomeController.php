@@ -326,7 +326,7 @@ class HomeController extends Controller
     {
         $period = Period::current();
         $coreMembers = $period
-            ? $period->boardMembers()->where('is_core', true)->get()
+            ? $period->boardMembers()->where('is_core', true)->orderBy('sort_order')->get()
             : collect();
         $allPeriods = Period::query()->orderByDesc('is_active')->orderByDesc('name')->get();
 
@@ -336,6 +336,7 @@ class HomeController extends Controller
     public function struktur(Request $request): View
     {
         $allPeriods = Period::query()->orderByDesc('is_active')->orderByDesc('name')->get();
+        $hasArchivePeriods = $allPeriods->where('is_active', false)->isNotEmpty();
         $requestedPeriod = $request->query('periode');
 
         $selectedPeriod = $requestedPeriod
@@ -343,13 +344,22 @@ class HomeController extends Controller
             : null;
         $selectedPeriod ??= Period::current();
 
+        $advisors = collect();
         $coreMembers = collect();
         $divisions = collect();
 
         if ($selectedPeriod) {
+            $advisors = BoardMember::query()
+                ->where('period_id', $selectedPeriod->id)
+                ->where('is_core', false)
+                ->whereNull('division_id')
+                ->orderBy('sort_order')
+                ->get();
+
             $coreMembers = BoardMember::query()
                 ->where('period_id', $selectedPeriod->id)
                 ->where('is_core', true)
+                ->whereNull('division_id')
                 ->orderBy('sort_order')
                 ->get();
 
@@ -360,7 +370,9 @@ class HomeController extends Controller
 
         return view('pages.struktur', compact(
             'allPeriods',
+            'hasArchivePeriods',
             'selectedPeriod',
+            'advisors',
             'coreMembers',
             'divisions'
         ));

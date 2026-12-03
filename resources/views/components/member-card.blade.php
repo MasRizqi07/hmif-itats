@@ -38,11 +38,11 @@
         @endif
     </div>
 
-    <div class="space-y-0.5">
-        <h3 class="font-display text-base font-semibold leading-snug text-text">
+    <div class="space-y-0.5 min-w-0">
+        <h3 class="font-display text-sm sm:text-base font-semibold leading-snug text-text break-words">
             {{ $name }}
         </h3>
-        <p class="text-sm text-text-muted">
+        <p class="text-xs sm:text-sm text-text-muted break-words">
             {{ $position }}
         </p>
     </div>
