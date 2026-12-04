@@ -1,6 +1,6 @@
 # PRD — Redesain Tampilan Website HMIF ITATS
 
-> Versi 1.3 · 28 November 2026 (v1.1: keputusan D1–D5 · v1.2: arsip, seeder resmi vs demo, avatar · v1.3: keadaan produksi kosong, tagline kabinet, seeder sekali-jalan, target LCP) · Pemilik produk: Kahim HMIF ITATS · Pelaksana: agen coding (Antigravity) di bawah pengawasan Kahim.
+> Versi 1.4 · 3 Desember 2026 (v1.1: keputusan D1–D5 · v1.2: arsip, seeder resmi vs demo, avatar · v1.3: produksi kosong, tagline, seeder sekali-jalan, LCP · v1.4: CTA keadaan kosong, kontras kedua tema terukur dari DOM, avatar monogram, hosting) · Pemilik produk: Kahim HMIF ITATS · Pelaksana: agen coding (Antigravity) di bawah pengawasan Kahim.
 > Dokumen pendamping: `DESIGN.md` (visual) dan `ANTIGRAVITY_REDESIGN_MASTER_PROMPT.md` (eksekusi bertahap).
 
 ---
@@ -38,6 +38,7 @@ Redesain berjalan di repo lokal dan **tidak di-deploy** sebelum prasyarat tata k
 | D6 | **Tagline kabinet:** "CONNECT. INNOVATE. EMPOWER." dipakai sebagai judul utama beranda (tiga baris). Nilainya disimpan di `organization_settings` sehingga bisa diganti tanpa mengubah kode | Diputuskan (default) | Kahim |
 | D7 | **Status 12 program kerja:** PDF tidak memuat status atau tanggal. Default semua `planned` tanpa tanggal; Kahim memperbaruinya lewat panel admin setelah tayang | Diputuskan (default) | Kahim |
 | D8 | **Program kerja lintas divisi:** skema mewajibkan satu divisi per program. Dipetakan ke divisi pengampu utama (Opsi A), kolaborator asli ditulis di deskripsi. Tabel pemetaan dikonfirmasi Kahim | Menunggu konfirmasi tabel | Kahim |
+| D9 | **Hosting dan domain produksi:** minta UPT/Pusba kampus menyediakan hosting atau subdomain di `itats.ac.id` (kepemilikan institusional menyelesaikan masalah serah terima). Bila tidak bisa, pilih VPS/hosting PHP 8.2+ dengan MySQL/MariaDB (bukan SQLite) di bawah akun organisasi, bukan akun pribadi | Terbuka | Kahim + Divisi 6 |
 
 ## 4. Prioritas
 
@@ -62,19 +63,22 @@ Setiap kriteria harus bisa dijadikan satu kasus uji. Kriteria yang tidak bisa di
 - **AC-1.7** Given keadaan AC-1.6, Then beranda tetap utuh: hero, strip statistik (hanya nilai > 0), ticker berisi slogan dan tagline, daftar divisi dari database, dan seksi **Program kerja** (dari `work_programs`) menggantikan "Kegiatan terbaru".
 - **AC-1.8** Given tidak ada kegiatan berfoto sampul, Then kartu jendela hero memakai set foto dokumentasi statis di `public/image/` dengan keterangan berupa **nama berkas saja** (tanpa judul kegiatan atau tanggal karangan).
 - **AC-1.9** Given keadaan produksi segar dan keadaan demo lokal, Then keduanya diverifikasi terpisah (tes + tangkapan layar); verifikasi hanya pada data demo tidak dianggap cukup.
+- **AC-1.10** Given produksi segar (nol kegiatan), Then CTA utama hero mengarah ke halaman yang berisi ("Kenali kabinet" → `/struktur`), CTA kedua "Lihat program kerja", dan tidak ada CTA utama atau blok bento berukuran terbesar yang mengarah ke halaman kosong. Blok "Kegiatan" tampil kecil sampai ada kegiatan terbit.
+- **AC-1.11** Kartu program kerja di beranda hanya menampilkan nama divisi, **tidak pernah kode atau slug internal** (mis. "DIV-01 · psdm"), dan memilih program dari divisi berbeda bila memungkinkan.
 
 ### US-2 — Pengunjung HP mendapat pengalaman cepat dan rapi
 - **AC-2.1** Given viewport 360×800, When `/` dimuat, Then `document.documentElement.scrollWidth <= window.innerWidth`.
 - **AC-2.2** Given viewport 360px, Then semua elemen interaktif punya area sentuh ≥ 44×44px dan jarak antar-target ≥ 8px.
 - **AC-2.3** Gambar LCP di `/` berukuran ≤ 180 KB dan memiliki `fetchpriority="high"`; gambar lain di bawah lipatan `loading="lazy"`.
 - **AC-2.4** CLS pada `/` < 0,1.
-- **AC-2.5** Pada Lighthouse mobile untuk `/`, LCP ≤ 2,5 s dan Performance ≥ 90 (R2 mengukur LCP 3,4 s dan Performance 92; target LCP dikerjakan di R2.1/R4).
+- **AC-2.5** Pada Lighthouse mobile untuk `/`, LCP ≤ 2,5 s dan Performance ≥ 90. R2.1 mengukur LCP 2,6 s dan Performance 93 di `php artisan serve` (TTFB ±990 ms, tanpa gzip). Verifikasi akhir dilakukan di **staging ber-gzip dengan OPcache**; sampai itu statusnya PARTIAL.
 
 ### US-3 — Pengunjung memilih tema terang atau gelap
 - **AC-3.1** Given perangkat memakai `prefers-color-scheme: dark` dan belum ada pilihan tersimpan, When halaman dimuat, Then atribut `data-theme="dark"` sudah terpasang sebelum render pertama (tanpa kedipan terang).
 - **AC-3.2** Given saya menekan toggle tema, When saya memuat ulang halaman, Then tema pilihan saya bertahan.
 - **AC-3.3** Kontras dihitung terpisah untuk tema terang dan gelap; semua pasangan teks memenuhi ≥ 4,5:1 (teks besar dan komponen UI ≥ 3:1).
 - **AC-3.4** Tombol toggle punya teks aksesibel ("Mode gelap"/"Mode terang") dan `aria-pressed`.
+- **AC-3.5** Tidak ada utilitas warna tanpa token di view: pencarian mencakup `bg-white`, `text-white`, `bg-black`, `text-black`, `border-white`, `fill-`/`stroke-` bawaan, nilai sembarang `[#…]`, dan `rgb(`/`hsl(`. Pencarian yang hanya mencocokkan pola berangka dianggap tidak cukup.
 
 ### US-4 — Pengunjung melihat struktur organisasi yang benar dan aman
 - **AC-4.1** Given periode aktif, When saya membuka `/struktur`, Then pengurus inti dan anggota tiap divisi tampil sesuai database, dikelompokkan per divisi.
@@ -83,6 +87,7 @@ Setiap kriteria harus bisa dijadikan satu kasus uji. Kriteria yang tidak bisa di
 - **AC-4.4** Given sebuah divisi tanpa anggota, Then tampil `x-empty-state` "Anggota divisi ini belum ditambahkan." tanpa mengosongkan seksi.
 - **AC-4.5** Given foto anggota tidak ada, Then avatar bawaan sadar-tema tampil utuh (tidak terpotong, tidak menyilaukan di tema gelap) dan tidak ada permintaan gambar 404.
 - **AC-4.6** Given 5 Pelindung/Penasihat/Dosen Pembina di database (`is_core = false`, tanpa divisi), When saya membuka `/struktur`, Then mereka tampil di seksi tersendiri di atas BPH dengan nama dan jabatan saja (tanpa NIP, telepon, atau email).
+- **AC-4.7** Given anggota tanpa foto, Then avatar berupa **monogram inisial** sadar-tema (bukan siluet seragam), dan `/struktur` tidak menampilkan label kecil kapital mono bernomor ("01 // INTI") atau kode internal.
 
 ### US-5 — Pengunjung menjelajahi kegiatan
 - **AC-5.1** Given kegiatan terbit, When saya membuka `/kegiatan`, Then daftar berurut `event_date` menurun dan tanggal tampil format Indonesia ("28 November 2025") dari kolom database.
@@ -116,6 +121,7 @@ Setiap kriteria harus bisa dijadikan satu kasus uji. Kriteria yang tidak bisa di
 - **AC-10.3** Given menu mobile terbuka, Then fokus terkunci di dalamnya dan `Esc` menutupnya.
 - **AC-10.4** Ticker memiliki tombol jeda yang bisa dioperasikan keyboard.
 - **AC-10.5** Lighthouse mobile pada `/`, `/struktur`, `/kegiatan`, `/pengumuman`, `/kontak`: Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 95; Performance ≥ 85 pada `/`. Bila tidak dapat dijalankan, statusnya UNVERIFIED.
+- **AC-10.6** Kontras dihitung dari DOM yang dirender untuk **setiap teks terlihat** di seluruh halaman publik pada kedua tema dan lebar 360/1280 px: 0 pelanggaran (< 4,5:1 teks biasa, < 3:1 teks besar/komponen UI). Lighthouse hanya mengukur satu tema (terang), jadi **tidak cukup** untuk tema gelap.
 
 ### US-11 — Konsistensi data tanpa angka karangan
 - **AC-11.1** Given statistik hero, Then setiap angka dihitung dari database; statistik bernilai 0 disembunyikan.

@@ -1,6 +1,6 @@
 # DESIGN.md — Redesign Website HMIF ITATS
 
-> Versi 1.3 · 28 November 2026 (v1.1: palet logo asli · v1.2: avatar, token pita, kontras terukur · v1.3: tagline kabinet sebagai judul hero, dua keadaan data, seksi pembina) · Stack target: Laravel 12 + Blade + Tailwind CSS v4 + Vite (sudah ada di repo).
+> Versi 1.4 · 3 Desember 2026 (v1.1: palet logo · v1.2: avatar, token pita, kontras · v1.3: tagline hero, dua keadaan data, seksi pembina · v1.4: CTA keadaan kosong, avatar monogram, larangan kode internal dan label bernomor) · Stack target: Laravel 12 + Blade + Tailwind CSS v4 + Vite (sudah ada di repo).
 > Dokumen ini adalah **sumber kebenaran visual**. Kalau ada konflik dengan view yang sudah ada, dokumen ini menang. Kalau ada konflik dengan `PRD.md`, PRD menang untuk *apa yang dibangun*, dokumen ini menang untuk *bagaimana tampilannya*.
 
 ---
@@ -257,7 +257,7 @@ Semua berupa **Blade anonymous component** di `resources/views/components/`. Tid
 | `x-now-card` | Kartu "Sedang berlangsung". Prioritas isi: (1) pemilu berstatus dibuka → (2) kegiatan/oprec yang akan datang atau sedang berjalan terdekat → (3) pengumuman tersemat terbaru → (4) kegiatan selesai terakhir berlabel "Terakhir". **Tidak pernah** tampil sebagai tulisan kosong "Belum ada kegiatan". |
 | `x-bento-nav` | Navigasi cepat asimetris: 1 blok besar (Kegiatan) + 3 blok kecil (Struktur, Program kerja, Pengumuman). Bukan empat kartu identik. |
 | `x-section-header` | Judul seksi + tautan "Lihat semua" opsional. Tanpa label kecil di atas judul. |
-| `x-member-card` | Foto (rasio 4:5), nama, jabatan. **Tanpa NPM.** Avatar bawaan adalah **SVG inline yang sadar tema** (latar `--surface-raised`, siluet `--text-muted`, tanpa hex, siluet berada di dalam area aman sehingga tidak terpotong bingkai) dan **bukan** berkas statis berwarna terang di `public/` (bug R1: lingkaran abu terang menyilaukan di tema gelap dan terpotong di tepi kartu). |
+| `x-member-card` | Foto (rasio 4:5), nama, jabatan. **Tanpa NPM.** Avatar bawaan adalah **monogram inisial** (satu atau dua huruf dari nama, di atas latar tonal sadar tema; bukan siluet seragam) berupa **SVG/HTML inline yang sadar tema** (latar `--surface-raised`, siluet `--text-muted`, tanpa hex, siluet berada di dalam area aman sehingga tidak terpotong bingkai) dan **bukan** berkas statis berwarna terang di `public/` (bug R1: lingkaran abu terang menyilaukan di tema gelap dan terpotong di tepi kartu). |
 | `x-division-item` | Baris daftar dua kolom (nama divisi + deskripsi singkat), dibatasi garis tipis. Bukan kartu. |
 | `x-status-badge` | Selesai / Berjalan / Akan datang. Selalu **ikon + teks**, bukan warna saja. |
 | `x-empty-state` | Satu kalimat penjelasan + satu aksi. Contoh: "Anggota divisi ini belum ditambahkan." |
@@ -354,6 +354,7 @@ Produksi segar setelah seeding resmi **tidak punya kegiatan, pengumuman, atau pe
 | Strip statistik | Nilai > 0 saja | Divisi, pengurus, program kerja, periode (nilai > 0 saja; "kegiatan selesai" tersembunyi) |
 | Seksi kedua | "Kegiatan terbaru" (kartu jendela) | "Program kerja" (3 teratas dari `work_programs`, tautan ke `/proker`) |
 | Pita penutup | "Gabung HMIF" hanya bila ada kegiatan oprec mendatang; selain itu "Ikuti kabar terbaru" | "Ikuti kabar terbaru" → Instagram |
+| CTA utama hero dan urutan bento | "Lihat kegiatan" utama; blok Kegiatan besar | "Kenali kabinet" (→ `/struktur`) utama, "Lihat program kerja" kedua; blok Struktur besar, Kegiatan kecil. **Tidak ada CTA utama atau blok terbesar yang mengarah ke halaman kosong** |
 
 Aturan: tidak ada seksi yang tampil sebagai kotak kosong. Seksi tanpa isi disembunyikan atau digantikan sesuai tabel. Tidak ada teks "[CONTOH]" di produksi.
 
@@ -418,7 +419,8 @@ Prinsip: gerak yang tidak dipicu pengguna dipakai **sangat sedikit**.
 4. Animasi fade-slide-up di setiap seksi dan hover-lift di setiap kartu.
 5. Latar krem + serif + terakota; latar hampir hitam + satu hijau asam.
 6. Tema gelap hasil membalik warna terang; hitam murni; bayangan terang disalin ke gelap.
-7. Emoji sebagai ikon; nilai hex di file komponen; utilitas warna bawaan Tailwind di view.
+7. Emoji sebagai ikon; nilai hex di file komponen; utilitas warna bawaan Tailwind di view (termasuk `bg-white`, `text-white`, `bg-black` yang tidak berangka).
+8. Kode atau slug internal di UI publik ("DIV-01 · psdm"); label kecil kapital mono bernomor ("01 // INTI", "02 // BIDANG KERJA"); permukaan terang di dalam tema gelap yang membuat judul tak terbaca.
 
 ---
 
@@ -430,6 +432,7 @@ Setiap butir harus punya bukti mentah di laporan fase (lihat `ANTIGRAVITY_REDESI
 - [ ] Tidak ada elemen yang terpotong bingkainya (avatar, foto, logo) pada 360/768/1280 px di kedua tema.
 - [ ] Elemen di dalam pita (footer, ticker) memakai token pita; batas tombol terlihat di **kedua** tema.
 - [ ] Kontras dihitung dengan skrip per tema (terang **dan** gelap) untuk pasangan: teks/bg, muted/bg, on-primary/primary, link/bg, teks di atas overlay foto. Tabel hasil ditempel.
+- [ ] **Kontras dari DOM** untuk setiap teks terlihat di semua halaman publik, kedua tema, 360 dan 1280 px: 0 pelanggaran. Lighthouse tidak cukup karena hanya mengukur tema terang.
 - [ ] Dua tema benar-benar ditoggle dan di-screenshot di 360, 768, 1280px (6 gambar per halaman utama), bukan disimpulkan dari satu tema.
 - [ ] Tidak ada kedipan tema saat muat ulang; pilihan tema bertahan setelah reload.
 - [ ] Tidak ada scroll horizontal di 360px (`document.documentElement.scrollWidth <= window.innerWidth`).

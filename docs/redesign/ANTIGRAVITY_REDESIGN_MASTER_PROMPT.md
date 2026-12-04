@@ -260,6 +260,31 @@ Evidence: raw `php artisan test`, `php artisan migrate:fresh --seed` output, a c
 
 ---
 
+## PHASE R3.1 — Gaps found in the R2.1 and R3 review
+
+**Goal:** close the defects the owner's review found on `/` and prove inner-page contrast in **both** themes. See PRD AC-1.10, AC-1.11, AC-3.5, AC-4.7, AC-10.6 and DESIGN 8.5 and 13.
+
+**Steps**
+
+1. **Empty-state calls to action (AC-1.10).** In production-fresh state the primary hero CTA must not lead to an empty page. Implement the DESIGN 8.5 row (primary "Kenali kabinet" → `/struktur`, secondary "Lihat program kerja"; bento order Struktur large, Kegiatan small) with a test for both states.
+2. **Internal codes (AC-1.11).** Remove `DIV-01 · psdm`-style labels from the home program cards and any other public view. Program teaser picks programs from different divisions when possible. Search all public views for `->code`, `->slug` and `DIV-` rendered into text and report.
+3. **Monogram avatar (AC-4.7).** Replace the uniform silhouette with initials on a tonal theme-aware background in `x-member-card` (inline, no dependency). Remove numbered mono labels ("01 // …") and caps eyebrows from `/struktur` and other inner pages if present.
+4. **Untokenized colors (AC-3.5).** Extend the color scan to the patterns in AC-3.5 over `resources/` and `public/`. Fix every hit with tokens.
+5. **Contrast from the DOM (AC-10.6).** Write `docs/redesign/evidence/tools/contrast-audit.mjs` (Playwright, ad hoc, no dependency added). For every visible text node on every public route in both themes at 360 and 1280 px, compute the foreground color and the effective opaque background (walk ancestors; treat gradients and images as `UNKNOWN`, list them separately) and report ratios. Output a count of violations per route/theme and the first 10 offenders with selector, colors and ratio. Fix all violations. The earlier R2.1-era `/struktur` in dark mode had pale headings on white cards; confirm the R3 version is clean by this audit, not by eye.
+6. **Evidence manifest.** Generate `docs/redesign/evidence/MANIFEST.md`: for each screenshot and JSON, file name, size in KB, SHA-256, and the git commit hash at capture. Every screenshot in a report must appear in the manifest. (The owner once reviewed a stale file; the manifest prevents that.)
+7. Replace literal passwords in docs (for example the manual-check command in `R3-report.md`) with `<sandi-uji>` placeholders.
+
+**Evidence required**
+
+- Raw `php artisan test`, `vendor/bin/pint --test`, `npm run build`.
+- Raw output of the extended color scan (empty) and of the internal-code scan.
+- The contrast audit's per-route, per-theme violation table (all zero) and the `UNKNOWN` list.
+- Screenshots (WebP, ≤ 250 KB) of `/` in production-fresh state at 360 light and 1280 dark, `/struktur` at 360 light and 1280 dark, listed in the manifest.
+
+**Gate:** PRD AC-1.10, AC-1.11, AC-3.5, AC-4.7, AC-10.6 each VERIFIED / PARTIAL / UNVERIFIED.
+
+---
+
 ## PHASE R4 — Performance, accessibility, SEO polish
 
 **Goal:** meet the quality floor in `DESIGN.md` section 14.
@@ -271,6 +296,9 @@ Evidence: raw `php artisan test`, `php artisan migrate:fresh --seed` output, a c
 3. Bundle budget: report gzip sizes of JS and CSS and font total; compare to PRD/DESIGN budgets.
 4. Image audit: no image above its display need; no 404 asset; every `<img>` has `alt` (decorative = empty) and dimensions.
 5. Search the repo for leftovers: "HMTI", "HMTIF", "Bootstrap" CDN, `href="#"`, "lorem", developer notes in footer or views, hardcoded numbers in views.
+6. Keyboard pass on `/struktur`, `/kontak` (form with an error), and `/pemilu`: tab order, visible focus, error focus.
+7. **Production-mode dry run:** with `APP_ENV=production`, run `composer install --no-dev --optimize-autoloader`, then `php artisan config:cache`, `route:cache`, `view:cache`, `event:cache`, hit every public route, then `php artisan optimize:clear` and restore dev dependencies. Report every error (route closures and `env()` calls outside config break caching).
+8. **LCP:** report what limits LCP on `/` other than the dev server (TTFB share, render-blocking CSS, font loading). Final AC-2.5 measurement happens on staging with gzip and OPcache; until then it stays PARTIAL.
 
 **Evidence required**
 
@@ -292,7 +320,10 @@ Evidence: raw `php artisan test`, `php artisan migrate:fresh --seed` output, a c
 2. `docs/redesign/CHANGELOG.md`: what changed, what was deliberately not done (mirror PRD section 6), known gaps.
 3. Final full verification: all commands from R0 step 2, raw.
 4. A final table of **every** PRD acceptance criterion: ID | status | evidence path. Anything not VERIFIED stays marked as such.
-5. Do **not** deploy. List what the owner must do before any deployment: snapshot and archive the live site and its database, transfer repo to the organization, rotate credentials, set the seeder env vars, confirm cabinet name and publication timing of the 2026/2027 roster (PRD D1, D2).
+5. Write `docs/DEPLOYMENT.md` strictly from commands you actually ran in R4 step 7: required PHP extensions and version, `.env` keys with no values, build and install commands, `migrate --force`, a **single** `db:seed --force` (bootstrap-once), `storage:link`, caching commands, document root = `public`, queue/mail settings, cookie and session settings for HTTPS, web-server header snippets (nosniff, frame options, referrer policy, HSTS only over HTTPS) for both Nginx and `.htaccess`, rollback steps. No secrets, no real hostnames.
+6. Write `docs/HANDOVER.md` as a template: systems and owners, where credentials are stored (a team password manager, never chat or Git), rotation procedure at each cabinet change, the two-maintainer rule. No real credentials.
+7. Report how double-vote prevention works in the election code (which query or constraint makes the second vote fail) and whether it relies only on `lockForUpdate`, which does nothing on SQLite (the test database). Do not change the code; state the facts so the owner can run a parallel-request test on MySQL staging before the next election.
+8. Do **not** deploy. List what the owner must do before any deployment: snapshot and archive the live site and its database, transfer repo to the organization, rotate credentials, set the seeder env vars, confirm cabinet name and publication timing of the 2026/2027 roster (PRD D1, D2).
 
 **Gate:** owner reviews. Nothing is marked complete by you; the owner decides.
 

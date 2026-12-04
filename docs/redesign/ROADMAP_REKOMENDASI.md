@@ -14,11 +14,15 @@ Kode sudah tiga fase di depan tata kelola. Redesain yang bagus di repo lokal tid
 | 2 | Snapshot kode **dan** dump database `portal.hmif-itats.site` diarsipkan di tempat terpisah (bukan di repo) | Kahim + Divisi 6 | Belum |
 | 3 | Log e-voting 2026 diekspor read-only dan salinannya dipegang panitia/dosen pembina | Kahim + panitia | Belum |
 | 4 | Serah terima akun: registrar domain, DNS, hosting/VPS, database, email organisasi, SMTP. Semua kredensial dirotasi; kata sandi lama `HMIF-Admin-ChangeMe…` dianggap hangus | Kahim | Belum |
-| 5 | Target deploy dipilih (VPS kecil atau hosting PHP yang mendukung Laravel 12 / PHP 8.2+), ada lingkungan staging, HTTPS aktif, `APP_DEBUG=false`, `APP_ENV=production` | Divisi 6 | Belum |
+| 5 | **Hosting dan domain atas nama institusi/organisasi** (minta UPT/Pusba menyediakan hosting atau subdomain `itats.ac.id`; lihat `DEPLOY_RUNBOOK.md`). Target deploy dipilih (VPS kecil atau hosting PHP yang mendukung Laravel 12 / PHP 8.2+), ada lingkungan staging, HTTPS aktif, `APP_DEBUG=false`, `APP_ENV=production` | Divisi 6 | Belum |
 | 6 | SMTP produksi sudah diuji (token e-voting dikirim lewat email; `MAIL_MAILER=log` hanya untuk lokal) | Divisi 6 | Belum |
 | 7 | `ADMIN_SEED_EMAIL`/`ADMIN_SEED_PASSWORD` diisi dengan kredensial unik; akun super admin dibatasi ≤ 2 orang | Kahim | Belum |
 | 8 | Backup database terjadwal **dan** satu kali latihan restore berhasil | Divisi 6 | Belum |
 | 9 | Data resmi Kabinet Asakusa tampil benar (R1D disetujui) dan Sertijab dikonfirmasi sah | Kahim | Menunggu |
+| 9a | **Status 12 program kerja diperbarui lewat panel admin.** Seeder memberi `planned` untuk semuanya. Menurut Instagram dan PDF, "Open Recruitment 2026" (oprec 26 Okt–5 Nov, 16 anggota baru) dan kemungkinan "MUSHIM 2026" (Sertijab sempat ditunda) sudah berjalan, jadi `planned` akan menyesatkan di situs publik | Kahim | Belum |
+| 9b | Deskripsi 4 divisi dibaca ulang Kahim (keempatnya dibuka dengan "Divisi yang berfokus pada…"; variasikan lewat admin bila perlu) | Kahim | Belum |
+| 9c | **Isi awal konten** lewat panel admin: 5 sampai 10 kegiatan/pengumuman terpenting. Produksi segar tidak punya kegiatan atau pengumuman, dan situs akan tampak kosong | Divisi Media | Belum |
+| 9d | Kata sandi lama `HMIF-Admin-ChangeMe…` sudah publik di `origin/main`: ganti sandi akun admin portal live bila memakai email atau sandi itu (rotasi preventif) | Kahim | Belum |
 | 10 | Redesain lolos semua gerbang R2–R5 dan uji "5 mahasiswa" (PRD bagian 7) | Kahim | Belum |
 
 Jangan tentukan tanggal tayang sebelum butir 1–4 selesai. Itu bagian yang tidak bisa dikerjakan agen.
