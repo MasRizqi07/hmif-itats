@@ -69,9 +69,16 @@ Daftar lengkap berkas bukti visual, JSON audit, dan skrip verifikasi di bawah do
 | docs/redesign/evidence/R3.1/home-360-light.webp | 157.18 | e40b8d5c1717c2b7a9d48fb19e02a0da3c09b9d23e041732e35ff5951df6672f | 25d4e0e |
 | docs/redesign/evidence/R3.1/struktur-1280-dark.webp | 228.94 | 7eadd8c47ecca6bc9077c6eac00ff92c811127a2c08ce73ff9874e1041f1153c | 25d4e0e |
 | docs/redesign/evidence/R3.1/struktur-360-light.webp | 188.20 | 1baa23f90d62be1226e05f110d1dc6cbe21432fdc3f6befc7a28e904ccdd7bf9 | 25d4e0e |
+| docs/redesign/evidence/R4/lighthouse-home-mobile.json | 654.17 | eed8fef859503f17cb7e0465b19e49a23f497ebafc179c40115e25f9266d7d79 | f1b7edf |
+| docs/redesign/evidence/R4/lighthouse-kegiatan-mobile.json | 510.39 | ad4114c70c93a8d818567d305e947c3fab036ccf0b8f6a72ad4b706716dee652 | f1b7edf |
+| docs/redesign/evidence/R4/lighthouse-kontak-mobile.json | 530.68 | 49d5b9fca05e5edb9ca7aadefc6f43dd7dd3a1c7c9b1ea46374a10a5797b3237 | f1b7edf |
+| docs/redesign/evidence/R4/lighthouse-pengumuman-mobile.json | 516.96 | dfac9ed64232cfcb881f1fe5cb6ba96c733999c614350e37230a934604743de3 | f1b7edf |
+| docs/redesign/evidence/R4/lighthouse-struktur-mobile.json | 673.26 | 8302a15952bebed58dbf7bd5019769df52fb85a87efb3adb49599a69914672df | f1b7edf |
 | docs/redesign/evidence/tools/contrast-audit.mjs | 15.96 | 82abe11f618b2e961918114b1eec35a1378e820b971619568ee7142e316cfb9b | 25d4e0e |
 | docs/redesign/evidence/tools/verify-r1.mjs | 15.25 | e541f8d4ae186a805a53660b08942a3516f5d538e796622382e05bcaa50036d7 | 491375c |
 | docs/redesign/evidence/tools/verify-r2-1.mjs | 14.10 | bb27b75cb189409d7717a5177796b1d829e30f64cd93e3280548cc00b00dbe42 | 485eba1 |
 | docs/redesign/evidence/tools/verify-r2.mjs | 7.98 | 626d7186e62033d84f2cb7bcc5aa6f7d13b0f649300db25ffde44681260e35ec | bfd7374 |
 | docs/redesign/evidence/tools/verify-r3-1.mjs | 4.78 | e0b96ce7af20a635ee8f91036f29f5bd93b55b007ec7219f3e6267e2bb9435f5 | 25d4e0e |
 | docs/redesign/evidence/tools/verify-r3.mjs | 7.63 | 05ab34d5953717ca847883b30f29038cbb1da175cdb3093ecea2f1bf36352b72 | 40f4494 |
+| docs/redesign/evidence/tools/verify-r4-assets.mjs | 6.04 | f1ea6e2eaaf0b0d08eeb136218132ef2fc46fb951d2461eae5695c9a82f44fe5 | f1b7edf |
+| docs/redesign/evidence/tools/verify-r4-keyboard.mjs | 9.89 | 6e3ab0c93622ef1eab9fb31da66b0bd744bac753bb0f25a3c8297e1cc48351ac | f1b7edf |
