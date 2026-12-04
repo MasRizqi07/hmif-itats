@@ -1,13 +1,15 @@
 @props([
     'items' => null,
+    'hasActivities' => true,
 ])
 
 @php
-    $blocks = $items ?? [
+    $blocks = $items ?? ($hasActivities ? [
         [
             'title' => 'Kegiatan',
             'description' => 'Agenda kuliah tamu, workshop, lomba, dan rekam jejak dokumentasi HMIF ITATS.',
             'href' => route('kegiatan.index'),
+            'cta' => 'Jelajahi kegiatan',
             'featured' => true,
         ],
         [
@@ -25,7 +27,30 @@
             'description' => 'Papan informasi resmi himpunan.',
             'href' => route('pengumuman.index'),
         ],
-    ];
+    ] : [
+        [
+            'title' => 'Struktur',
+            'description' => 'Pelindung, pembina, pengurus inti, dan empat divisi Kabinet Asakusa.',
+            'href' => route('struktur'),
+            'cta' => 'Kenali kabinet',
+            'featured' => true,
+        ],
+        [
+            'title' => 'Program kerja',
+            'description' => 'Target kerja tiap bidang kabinet.',
+            'href' => route('proker.index'),
+        ],
+        [
+            'title' => 'Pengumuman',
+            'description' => 'Papan informasi resmi himpunan.',
+            'href' => route('pengumuman.index'),
+        ],
+        [
+            'title' => 'Kegiatan',
+            'description' => 'Agenda mendatang dan arsip dokumentasi.',
+            'href' => route('kegiatan.index'),
+        ],
+    ]);
 
     $primary = $blocks[0] ?? null;
     $secondary = array_slice($blocks, 1, 3);
@@ -49,7 +74,7 @@
                 </p>
             </div>
             <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-link">
-                <span>Jelajahi kegiatan</span>
+                <span>{{ $primary['cta'] ?? 'Lihat detail' }}</span>
                 <x-icon name="arrow-right" size="16" />
             </span>
         </a>

@@ -37,9 +37,6 @@
                             <div class="space-y-3">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <span class="inline-flex items-center rounded-full border border-border bg-bg-soft px-3 py-1 font-mono text-xs font-medium text-text">
-                                        {{ $division->code }}
-                                    </span>
-                                    <span class="font-mono text-xs text-text-muted">
                                         {{ $division->members_count }} Pengurus &middot; {{ $division->work_programs_count }} Proker
                                     </span>
                                 </div>

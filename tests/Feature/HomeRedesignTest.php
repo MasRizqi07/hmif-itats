@@ -254,7 +254,10 @@ class HomeRedesignTest extends TestCase
         $this->get(route('home'))
             ->assertOk()
             ->assertSee('Gabung HMIF')
-            ->assertDontSee('Ikuti kabar terbaru');
+            ->assertSee('Lihat kegiatan')
+            ->assertDontSee('Ikuti kabar terbaru')
+            ->assertDontSee('DIV-')
+            ->assertDontSee('Divisi PSDM');
 
         $this->get(route('robots'))
             ->assertOk()
@@ -279,16 +282,36 @@ class HomeRedesignTest extends TestCase
             ->assertSee('Innovate.')
             ->assertSee('Empower.')
             ->assertSee('Himpunan Mahasiswa Informatika ITATS: tempat bertumbuh, berjejaring, dan berkarya.')
+            ->assertSee('Kenali kabinet')
+            ->assertSee('Lihat program kerja')
+            ->assertSee(route('proker.index'), false)
             ->assertSee('Kenali Kabinet Asakusa')
             ->assertSee(route('struktur'), false)
             ->assertSee('https://www.instagram.com/hmif_itats/', false)
             ->assertSee('hmif-wisuda72.jpg')
             ->assertSee('hmif-pmo.jpg')
             ->assertSee('Program kerja')
+            ->assertSee('Profil divisi')
             ->assertSee('Musyawarah Himpunan (MUSHIM) HMIF ITATS 2026')
             ->assertSee('Ikuti kabar terbaru')
+            ->assertDontSee('Lihat kegiatan')
             ->assertDontSee('Kegiatan terbaru')
             ->assertDontSee('[CONTOH]')
-            ->assertDontSee('Belum ada kegiatan');
+            ->assertDontSee('Belum ada kegiatan')
+            ->assertDontSee('DIV-')
+            ->assertDontSee('Divisi PSDM')
+            ->assertDontSee('01 //');
+
+        $homeHtml = (string) $response->getContent();
+        $this->assertLessThan(
+            mb_strpos($homeHtml, 'Agenda mendatang dan arsip dokumentasi.'),
+            mb_strpos($homeHtml, 'Pelindung, pembina, pengurus inti, dan empat divisi Kabinet Asakusa.'),
+            'BentoNav primary block on production-fresh home must prioritize Struktur over Kegiatan.'
+        );
+        $programSection = collect(preg_split('/<section\b/i', $homeHtml) ?: [])
+            ->first(fn (string $section): bool => str_contains($section, 'Profil divisi'));
+        $this->assertNotNull($programSection);
+        preg_match_all('/\/divisi\/([a-z0-9-]+)/', $programSection, $divisionMatches);
+        $this->assertCount(3, array_unique($divisionMatches[1] ?? []), 'Featured home programs should represent 3 distinct divisions.');
     }
 }

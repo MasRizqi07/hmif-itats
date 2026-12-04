@@ -101,19 +101,30 @@
                     </p>
 
                     <div class="flex flex-wrap items-center gap-3.5 pt-1">
-                        <x-button variant="primary" :href="route('kegiatan.index')">
-                            <span>Lihat kegiatan</span>
-                            <x-icon name="arrow-right" size="18" />
-                        </x-button>
-
-                        @if($oprecActivity)
-                            <x-button
-                                variant="secondary"
-                                :href="$oprecActivity->registration_url ?: route('kegiatan.show', $oprecActivity->slug)"
-                            >
-                                <span>Gabung HMIF</span>
+                        @if($latestActivities->isNotEmpty())
+                            <x-button variant="primary" :href="route('kegiatan.index')">
+                                <span>Lihat kegiatan</span>
+                                <x-icon name="arrow-right" size="18" />
                             </x-button>
+
+                            @if($oprecActivity)
+                                <x-button
+                                    variant="secondary"
+                                    :href="$oprecActivity->registration_url ?: route('kegiatan.show', $oprecActivity->slug)"
+                                >
+                                    <span>Gabung HMIF</span>
+                                </x-button>
+                            @else
+                                <x-button variant="secondary" :href="route('proker.index')">
+                                    <span>Lihat program kerja</span>
+                                </x-button>
+                            @endif
                         @else
+                            <x-button variant="primary" :href="route('struktur')">
+                                <span>Kenali kabinet</span>
+                                <x-icon name="arrow-right" size="18" />
+                            </x-button>
+
                             <x-button variant="secondary" :href="route('proker.index')">
                                 <span>Lihat program kerja</span>
                             </x-button>
@@ -192,7 +203,7 @@
                 </div>
 
                 <div class="lg:col-span-8">
-                    <x-bento-nav />
+                    <x-bento-nav :has-activities="$latestActivities->isNotEmpty()" />
                 </div>
             </div>
         </div>
@@ -254,8 +265,8 @@
                             <div class="space-y-3">
                                 <div class="flex items-center justify-between gap-2 flex-wrap">
                                     @if($program->division)
-                                        <span class="font-mono text-xs font-medium text-text-muted">
-                                            {{ $program->division->code }} &middot; {{ $program->division->slug }}
+                                        <span class="text-xs font-semibold text-text-muted">
+                                            {{ $program->division->name }}
                                         </span>
                                     @endif
                                     <x-status-badge :status="$program->status" :label="$program->statusLabel()" />
@@ -275,10 +286,10 @@
                             <div class="pt-1">
                                 <a
                                     href="{{ $program->division ? route('divisi.show', $program->division->slug) : route('proker.index') }}"
-                                    aria-label="{{ $program->division ? 'Lihat divisi '.$program->division->code.' untuk '.$program->title : 'Lihat program kerja '.$program->title }}"
+                                    aria-label="{{ $program->division ? 'Lihat profil '.$program->division->name.' untuk '.$program->title : 'Lihat program kerja '.$program->title }}"
                                     class="min-h-11 min-w-11 inline-flex items-center gap-1.5 text-sm font-semibold text-link hover:underline"
                                 >
-                                    <span>{{ $program->division ? 'Divisi '.strtoupper($program->division->slug) : 'Lihat program kerja' }}</span>
+                                    <span>{{ $program->division ? 'Profil divisi' : 'Lihat program kerja' }}</span>
                                     <x-icon name="arrow-right" size="16" />
                                 </a>
                             </div>

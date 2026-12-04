@@ -69,7 +69,7 @@
                         <option value="">Semua divisi</option>
                         @foreach($divisions as $division)
                             <option value="{{ $division->slug }}" @selected($selectedDivision === $division->slug)>
-                                {{ $division->code }} — {{ $division->name }}
+                                {{ $division->name }}
                             </option>
                         @endforeach
                     </select>
@@ -120,9 +120,9 @@
                                     @if($program->division)
                                         <a
                                             href="{{ route('divisi.show', $program->division->slug) }}"
-                                            class="min-h-11 inline-flex items-center font-mono text-xs font-semibold text-link hover:underline"
+                                            class="min-h-11 inline-flex items-center text-xs font-semibold text-link hover:underline"
                                         >
-                                            {{ $program->division->code }} &middot; {{ $program->division->name }}
+                                            {{ $program->division->name }}
                                         </a>
                                     @endif
 

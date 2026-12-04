@@ -8,6 +8,25 @@
     $hasPhoto = is_string($photoUrl)
         && $photoUrl !== ''
         && ! str_ends_with($photoUrl, 'default-avatar.svg');
+
+    $cleanName = trim(preg_replace('/\b(?:Dr|Prof|Ir|H|Hj)\.|,.*$/u', '', (string) $name) ?? (string) $name);
+    $words = array_values(array_filter(preg_split('/\s+/u', preg_replace('/[^\p{L}\p{N}\s]/u', '', $cleanName) ?? '') ?: []));
+
+    if ($words === []) {
+        $initials = 'HM';
+    } elseif (count($words) === 1) {
+        $initials = mb_strtoupper(mb_substr($words[0], 0, 2));
+    } else {
+        $first = mb_substr($words[0], 0, 1);
+        $last = mb_substr($words[count($words) - 1], 0, 1);
+        $initials = mb_strtoupper($first.$last);
+    }
+
+    $toneClass = match (abs(crc32((string) $name)) % 3) {
+        0 => 'bg-bg-soft text-text',
+        1 => 'bg-warning-surface text-text',
+        default => 'bg-surface-raised text-link',
+    };
 @endphp
 
 <article {{ $attributes->merge(['class' => 'space-y-3']) }}>
@@ -23,18 +42,15 @@
                 class="h-full w-full object-cover"
             >
         @else
-            {{-- Theme-aware inline silhouette kept inside safe viewBox inset so card radius never clips it --}}
-            <svg
-                viewBox="0 0 160 200"
-                fill="none"
+            <div
                 role="img"
                 aria-label="{{ $name }}"
-                focusable="false"
-                class="h-full w-full text-text-muted"
+                class="h-full w-full flex flex-col items-center justify-center p-4 {{ $toneClass }}"
             >
-                <circle cx="80" cy="74" r="22" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-opacity="0.52" stroke-width="2.5" />
-                <path d="M44 154C48 128 62 118 80 118C98 118 112 128 116 154" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-opacity="0.52" stroke-width="2.5" stroke-linecap="round" />
-            </svg>
+                <span aria-hidden="true" class="font-display text-3xl sm:text-4xl font-bold tracking-tight select-none">
+                    {{ $initials }}
+                </span>
+            </div>
         @endif
     </div>
 

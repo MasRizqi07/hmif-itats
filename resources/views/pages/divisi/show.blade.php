@@ -14,8 +14,6 @@
                 <span>Semua divisi</span>
             </a>
 
-            <div class="font-mono text-xs text-band-muted">{{ $division->code }}</div>
-
             <h1
                 class="font-display font-extrabold text-band-text leading-[1.08] tracking-[-0.025em]"
                 style="font-size: clamp(2rem, 1rem + 3.5vw, 3.25rem);"

@@ -172,7 +172,7 @@
                             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-border min-w-0">
                                 <div class="space-y-2 max-w-[68ch] min-w-0">
                                     <span class="inline-flex items-center rounded-full border border-border bg-bg-soft px-3 py-1 font-mono text-xs font-medium text-text">
-                                        {{ $division->code }}
+                                        {{ $division->members->count() }} Pengurus
                                     </span>
                                     <h3 class="font-display text-xl sm:text-2xl font-bold text-text break-words">
                                         {{ $division->name }}

@@ -45,9 +45,19 @@ class InnerPagesR3Test extends TestCase
 
         $response->assertSee("Dr. Mat Syai'in")
             ->assertSee('Muchamad Kurniawan')
+            ->assertSee('Ahmad Rizqi Mubarok')
+            ->assertSee('AM')
+            ->assertSee('Gansa Alega Putra Utomo')
+            ->assertSee('GU')
+            ->assertSee('Ridho Pangestu')
+            ->assertSee('RP')
+            ->assertSee('Pengurus')
             ->assertSee('Anggota divisi ini belum ditambahkan.')
             ->assertDontSee('role="tablist"', false)
             ->assertDontSee('default-avatar.svg')
+            ->assertDontSee('fill-opacity="0.16"', false)
+            ->assertDontSee('DIV-')
+            ->assertDontSee('01 //')
             ->assertDontSee('06.20');
 
         // Create archive period inside test (no seeder mutation) per AC-4.3
@@ -200,7 +210,20 @@ class InnerPagesR3Test extends TestCase
         $response->assertSee('Pengembangan Sumber Daya Mahasiswa (PSDM)')
             ->assertSee('Penanggung jawab &amp; kolaborator:', false)
             ->assertSee('BPH Inti &amp; PSDM', false)
-            ->assertSee('Direncanakan');
+            ->assertSee('Direncanakan')
+            ->assertDontSee('DIV-')
+            ->assertDontSee('01 //');
+
+        $this->get(route('divisi.index'))
+            ->assertOk()
+            ->assertDontSee('DIV-')
+            ->assertDontSee('01 //');
+
+        $this->get(route('divisi.show', 'psdm'))
+            ->assertOk()
+            ->assertDontSee('DIV-')
+            ->assertDontSee('01 //')
+            ->assertDontSee('fill-opacity="0.16"', false);
 
         $this->assertSame(12, WorkProgram::count());
     }

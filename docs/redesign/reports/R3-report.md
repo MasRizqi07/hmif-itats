@@ -345,7 +345,7 @@ Jalankan perintah PowerShell ini dari folder `hmif-itats` memakai salinan databa
 ```powershell
 $env:APP_ENV="production"; $env:APP_DEBUG="false"; $env:DB_CONNECTION="sqlite"; $env:DB_DATABASE="$PWD\database\manual-check.sqlite"
 New-Item -ItemType File -Force $env:DB_DATABASE | Out-Null
-$env:ADMIN_SEED_EMAIL="kahim@hmif-itats.site"; $env:ADMIN_SEED_PASSWORD="UjiManualAman#2026"
+$env:ADMIN_SEED_EMAIL="kahim@hmif-itats.site"; $env:ADMIN_SEED_PASSWORD="<sandi-uji>"
 php artisan migrate:fresh --seed --force
 php artisan serve --host=127.0.0.1 --port=8099
 ```

@@ -56,13 +56,26 @@ class HomeController extends Controller
             ->limit(3)
             ->get();
 
-        $featuredPrograms = ($latestActivities->isEmpty() && $period)
-            ? $period->workPrograms()
+        $featuredPrograms = collect();
+        if ($latestActivities->isEmpty() && $period) {
+            $allPrograms = $period->workPrograms()
                 ->with('division')
                 ->orderBy('id')
-                ->limit(3)
-                ->get()
-            : collect();
+                ->get();
+
+            $uniqueByDivision = $allPrograms
+                ->filter(fn ($program): bool => $program->division !== null)
+                ->sortBy(fn ($program): array => [$program->division->sort_order, $program->id])
+                ->unique('division_id')
+                ->take(3);
+
+            $featuredPrograms = $uniqueByDivision->count() >= 3
+                ? $uniqueByDivision->values()
+                : $uniqueByDivision
+                    ->concat($allPrograms->whereNotIn('id', $uniqueByDivision->pluck('id')))
+                    ->take(3)
+                    ->values();
+        }
 
         $heroCards = $this->buildHeroCards($latestActivities);
 
