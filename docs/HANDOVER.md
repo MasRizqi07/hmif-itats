@@ -1,0 +1,59 @@
+# Dokumen Serah Terima & Tata Kelola Operasional (Handover)
+
+Template ini menjadi pegangan estafet teknis dan administratif antar-kepengurusan **HMIF ITATS**. **Jangan pernah menulis nilai kata sandi, token API, atau kredensial nyata di dalam dokumen atau repositori Git.**
+
+---
+
+## 1. Inventaris Sistem & Pemilik Akses
+
+Isi kolom **Penanggung Jawab Utama** dan **Cadangan** di salinan internal (password manager / dokumen pengurus terbatas) sebelum rilis publik:
+
+| Sistem / Aset | Penanggung Jawab Utama | Cadangan (Two-Maintainer Rule) | Lokasi Penyimpanan Rahasia | Jadwal Rotasi Wajib |
+|---|---|---|---|---|
+| **Repositori GitHub** | `<isi-nama-role>` | `<isi-nama-cadangan>` | Akun org / GitHub SSH & 2FA | Setiap pergantian kabinet / akses keluar |
+| **Hosting / VPS / Server Web** | `<isi-nama-role>` | `<isi-nama-cadangan>` | Brankas kata sandi pengurus | Setiap pergantian kabinet / insiden |
+| **Registrar Domain & DNS** | `<isi-nama-role>` | `<isi-nama-cadangan>` | Brankas kata sandi pengurus | Tahunan / pergantian BPH |
+| **Database Produksi (`.env`)** | `<isi-nama-role>` | `<isi-nama-cadangan>` | `.env` di server + salinan brankas | Setiap pergantian kabinet / insiden |
+| **SMTP / Email Resmi Himpunan** | `<isi-nama-role>` | `<isi-nama-cadangan>` | `.env` di server + brankas | Setiap pergantian admin / kominfo |
+| **Portal Admin `/admin` (`super_admin`)** | `<isi-nama-role>` | `<isi-nama-cadangan>` | Brankas kata sandi pengurus | Minimal tiap pergantian kabinet |
+| **Akun Instagram `@hmif_itats`** | `<isi-nama-role>` | `<isi-nama-cadangan>` | Brankas kata sandi Kominfo | Setiap pergantian kadiv/kabinet |
+
+---
+
+## 2. Aturan Keamanan Kredensial & Dua Pengelola (*Two-Maintainer Rule*)
+
+1. **Brankas Kata Sandi Tim (*Password Manager*):** Seluruh kata sandi server, `DB_PASSWORD`, kunci SMTP, token GitHub, dan akun `super_admin` wajib disimpan di pengelola kata sandi tim yang mendukung berbagi peran (*role-based vault*), **bukan** lewat pesan WhatsApp, berkas teks lokal tak terenkripsi, atau commit Git.
+2. **Sandi Baseline Lama Hangus Permanen:** Kata sandi bawaan lama dari riwayat awal repo sudah terekspos publik dan diperlakukan hangus. Pastikan kredensial akun admin portal live telah dirotasi sebelum tayang.
+3. **Aturan Dua Pengelola:** Minimal **2 orang** pengurus aktif (mis. Ketua Umum + Koordinator Litbang / Sekretaris Umum) harus memegang akses pemulihan ke hosting, registrar domain, dan repositori Git agar portal tidak terkunci saat satu pengurus berhalangan atau demisioner.
+
+---
+
+## 3. Prosedur Estafet Pergantian Kabinet Tahunan
+
+Setiap kali kepengurusan HMIF ITATS berganti periode:
+
+1. **Rotasi Akses & Kredensial:**
+   - Cabut akses SSH / GitHub / admin `/admin/users` untuk pengurus demisioner.
+   - Rotasi kata sandi database produksi, SMTP, panel hosting, dan akun `super_admin`.
+2. **Pembuatan Periode Baru di Panel Admin (`/admin/periods`):**
+   - Buat periode kepengurusan baru dan tandai sebagai **aktif**.
+   - Periode sebelumnya otomatis tetap tersimpan sebagai arsip, dan pemilih tab arsip pada `/struktur` muncul secara otomatis (`AC-4.3`) tanpa mengubah kode sumber.
+3. **Pengisian Data Struktur & Proker Baru (`OfficialData` Hygiene):**
+   - Masukkan jajaran Pelindung/Penasihat/Pembina, BPH, anggota divisi, dan program kerja melalui panel admin.
+   - **Larangan Data Pribadi:** Jangan menuliskan NPM mahasiswa, NIP dosen, nomor WhatsApp pribadi individu, maupun nominal RAB terperinci pada kolom deskripsi publik mana pun.
+4. **Opsional — Mengganti Warna Aksen Kabinet Baru:**
+   - Perbarui token `--primary`, `--primary-hover`, `--on-primary`, dan `--band` di [tokens.css](file:///d:/MY%20CODE/website-hmif-itats/hmif-itats/resources/css/tokens.css) (lihat bagian *Design system* pada [README.md](file:///d:/MY%20CODE/website-hmif-itats/hmif-itats/README.md)).
+   - Jalankan `npm run build`, `node docs/redesign/evidence/tools/contrast-audit.mjs` terhadap server uji lokal, `php vendor/bin/pint --test`, dan `php artisan test` sebelum merilis.
+
+---
+
+## 4. Checklist Sebelum Go-Live Kabinet Asakusa `2026/2027`
+
+Butir di bawah masih menjadi prasyarat operasional pemilik sebelum situs dipublikasikan ke domain live:
+
+- [ ] **Gerbang O2 (Sertijab):** Mengonfirmasi Sertijab Kabinet Asakusa `2026/2027` telah sah sebelum roster 34 pengurus dan 5 pembina ditampilkan ke publik.
+- [ ] **Gerbang D9 (Domain & Hosting):** Menetapkan URL domain produksi dan target server/hosting dengan PHP `>= 8.2`, OPcache, gzip/Brotli, serta sertifikat HTTPS aktif.
+- [ ] **Gerbang O1 (Rotasi Preventif):** Memastikan portal admin live tidak memakai akun/sandi baseline lama.
+- [ ] **Gerbang P1/P2 (Konten Media & Arsip):** Menyerahkan foto grup resmi Kabinet Asakusa (`D4`) dan snapshot periode `2025/2026` bila ingin mengaktifkan tab arsip di `/struktur`.
+- [ ] **Pembaruan Status Proker & Deskripsi Divisi:** Melalui `/admin/proker`, perbarui status program kerja yang sudah berjalan/terlaksana (mis. MUSHIM 2026 & Open Recruitment 2026), variasikan kalimat pembuka deskripsi empat divisi di `/admin/divisions`, dan terbitkan minimal satu kegiatan/pengumuman resmi.
+- [ ] **Gerbang D3 (Merchandise — Opsional):** Jika ingin mengaktifkan halaman `/merchandise`, isi daftar item pada `config/merchandise.php` dengan tautan pemesanan resmi; jika dikosongkan, rute tetap aman mengembalikan `404`.
