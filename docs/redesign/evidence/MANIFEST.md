@@ -1,0 +1,77 @@
+# Evidence Manifest
+
+Daftar lengkap berkas bukti visual, JSON audit, dan skrip verifikasi di bawah docs/redesign/evidence/.
+
+| Path | Size (KB) | SHA-256 | Git Commit |
+|---|---:|---|---|
+| docs/redesign/evidence/R1/admin-1280.png | 77.32 | 7a1a7fd2bb580ef9fcf0559e550cae9e692107c35b91d18334df289c5ee5a7cc | aacfe67 |
+| docs/redesign/evidence/R1/admin-360.png | 83.38 | dcb02cf9c8fd34b88d035fb46922af48dd2bab488a20e00af062be6ad08fc6fb | aacfe67 |
+| docs/redesign/evidence/R1/admin-768.png | 89.04 | 76c8e1f2d41584449bdf6e2620137f04a9bd68e76ce1433996cc93d458bc35b5 | aacfe67 |
+| docs/redesign/evidence/R1/login-1280-dark.png | 96.97 | 804ba3fa3adc419ead879a27a1fb41baa594979a5f2416bfe3698a0926553539 | 491375c |
+| docs/redesign/evidence/R1/login-1280-light.png | 106.83 | 33f39e2970a1da1438ff034e4440430b8a1eb06e250fc5b093caff4367a49be0 | 491375c |
+| docs/redesign/evidence/R1/login-360-dark.png | 83.49 | 1d43ffc812782441b1e3d27ad4e22b1ff68075b4de5d36c682dca05f49c2ad8c | 491375c |
+| docs/redesign/evidence/R1/login-360-light.png | 90.61 | edc212a7bee9d169ee4ed32761920d8b7368ac24d397b3c858ebf3c521441540 | 491375c |
+| docs/redesign/evidence/R1/login-768-dark.png | 88.61 | 0471d5b71a5c0ab7e460e350827472bbbdf12d30ac622b7efa3d0f22d94f37ee | 491375c |
+| docs/redesign/evidence/R1/login-768-light.png | 97.26 | c41669a0d060a2d86383930a5557f6676a8fae291083a30fef0e431384914009 | 491375c |
+| docs/redesign/evidence/R1/styleguide-1280-dark.png | 775.66 | ae000fce477d62f4372960db1b1749d21dc61c823129d0c6d0532d95ac3390e6 | aacfe67 |
+| docs/redesign/evidence/R1/styleguide-1280-light.png | 811.57 | 78aa49f09361bd88289f6f3f73e5a3c84d7b627b11de87253bcef6fbffb99895 | aacfe67 |
+| docs/redesign/evidence/R1/styleguide-360-dark.png | 622.01 | 5608ab0e7f387086ddb97d04e6813e205684dee8cd11144b298a035e7866e731 | aacfe67 |
+| docs/redesign/evidence/R1/styleguide-360-light.png | 651.09 | a37d5ae1d50af60274701cc5608201b9a4963485758d9c636531eaf81387a762 | aacfe67 |
+| docs/redesign/evidence/R1/styleguide-768-dark.png | 718.32 | 72301eb3bf488badbb1b191e1e730f1f201e5cfdd9cc7b8e45fbfa4c9dc907f5 | aacfe67 |
+| docs/redesign/evidence/R1/styleguide-768-light.png | 752.50 | 35c5ae40bd3203682021fe2436ccecd08999e4c9552b76903d3a65a6ace975fc | aacfe67 |
+| docs/redesign/evidence/R2/home-1280-dark.png | 1116.62 | 769c42a8c3fa51ffb51b84a278d866e6cd43eadf4842557c76e20baf158ff87d | bfd7374 |
+| docs/redesign/evidence/R2/home-1280-light.png | 1153.49 | eee93524329148f9a1503aea16c334c14bb8fc3099653f61ad3496ed4d0be2a1 | bfd7374 |
+| docs/redesign/evidence/R2/home-360-dark.png | 748.20 | aa6cf6174c4b3b3d0f63c5865733202ef1f9931e17785a67b7c52a896c7071a8 | bfd7374 |
+| docs/redesign/evidence/R2/home-360-light.png | 773.09 | 0e10beca00f66728306e86bb864a51a7c5cd61d11528b15fb71e5807d8b38570 | bfd7374 |
+| docs/redesign/evidence/R2/home-768-dark.png | 1011.68 | dcfb2a9cc9c6f33436dabd23f8d3228cf37adc68ca2bc3c6a372d5edafff1dd5 | bfd7374 |
+| docs/redesign/evidence/R2/home-768-light.png | 1046.19 | ddbf705523dff7d79dac847691593975bf63d0cf4c648685eb9f19cfe0d3a25a | bfd7374 |
+| docs/redesign/evidence/R2/lighthouse-home-mobile.json | 821.11 | 61c421a7c44825e42d5be2c3de28bf5febdca10d505562e357a4305db02f1c73 | bfd7374 |
+| docs/redesign/evidence/R2.1/home-1280-dark.webp | 192.13 | e7b4ba1e8f492f4f4a03510fd50ed921ed59aaa966546d0e237842672345c038 | 485eba1 |
+| docs/redesign/evidence/R2.1/home-1280-light.webp | 191.85 | 3bac7d76f6de955c7715309d2e0c07150a5395a9a40009ef927fcc6cd7ccedc9 | 485eba1 |
+| docs/redesign/evidence/R2.1/home-360-dark.webp | 159.06 | 978c0a334c1f3c3823e2025af676d56dfe75637da848f1f86f7e9e004047b30e | 485eba1 |
+| docs/redesign/evidence/R2.1/home-360-light.webp | 158.34 | 1d0835a1f58951e2bdb9fc95e8dc8587b13d7970925da5b67923ec63b36be672 | 485eba1 |
+| docs/redesign/evidence/R2.1/lighthouse-home-mobile.json | 592.98 | 2e764b784f462998673c2e636cf72c3b51ec49efaa214551d61dd001c0eeb605 | 485eba1 |
+| docs/redesign/evidence/R2.1/struktur-1280-dark.webp | 138.41 | 3d7a610d146c1d7c22d072c9df6912024844a5f2b753f68b3e4a91cf9c60bc3c | 485eba1 |
+| docs/redesign/evidence/R2.1/struktur-360-light.webp | 145.32 | 22c6db8074d7f4c9888821554ea68c27dbfe52272774df0ecb7d2694bb366014 | 485eba1 |
+| docs/redesign/evidence/R3/404-1280-light.webp | 52.97 | 3eab7016f5c184e0b8f716e39218cdbf337514209adbd3dcb03dc3e0360b3a54 | 40f4494 |
+| docs/redesign/evidence/R3/404-360-dark.webp | 46.37 | 3f30d4be9d05578db3374b503c5949d33e022ce3885b15427e548481483faa30 | 40f4494 |
+| docs/redesign/evidence/R3/about-1280-light.webp | 192.85 | 8a081904279a3b5b411b2b46e58aa34cbb58acde366167637661517a0269447b | 40f4494 |
+| docs/redesign/evidence/R3/about-360-dark.webp | 160.12 | 2ef72d56a29fc6cf8eb5b55cd955a1597a09c29558d49612083b8962a418a22b | 40f4494 |
+| docs/redesign/evidence/R3/divisi-1280-light.webp | 160.42 | 4578254722afea9ecb7df6015e6597ae4b5b1b65652c58c73180f17c64c11c77 | 40f4494 |
+| docs/redesign/evidence/R3/divisi-360-dark.webp | 133.38 | ebd0297d99cd2390d98326bb7269b07c6b14fb538c6df51387a23dc6485e88d6 | 40f4494 |
+| docs/redesign/evidence/R3/divisi-psdm-1280-light.webp | 172.44 | b7982afca1bd75d21ed22a69c7a02514bed9386bb2fd6d8876ca8d1e228b509d | 40f4494 |
+| docs/redesign/evidence/R3/divisi-psdm-360-dark.webp | 156.62 | d2fae8e928265d1f56bd3a29c7d6a342ff4a9d9ceb5a331e98b1295985f59d37 | 40f4494 |
+| docs/redesign/evidence/R3/kegiatan-1280-light.webp | 56.46 | 606531b37434e16415510986b22a607461dc05aee5a58cb8f6e9a0e79c9bbbbb | 40f4494 |
+| docs/redesign/evidence/R3/kegiatan-360-dark.webp | 48.63 | 0cb5386211d1805e7473f24b3e7f87156a73b1efa1696cf43ec23dd2d8e21a02 | 40f4494 |
+| docs/redesign/evidence/R3/kontak-1280-dark.webp | 76.19 | 931eea010547f926b84c4b750ab91f92741c2cecf54da94e87c561d7ec95e543 | 40f4494 |
+| docs/redesign/evidence/R3/kontak-1280-light.webp | 77.37 | 18bc1348ad94b9766db77aa86c96733566831dc70cb97837296ed43ab3c6149b | 40f4494 |
+| docs/redesign/evidence/R3/kontak-360-dark.webp | 67.96 | 4154a702d2c0f2e35597369892954771d93fb9b5aa65c056bccfe2c47ab685c4 | 40f4494 |
+| docs/redesign/evidence/R3/kontak-360-light.webp | 69.50 | 31defb4b50d6b640ead21e03439f473887cc7a7b583d14e900358a3ce9f1739e | 40f4494 |
+| docs/redesign/evidence/R3/kontak-768-dark.webp | 71.15 | ded2fbc05797ea6a0e565f339b956bad89b4e909cb19c5cafb3e4ec7e11cf098 | 40f4494 |
+| docs/redesign/evidence/R3/kontak-768-light.webp | 72.11 | 28ba5df3c1bfafa6bd481531dd8882d36614dbd374e809f131c98ae25a0a26ea | 40f4494 |
+| docs/redesign/evidence/R3/lighthouse-kegiatan-mobile.json | 512.20 | a004612ffb28ef2d441492c12cf6acbcae02da76019b0e79002ba0dbe9aa5622 | 40f4494 |
+| docs/redesign/evidence/R3/lighthouse-kontak-mobile.json | 531.22 | 03145669c66f71ad5d921ef984b5c734d0b4fd5de205894df95be7ac7f717d8a | 40f4494 |
+| docs/redesign/evidence/R3/lighthouse-pengumuman-mobile.json | 512.65 | 0e561b86975f119631a9345dfe7324ccb44d9919fe4ac63dad8398656f4e7c91 | 40f4494 |
+| docs/redesign/evidence/R3/lighthouse-struktur-mobile.json | 676.84 | 1c397e75ad8231d09f11caa77027ad2f522eb5ea057f20449fa0dbc7854b8139 | 40f4494 |
+| docs/redesign/evidence/R3/pemilu-1280-light.webp | 53.35 | 71c009a3861410663f65439a6369586dffcf3388d54ce1faf2c9d3580fc9b5ad | 40f4494 |
+| docs/redesign/evidence/R3/pemilu-360-dark.webp | 45.98 | 399ec29a3325f757741c276e3f930dc631571a1938ad43686d5759979198ea77 | 40f4494 |
+| docs/redesign/evidence/R3/pengumuman-1280-light.webp | 52.59 | 03d95dd57a9581a9b89e2743a76c84eab1cb738cbacc7978af477d13d352b1a7 | 40f4494 |
+| docs/redesign/evidence/R3/pengumuman-360-dark.webp | 44.73 | 71cd895609224eacae64942f17ca523ae9244c46bf66098a8be5b35a68f1c43f | 40f4494 |
+| docs/redesign/evidence/R3/proker-1280-light.webp | 227.32 | b6a188dac8955453dc397b240debb7887199f2bf48bd2ac02cc51841ae84627d | 40f4494 |
+| docs/redesign/evidence/R3/proker-360-dark.webp | 209.59 | 6b2588fa9f1517dbe91c649b7d47295c75ccc055deb8b8b959e8f470cd515700 | 40f4494 |
+| docs/redesign/evidence/R3/struktur-1280-dark.webp | 246.01 | 5a2b41b29087d232b25c94bfbb34386f83cd9ab9cb860afd8e2fb4414196dae2 | 40f4494 |
+| docs/redesign/evidence/R3/struktur-1280-light.webp | 249.48 | c15dd28e3e75c94e7ca219c61738d1e96dcdf803281663177a5c46451fa904d4 | 40f4494 |
+| docs/redesign/evidence/R3/struktur-360-dark.webp | 189.59 | 6f9d084d9171852099b04d5ca3ae264b3464efef4bbe93966c615c251079e7ce | 40f4494 |
+| docs/redesign/evidence/R3/struktur-360-light.webp | 188.29 | 0f22ccee850f5ab5957b336572e68daee0c0a2a3258128bf340a55620db86f7f | 40f4494 |
+| docs/redesign/evidence/R3/struktur-768-dark.webp | 205.70 | 7a8e55e0efb5b63b4278b2a186dda7b0bd30eed341d4c7d5492d65e5183ea086 | 40f4494 |
+| docs/redesign/evidence/R3/struktur-768-light.webp | 206.11 | 0305023e7712d5839501054f14edd031131953d9b30e2a1e91237f860b52b7ca | 40f4494 |
+| docs/redesign/evidence/R3.1/home-1280-dark.webp | 188.75 | f37497a6ffdb5222b61aef495609c1ee6bb4f3121f5f94a1e2a5b39a22102f89 | 25d4e0e |
+| docs/redesign/evidence/R3.1/home-360-light.webp | 157.18 | e40b8d5c1717c2b7a9d48fb19e02a0da3c09b9d23e041732e35ff5951df6672f | 25d4e0e |
+| docs/redesign/evidence/R3.1/struktur-1280-dark.webp | 228.94 | 7eadd8c47ecca6bc9077c6eac00ff92c811127a2c08ce73ff9874e1041f1153c | 25d4e0e |
+| docs/redesign/evidence/R3.1/struktur-360-light.webp | 188.20 | 1baa23f90d62be1226e05f110d1dc6cbe21432fdc3f6befc7a28e904ccdd7bf9 | 25d4e0e |
+| docs/redesign/evidence/tools/contrast-audit.mjs | 15.96 | 82abe11f618b2e961918114b1eec35a1378e820b971619568ee7142e316cfb9b | 25d4e0e |
+| docs/redesign/evidence/tools/verify-r1.mjs | 15.25 | e541f8d4ae186a805a53660b08942a3516f5d538e796622382e05bcaa50036d7 | 491375c |
+| docs/redesign/evidence/tools/verify-r2-1.mjs | 14.10 | bb27b75cb189409d7717a5177796b1d829e30f64cd93e3280548cc00b00dbe42 | 485eba1 |
+| docs/redesign/evidence/tools/verify-r2.mjs | 7.98 | 626d7186e62033d84f2cb7bcc5aa6f7d13b0f649300db25ffde44681260e35ec | bfd7374 |
+| docs/redesign/evidence/tools/verify-r3-1.mjs | 4.78 | e0b96ce7af20a635ee8f91036f29f5bd93b55b007ec7219f3e6267e2bb9435f5 | 25d4e0e |
+| docs/redesign/evidence/tools/verify-r3.mjs | 7.63 | 05ab34d5953717ca847883b30f29038cbb1da175cdb3093ecea2f1bf36352b72 | 40f4494 |
