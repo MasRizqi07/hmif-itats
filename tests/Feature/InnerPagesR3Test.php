@@ -202,15 +202,15 @@ class InnerPagesR3Test extends TestCase
             ->assertStatus(404);
     }
 
-    public function test_proker_shows_primary_division_collaborator_note_and_status_badge(): void
+    public function test_proker_shows_primary_division_clean_description_and_status_badge(): void
     {
         $this->seed(OfficialDataSeeder::class);
 
         $response = $this->get(route('proker.index'))->assertOk();
         $response->assertSee('Pengembangan Sumber Daya Mahasiswa (PSDM)')
-            ->assertSee('Penanggung jawab &amp; kolaborator:', false)
-            ->assertSee('BPH Inti &amp; PSDM', false)
             ->assertSee('Direncanakan')
+            ->assertDontSee('Penanggung jawab PDF:')
+            ->assertDontSee('PDF')
             ->assertDontSee('DIV-')
             ->assertDontSee('01 //');
 
