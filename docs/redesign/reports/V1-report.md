@@ -191,7 +191,7 @@ Seluruh 20 tangkapan layar ditangkap oleh [`verify-v1.mjs`](../evidence/tools/ve
 ## LADDER CHECK
 
 - **Statistik diff kode & bukti (`fd5373d..915e8a4`):**
-  `46 files changed, 562 insertions(+), 143 deletions(-)` (terdiri atas 19 view/CSS, 1 tes baru `ThemeTokensV1Test`, 1 OG JPG, 2 skrip verifikasi `.mjs`, 20 screenshot `.webp`).
+  `46 files changed, 562 insertions(+), 143 deletions(-)` (terdiri atas 22 berkas view/CSS, 1 tes baru `ThemeTokensV1Test`, 1 OG JPG, 2 skrip verifikasi `.mjs`, 20 screenshot `.webp`).
 - **Dependensi baru:** `0` (`git diff HEAD -- composer.json package.json package-lock.json composer.lock` kosong).
 - **Perbedaan modul E-Voting vs `c77925d`:** kosong (`EVOTING_DIFF_EXIT=0`).
 - **Di luar rincian harfiah `PRD_V2`:** penambahan dua token pelat putih `--plate-text` dan `--plate-muted` di `tokens.css`/`app.css` agar teks di pelat logo putih `/struktur` lolos kontras 4.5:1 di kedua tema setelah `--on-primary` menjadi `#FFFFFF`. Tata letak tidak diubah (tetap menunggu V4).
