@@ -36,7 +36,7 @@ Seluruh 3 berkas PDF resmi Kabinet Asakusa 2026/2027 di `docs/redesign/source/` 
 
 ### 1. Berkas Data Resmi yang Dihasilkan
 
-- Path berkas data: [kabinet-asakusa-2026-2027.md](file:///d:/MY%20CODE/website-hmif-itats/hmif-itats/docs/redesign/data/kabinet-asakusa-2026-2027.md)
+- Path berkas data: [kabinet-asakusa-2026-2027.md](../data/kabinet-asakusa-2026-2027.md)
 
 ### 2. Tabel Hitungan Resmi (PDF vs `DemoContentSeeder.php` Saat Ini)
 
@@ -174,4 +174,4 @@ Mohon konfirmasi owner sebelum membalas **`APPROVE R1D-A`** agar implementasi **
 3. **Deskripsi Singkat 4 Divisi Resmi & Tagline Kabinet Asakusa:** Karena ketiga PDF tidak memuat deskripsi tertulis per divisi maupun tagline resmi kabinet, apakah kolom deskripsi divisi dibiarkan kosong terlebih dahulu sampai owner mengisinya, atau owner ingin menyertakan draf kalimat singkat per divisi saat membalas `APPROVE R1D-A`?
 4. **Kontak Resmi Organisasi (F4):** Mohon kirimkan (atau konfirmasi apakah ingin dikosongkan) **email resmi organisasi**, **nomor telepon/WA resmi sekretariat (bukan nomor pribadi)**, dan **alamat resmi sekretariat** untuk ditampilkan di footer dan `/kontak`.
 
-Silakan periksa kedua laporan (**R1.1** dan **R1D-a**) beserta berkas [kabinet-asakusa-2026-2027.md](file:///d:/MY%20CODE/website-hmif-itats/hmif-itats/docs/redesign/data/kabinet-asakusa-2026-2027.md). Pekerjaan **dihentikan** di titik ini menunggu balasan **`APPROVE R1D-A`** (dan konfirmasi poin 1–4 di atas).
+Silakan periksa kedua laporan (**R1.1** dan **R1D-a**) beserta berkas [kabinet-asakusa-2026-2027.md](../data/kabinet-asakusa-2026-2027.md). Pekerjaan **dihentikan** di titik ini menunggu balasan **`APPROVE R1D-A`** (dan konfirmasi poin 1–4 di atas).

@@ -109,10 +109,6 @@
                     @foreach($programs as $program)
                         @php
                             $rawDesc = (string) ($program->description ?? '');
-                            $collaboratorNote = null;
-                            if (preg_match('/Penanggung jawab PDF:\s*([^.)]+)/i', $rawDesc, $m)) {
-                                $collaboratorNote = trim($m[1]);
-                            }
                         @endphp
                         <article class="rounded-[20px] border border-border bg-surface-raised p-6 shadow-card flex flex-col justify-between gap-5 min-w-0">
                             <div class="space-y-3">
@@ -144,12 +140,6 @@
                             </div>
 
                             <div class="pt-4 border-t border-border space-y-2 text-xs text-text-muted">
-                                @if($collaboratorNote)
-                                    <div class="font-medium text-text">
-                                        Penanggung jawab &amp; kolaborator: <span class="text-text-muted font-normal">{{ $collaboratorNote }}</span>
-                                    </div>
-                                @endif
-
                                 <div class="font-mono flex flex-wrap items-center justify-between gap-2">
                                     <span>
                                         Target: {{ $program->target_date ? $program->target_date->translatedFormat('d F Y') : 'Belum dijadwalkan' }}

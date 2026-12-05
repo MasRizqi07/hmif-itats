@@ -67,7 +67,7 @@ class OfficialDataSeeder extends Seeder
 
         $divisionsSpec = [
             [
-                'code' => 'DIV-01',
+                'code' => 'PSDM',
                 'slug' => 'psdm',
                 'name' => 'Pengembangan Sumber Daya Mahasiswa (PSDM)',
                 'short_description' => 'Pembinaan, kaderisasi, kepemimpinan, dan pengembangan kapasitas mahasiswa.',
@@ -85,7 +85,7 @@ class OfficialDataSeeder extends Seeder
                 ],
             ],
             [
-                'code' => 'DIV-02',
+                'code' => 'LITBANG',
                 'slug' => 'litbang',
                 'name' => 'Penelitian dan Pengembangan (Litbang)',
                 'short_description' => 'Penelitian, eksplorasi teknologi, inovasi, dan pengembangan wawasan.',
@@ -102,7 +102,7 @@ class OfficialDataSeeder extends Seeder
                 ],
             ],
             [
-                'code' => 'DIV-03',
+                'code' => 'HUMAS',
                 'slug' => 'media-humas',
                 'name' => 'Media Digital dan Hubungan Masyarakat (Media HUMAS)',
                 'short_description' => 'Publikasi, komunikasi, dokumentasi, dan citra organisasi.',
@@ -120,7 +120,7 @@ class OfficialDataSeeder extends Seeder
                 ],
             ],
             [
-                'code' => 'DIV-04',
+                'code' => 'DANUS',
                 'slug' => 'danus',
                 'name' => 'Pengembangan Dana Usaha dan Minat Bakat (Danus)',
                 'short_description' => 'Kewirausahaan, pengembangan dana, minat, dan bakat mahasiswa.',
@@ -226,73 +226,73 @@ class OfficialDataSeeder extends Seeder
                 'division_slug' => 'psdm',
                 'title' => 'Musyawarah Himpunan (MUSHIM) HMIF ITATS 2026',
                 'slug' => 'musyawarah-himpunan-mushim-hmif-itats-2026',
-                'description' => 'Pelaksanaan Musyawarah Himpunan sebagai forum evaluasi, pembahasan AD/ART & GBHO, serta pertanggungjawaban kepengurusan. (Pelaksanaan: Oktober 2026; Lingkup: Internal; Penanggung jawab PDF: BPH Inti & PSDM.)',
+                'description' => 'Pelaksanaan Musyawarah Himpunan sebagai forum evaluasi, pembahasan AD/ART & GBHO, serta pertanggungjawaban kepengurusan.',
             ],
             [
                 'division_slug' => 'psdm',
                 'title' => 'Open Recruitment & Member Onboarding HMIF ITATS 2026',
                 'slug' => 'open-recruitment-member-onboarding-hmif-itats-2026',
-                'description' => 'Pelaksanaan penerimaan anggota baru HMIF ITATS yang dilanjutkan dengan proses onboarding dan pengenalan struktur organisasi. (Pelaksanaan: Oktober - November 2026; Lingkup: Internal; Penanggung jawab PDF: PSDM.)',
+                'description' => 'Pelaksanaan penerimaan anggota baru HMIF ITATS yang dilanjutkan dengan proses onboarding dan pengenalan struktur organisasi.',
             ],
             [
                 'division_slug' => 'psdm',
                 'title' => 'Pengembangan Manajemen Organisasi (PMO) HMIF ITATS 2026',
                 'slug' => 'pengembangan-manajemen-organisasi-pmo-hmif-itats-2026',
-                'description' => 'Kegiatan pengembangan kemampuan dasar organisasi bagi pengurus dan anggota baru HMIF ITATS meliputi tata kelola dan manajemen proyek. (Pelaksanaan: November - Desember 2026; Lingkup: Internal; Penanggung jawab PDF: PSDM.)',
+                'description' => 'Kegiatan pengembangan kemampuan dasar organisasi bagi pengurus dan anggota baru HMIF ITATS meliputi tata kelola dan manajemen proyek.',
             ],
             [
                 'division_slug' => 'psdm',
                 'title' => 'HMIF Competency Mapping',
                 'slug' => 'hmif-competency-mapping',
-                'description' => 'Kegiatan pemetaan minat, bakat, kemampuan dasar, serta kebutuhan pengembangan hard skill dan soft skill seluruh anggota. (Pelaksanaan: November - Desember 2026; Lingkup: Internal; Penanggung jawab PDF: PSDM & Litbang.)',
+                'description' => 'Kegiatan pemetaan minat, bakat, kemampuan dasar, serta kebutuhan pengembangan hard skill dan soft skill seluruh anggota.',
             ],
             [
                 'division_slug' => 'litbang',
                 'title' => 'HMIF Community',
                 'slug' => 'hmif-community',
-                'description' => 'Pembentukan komunitas belajar (study group) berbasis minat dan kompetensi mahasiswa Teknik Informatika ITATS. (Pelaksanaan: Desember 2026 - Juli 2027; Lingkup: Internal; Penanggung jawab PDF: Litbang.)',
+                'description' => 'Pembentukan komunitas belajar (study group) berbasis minat dan kompetensi mahasiswa Teknik Informatika ITATS.',
             ],
             [
                 'division_slug' => 'danus',
                 'title' => 'Pengadaan dan Penjualan Atribut HMIF & Teknik Informatika',
                 'slug' => 'pengadaan-dan-penjualan-atribut-hmif-teknik-informatika',
-                'description' => 'Pengadaan dan penjualan atribut resmi seperti baju PDH serta merchandise HMIF dan Program Studi Teknik Informatika. (Pelaksanaan: November 2026; Lingkup: Internal; Penanggung jawab PDF: Danus & Minat Bakat.)',
+                'description' => 'Pengadaan dan penjualan atribut resmi seperti baju PDH serta merchandise HMIF dan Program Studi Teknik Informatika.',
             ],
             [
                 'division_slug' => 'media-humas',
                 'title' => 'Penyambutan Wisudawan Ke-75',
                 'slug' => 'penyambutan-wisudawan-ke-75',
-                'description' => 'Kegiatan penyambutan dan arak-arakan wisudawan ke-75 Program Studi Teknik Informatika oleh HMIF ITATS. (Pelaksanaan: November 2026; Lingkup: Internal; Penanggung jawab PDF: Seluruh Divisi.)',
+                'description' => 'Kegiatan penyambutan dan arak-arakan wisudawan ke-75 Program Studi Teknik Informatika oleh HMIF ITATS.',
             ],
             [
                 'division_slug' => 'media-humas',
                 'title' => 'Bakti Sosial & Technology for Community',
                 'slug' => 'bakti-sosial-technology-for-community',
-                'description' => 'Kegiatan sosial, edukasi teknologi, dan pengabdian kepada masyarakat yang melibatkan mahasiswa Teknik Informatika. (Pelaksanaan: Februari 2027; Lingkup: Internal & Eksternal; Penanggung jawab PDF: HUMAS & Litbang.)',
+                'description' => 'Kegiatan sosial, edukasi teknologi, dan pengabdian kepada masyarakat yang melibatkan mahasiswa Teknik Informatika.',
             ],
             [
                 'division_slug' => 'media-humas',
                 'title' => 'Penyambutan Wisudawan Ke-76',
                 'slug' => 'penyambutan-wisudawan-ke-76',
-                'description' => 'Kegiatan penyambutan wisudawan ke-76 Program Studi Teknik Informatika oleh HMIF ITATS. (Pelaksanaan: Mei 2027; Lingkup: Internal; Penanggung jawab PDF: Seluruh Divisi.)',
+                'description' => 'Kegiatan penyambutan wisudawan ke-76 Program Studi Teknik Informatika oleh HMIF ITATS.',
             ],
             [
                 'division_slug' => 'psdm',
                 'title' => 'Debat Calon Ketua HMIF & Pemilu Raya 2027/2028',
                 'slug' => 'debat-calon-ketua-hmif-pemilu-raya-2027-2028',
-                'description' => 'Pelaksanaan regenerasi Ketua Himpunan HMIF melalui sosialisasi, pendaftaran, seleksi, debat publik, dan pemungutan suara. (Pelaksanaan: September 2027; Lingkup: Internal; Penanggung jawab PDF: PSDM & BPH.)',
+                'description' => 'Pelaksanaan regenerasi Ketua Himpunan HMIF melalui sosialisasi, pendaftaran, seleksi, debat publik, dan pemungutan suara.',
             ],
             [
                 'division_slug' => 'psdm',
                 'title' => 'Musyawarah Himpunan Periode 2027/2028',
                 'slug' => 'musyawarah-himpunan-periode-2027-2028',
-                'description' => 'Pelaksanaan sidang pleno revisi AD/ART, GBHO, dan Laporan Pertanggungjawaban (LPJ) akhir periode HMIF ITATS. (Pelaksanaan: Oktober 2027; Lingkup: Internal; Penanggung jawab PDF: BPH Inti.)',
+                'description' => 'Pelaksanaan sidang pleno revisi AD/ART, GBHO, dan Laporan Pertanggungjawaban (LPJ) akhir periode HMIF ITATS.',
             ],
             [
                 'division_slug' => 'litbang',
                 'title' => 'HMIF Academy: Hard Skill & Soft Skill Development',
                 'slug' => 'hmif-academy-hard-skill-soft-skill-development',
-                'description' => 'Program pengembangan kompetensi mahasiswa melalui rangkaian workshop, sharing session, mentoring, dan praktik proyek. (Pelaksanaan: Januari - Juni 2027; Lingkup: Internal; Penanggung jawab PDF: Litbang.)',
+                'description' => 'Program pengembangan kompetensi mahasiswa melalui rangkaian workshop, sharing session, mentoring, dan praktik proyek.',
             ],
         ];
 

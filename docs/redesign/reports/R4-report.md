@@ -37,7 +37,7 @@ Seluruh audit performa, aksesibilitas keyboard, anggaran bundel, integritas gamb
 2. **Analisis Akar Penyebab LCP Beranda (`AC-2.5` tetap `PARTIAL` di lokal):** Elemen LCP `/` adalah `<img src="/image/hmif-wisuda72-720w.webp" fetchpriority="high" decoding="sync" loading="eager">`. Pada server CLI PHP lokal tanpa kompresi HTTP maupun OPcache, `lcp-breakdown-insight` mencatat `timeToFirstByte = 201.0 ms`, `resourceLoadDelay = 42.2 ms`, `resourceLoadDuration = 43.7 ms`, dan `elementRenderDelay = 506.4 ms`, sedangkan `render-blocking-insight` mencatat berkas CSS belum terkompresi (`50,570 B` mentah / `wastedMs = 303`). Pembuktian final `LCP <= 2.5 s` ditangguhkan ke staging ber-gzip/Brotli dan OPcache.
 3. **Audit Navigasi Keyboard (`verify-r4-keyboard.mjs`):** Teruji pada `/`, `/struktur`, `/kontak`, dan `/pemilu` — tautan lompat `#main-content` selalu menjadi pemberhentian `Tab` pertama serta terlihat saat fokus, seluruh pemberhentian `Tab` sampel memiliki cincin fokus `3px` terlihat (`rgb(21, 123, 253)`), laci menu mobile memerangkap `Tab` di dalam panel dan menutup lewat `Esc` sambil mengembalikan fokus ke tombol pemicu, tombol ticker berganti `Jeda`/`Putar` via `Enter` dan `Space`, dan galat validasi `/kontak` memindahkan fokus otomatis ke `#kontak-subject` (`aria-invalid="true"`).
 4. **Anggaran Bundel & Audit Gambar (`verify-r4-assets.mjs`):** `npm run build` menghasilkan CSS `49.56 kB` (`9.78 kB` gzip) dan JS `4.27 kB` (`1.26 kB` gzip), jauh di bawah batas praktis, plus 3 font `.woff2` swahosting (`117.09 kB` total). Pemindaian gambar pada seluruh 11 rute publik menghasilkan `0` masalah (`alt`, atribut eksplisit `width`/`height`, tidak ada pembesaran buram, `0` HTTP `>= 400`, `0` error konsol).
-5. **Pemindaian Sisa Kode & `env()`:** `0` kemunculan `HMTI`, `HMTIF`, `Bootstrap`, `href="#"`, `lorem ipsum`, `TODO:`, maupun `FIXME:` pada `app/`, `config/`, `database/seeders/` (selain `DemoContentSeeder`), `resources/js/`, dan `resources/views/`; `0` angka statistik keras pada view publik; `0` pemanggilan `env()` PHP di luar `config/` (hanya CSS `env(safe-area-inset-top, 0px)` di [navbar.blade.php](file:///d:/MY%20CODE/website-hmif-itats/hmif-itats/resources/views/components/navbar.blade.php#L22)).
+5. **Pemindaian Sisa Kode & `env()`:** `0` kemunculan `HMTI`, `HMTIF`, `Bootstrap`, `href="#"`, `lorem ipsum`, `TODO:`, maupun `FIXME:` pada `app/`, `config/`, `database/seeders/` (selain `DemoContentSeeder`), `resources/js/`, dan `resources/views/`; `0` angka statistik keras pada view publik; `0` pemanggilan `env()` PHP di luar `config/` (hanya CSS `env(safe-area-inset-top, 0px)` di [navbar.blade.php](../../../resources/views/components/navbar.blade.php#L22)).
 6. **Simulasi Produksi (*Production-Mode Dry Run*) & Audit Keamanan:** `composer install --no-dev --optimize-autoloader` + `config:cache` + `route:cache` + `view:cache` + `event:cache` berhasil penuh; seluruh `19` rute diuji dalam mode ter-cache menghasilkan HTTP `200`/`404` yang tepat (`/_styleguide` dan `/merchandise` -> `404`), lalu dibersihkan via `optimize:clear` dan dependensi dev dipulihkan kembali. `composer audit` (`0` advisori kerentanan), `npm audit --omit=dev` (`0` kerentanan), `pint --test`, dan seluruh `50` tes PHPUnit (`752` asersi) lulus pascapemulihan.
 
 ---
@@ -48,13 +48,13 @@ Seluruh audit performa, aksesibilitas keyboard, anggaran bundel, integritas gamb
 
 | Rute | JSON | Perf | A11y | BP | SEO | FCP | LCP | CLS | TBT |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `/` | [lighthouse-home-mobile.json](file:///d:/MY%20CODE/website-hmif-itats/hmif-itats/docs/redesign/evidence/R4/lighthouse-home-mobile.json) | `92` | `100` | `100` | `100` | `1.2 s` | `2.6 s` | `0` | `250 ms` |
-| `/struktur` | [lighthouse-struktur-mobile.json](file:///d:/MY%20CODE/website-hmif-itats/hmif-itats/docs/redesign/evidence/R4/lighthouse-struktur-mobile.json) | `99` | `100` | `100` | `100` | `1.4 s` | `1.4 s` | `0` | `110 ms` |
-| `/kegiatan` | [lighthouse-kegiatan-mobile.json](file:///d:/MY%20CODE/website-hmif-itats/hmif-itats/docs/redesign/evidence/R4/lighthouse-kegiatan-mobile.json) | `96` | `100` | `100` | `100` | `0.8 s` | `0.8 s` | `0.001` | `230 ms` |
-| `/pengumuman` | [lighthouse-pengumuman-mobile.json](file:///d:/MY%20CODE/website-hmif-itats/hmif-itats/docs/redesign/evidence/R4/lighthouse-pengumuman-mobile.json) | `94` | `100` | `100` | `100` | `0.9 s` | `0.9 s` | `0` | `280 ms` |
-| `/kontak` | [lighthouse-kontak-mobile.json](file:///d:/MY%20CODE/website-hmif-itats/hmif-itats/docs/redesign/evidence/R4/lighthouse-kontak-mobile.json) | `91` | `100` | `100` | `100` | `0.8 s` | `0.8 s` | `0` | `370 ms` |
+| `/` | [lighthouse-home-mobile.json](../evidence/R4/lighthouse-home-mobile.json) | `92` | `100` | `100` | `100` | `1.2 s` | `2.6 s` | `0` | `250 ms` |
+| `/struktur` | [lighthouse-struktur-mobile.json](../evidence/R4/lighthouse-struktur-mobile.json) | `99` | `100` | `100` | `100` | `1.4 s` | `1.4 s` | `0` | `110 ms` |
+| `/kegiatan` | [lighthouse-kegiatan-mobile.json](../evidence/R4/lighthouse-kegiatan-mobile.json) | `96` | `100` | `100` | `100` | `0.8 s` | `0.8 s` | `0.001` | `230 ms` |
+| `/pengumuman` | [lighthouse-pengumuman-mobile.json](../evidence/R4/lighthouse-pengumuman-mobile.json) | `94` | `100` | `100` | `100` | `0.9 s` | `0.9 s` | `0` | `280 ms` |
+| `/kontak` | [lighthouse-kontak-mobile.json](../evidence/R4/lighthouse-kontak-mobile.json) | `91` | `100` | `100` | `100` | `0.8 s` | `0.8 s` | `0` | `370 ms` |
 
-Rincian `lcp-breakdown-insight` dan `render-blocking-insight` pada [lighthouse-home-mobile.json](file:///d:/MY%20CODE/website-hmif-itats/hmif-itats/docs/redesign/evidence/R4/lighthouse-home-mobile.json):
+Rincian `lcp-breakdown-insight` dan `render-blocking-insight` pada [lighthouse-home-mobile.json](../evidence/R4/lighthouse-home-mobile.json):
 - `timeToFirstByte`: `201.0 ms` (`server-response-time`: `188 ms`, root document `190 ms`)
 - `resourceLoadDelay`: `42.2 ms`
 - `resourceLoadDuration`: `43.7 ms`
@@ -64,11 +64,11 @@ Rincian `lcp-breakdown-insight` dan `render-blocking-insight` pada [lighthouse-h
 
 ### 2. Verifikasi Keyboard (`verify-r4-keyboard.mjs`) & Gambar (`verify-r4-assets.mjs`)
 
-- [verify-r4-keyboard.mjs](file:///d:/MY%20CODE/website-hmif-itats/hmif-itats/docs/redesign/evidence/tools/verify-r4-keyboard.mjs): `failures: []`.
+- [verify-r4-keyboard.mjs](../evidence/tools/verify-r4-keyboard.mjs): `failures: []`.
   - `/`, `/struktur`, `/kontak`, `/pemilu`: `skipLinkFirstAndVisible: true`, `sampledStops: 12`, `allSampledHaveFocusRing: true`, `outlineWidths: ["3px"]`.
   - `/kontak` (kirim subjek `Hi`): `activeElement.id === "kontak-subject"`, `ariaInvalid: "true"`, error text `"Subjek pesan minimal 4 karakter."`, `outlineWidth: "3px"`.
   - Mobile `360px` `/`: `drawerStateOpen.expanded === "true"`, `drawerTabLoopsInside: true` (`12` Tab), `drawerAfterEsc.focusReturnedToToggle: true`; ticker `Jeda` (`pressed: "false"`) -> `Enter` -> `Putar` (`pressed: "true"`) -> `Space` -> `Jeda` (`pressed: "false"`).
-- [verify-r4-assets.mjs](file:///d:/MY%20CODE/website-hmif-itats/hmif-itats/docs/redesign/evidence/tools/verify-r4-assets.mjs): `11` rute (`/`, `/about`, `/struktur`, `/divisi`, `/divisi/psdm`, `/proker`, `/kegiatan`, `/pengumuman`, `/kontak`, `/pemilu`, `/halaman-tidak-ditemukan-404`), `imageIssues: []`, `consoleErrors: []`, `failedAssets: []`.
+- [verify-r4-assets.mjs](../evidence/tools/verify-r4-assets.mjs): `11` rute (`/`, `/about`, `/struktur`, `/divisi`, `/divisi/psdm`, `/proker`, `/kegiatan`, `/pengumuman`, `/kontak`, `/pemilu`, `/halaman-tidak-ditemukan-404`), `imageIssues: []`, `consoleErrors: []`, `failedAssets: []`.
 
 ### 3. Anggaran Bundel & Pemindaian Sisa Kode
 

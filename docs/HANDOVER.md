@@ -42,7 +42,7 @@ Setiap kali kepengurusan HMIF ITATS berganti periode:
    - Masukkan jajaran Pelindung/Penasihat/Pembina, BPH, anggota divisi, dan program kerja melalui panel admin.
    - **Larangan Data Pribadi:** Jangan menuliskan NPM mahasiswa, NIP dosen, nomor WhatsApp pribadi individu, maupun nominal RAB terperinci pada kolom deskripsi publik mana pun.
 4. **Opsional — Mengganti Warna Aksen Kabinet Baru:**
-   - Perbarui token `--primary`, `--primary-hover`, `--on-primary`, dan `--band` di [tokens.css](file:///d:/MY%20CODE/website-hmif-itats/hmif-itats/resources/css/tokens.css) (lihat bagian *Design system* pada [README.md](file:///d:/MY%20CODE/website-hmif-itats/hmif-itats/README.md)).
+   - Perbarui token `--primary`, `--primary-hover`, `--on-primary`, dan `--band` di [tokens.css](../resources/css/tokens.css) (lihat bagian *Design system* pada [README.md](../README.md)).
    - Jalankan `npm run build`, `node docs/redesign/evidence/tools/contrast-audit.mjs` terhadap server uji lokal, `php vendor/bin/pint --test`, dan `php artisan test` sebelum merilis.
 
 ---

@@ -1,6 +1,6 @@
 # Panduan Deployment Produksi — Portal HMIF ITATS
 
-Dokumen teknis ini disusun berdasarkan **simulasi produksi (*production-mode dry run*)** yang sudah dijalankan dan diverifikasi di **Phase R4**. Untuk ringkasan langkah operasional non-teknis pemilik, lihat pula [DEPLOY_RUNBOOK.md](file:///d:/MY%20CODE/website-hmif-itats/hmif-itats/docs/redesign/DEPLOY_RUNBOOK.md).
+Dokumen teknis ini disusun berdasarkan **simulasi produksi (*production-mode dry run*)** yang sudah dijalankan dan diverifikasi di **Phase R4**. Untuk ringkasan langkah operasional non-teknis pemilik, lihat pula [DEPLOY_RUNBOOK.md](redesign/DEPLOY_RUNBOOK.md).
 
 ---
 
@@ -10,17 +10,25 @@ Dokumen teknis ini disusun berdasarkan **simulasi produksi (*production-mode dry
 - **PHP OPcache aktif** pada mode produksi (kunci utama menurunkan TTFB PHP dan membantu LCP beranda mencapai `<= 2.5 s`).
 - **Kompresi HTTP (`gzip` / `Brotli`) aktif** di web server (kompresi mengurangi CSS bundel dari `~49.56 kB` menjadi `9.78 kB` gzip).
 - **Composer `>= 2.x`** dan **Node.js `>= 20` + NPM** (hanya diperlukan di mesin build / server deploy saat menjalankan `npm ci && npm run build`).
-- **Database:** Gunakan **MySQL / MariaDB** (InnoDB) untuk produksi terutama bila modul E-Voting akan digunakan (karena SQLite mengabaikan `SELECT ... FOR UPDATE`). Jika memakai SQLite sementara, simpan berkas `.sqlite` **di luar direktori `public/`**.
+- **Database:** Gunakan **database MySQL / MariaDB (InnoDB) baru yang terpisah sepenuhnya dari database portal lama** (`portal.hmif-itats.site`) agar skema dan data lama tidak bentrok dengan tabel portal baru. Jika memakai SQLite untuk staging lokal sementara, simpan berkas `.sqlite` **di luar direktori `public/`**.
+- **Izin direktori server (`chmod` Linux):** Web server/PHP-FPM wajib memiliki hak tulis ke direktori cache dan penyimpanan. Setel sebelum rilis:
+  ```bash
+  chmod -R 775 storage bootstrap/cache
+  chown -R www-data:www-data storage bootstrap/cache
+  ```
+- **Keputusan antrean (`QUEUE_CONNECTION` & `VoteTokenMail`):** Pemeriksaan kode (`app/Mail/VoteTokenMail.php` tidak mengimplementasikan `ShouldQueue`, dan `app/Http/Controllers/ElectionController.php:100` memanggil `Mail::to(...)->send(...)`) membuktikan email token surat suara dikirim **secara sinkron**, sehingga tidak bergantung pada worker antrean. Karena `.env.example` bawaan memakai `QUEUE_CONNECTION=database`, untuk produksi pilih salah satu secara konsisten:
+  - Setel `QUEUE_CONNECTION=sync` di `.env` produksi bila belum menjalankan worker latar belakang, **atau**
+  - Jalankan `php artisan queue:work --sleep=3 --tries=3` di bawah **Supervisor** apabila mengaktifkan job antrean asinkron.
 
 ---
 
 ## 2. Konfigurasi Lingkungan (`.env`)
 
-Salin dari [.env.example](file:///d:/MY%20CODE/website-hmif-itats/hmif-itats/.env.example) langsung di server produksi (**jangan pernah meng-commit `.env` ke Git**). Pastikan kunci wajib berikut terisi sesuai lingkungan target:
+Salin dari [.env.example](../.env.example) langsung di server produksi (**jangan pernah meng-commit `.env` ke Git**). Pastikan kunci wajib berikut terisi sesuai lingkungan target:
 
 - **Aplikasi:** `APP_NAME="HMIF ITATS"`, `APP_ENV=production`, `APP_KEY` (dihasilkan lewat `php artisan key:generate --force` hanya pada deploy awal), `APP_DEBUG=false`, `APP_URL=<url-https-resmi>`, `APP_LOCALE=id`, `APP_FALLBACK_LOCALE=id`
 - **Database:** `DB_CONNECTION=mysql` (atau `sqlite`), `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`
-- **Session, Cache & Queue:** `SESSION_DRIVER=database`, `SESSION_LIFETIME=120`, `QUEUE_CONNECTION=database`, `CACHE_STORE=database`
+- **Session, Cache & Queue:** `SESSION_DRIVER=database`, `SESSION_LIFETIME=120`, `QUEUE_CONNECTION=sync` (atau `database` jika Supervisor `queue:work` aktif), `CACHE_STORE=database`
 - **Email (untuk formulir kontak / token e-voting):** `MAIL_MAILER`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME="${APP_NAME}"`
 - **Bootstrap Super Admin Awal (hanya dipakai saat tabel `users` belum memiliki super admin):** `ADMIN_SEED_EMAIL`, `ADMIN_SEED_PASSWORD` (wajib minimal `12` karakter dan bukan kata sandi lama yang sudah hangus)
 
@@ -79,7 +87,7 @@ add_header Referrer-Policy "strict-origin-when-cross-origin" always;
 
 ### Opsi B — Apache (`public/.htaccess` atau VirtualHost)
 
-Tambahkan blok `<IfModule mod_headers.c>` bersama aturan rewrite yang sudah ada di [public/.htaccess](file:///d:/MY%20CODE/website-hmif-itats/hmif-itats/public/.htaccess) (serta pastikan `mod_deflate` / `mod_brotli` dan `mod_headers` aktif):
+Tambahkan blok `<IfModule mod_headers.c>` bersama aturan rewrite yang sudah ada di [public/.htaccess](../public/.htaccess) (serta pastikan `mod_deflate` / `mod_brotli` dan `mod_headers` aktif):
 
 ```apache
 <IfModule mod_headers.c>
@@ -101,7 +109,7 @@ Tambahkan blok `<IfModule mod_headers.c>` bersama aturan rewrite yang sudah ada 
 3. Pastikan **`/merchandise` mengembalikan `404`** apabila `config/merchandise.php` masih kosong.
 4. Periksa header respons HTTP (`X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, dan `Content-Encoding: gzip`/`br` pada `/build/assets/*.css`).
 5. Jalankan ulang Lighthouse Mobile pada URL `/` staging/produksi untuk mengonfirmasi `AC-2.5` (`LCP <= 2.5 s`) dengan gzip/Brotli dan OPcache aktif.
-6. Sebelum membuka pemilihan nyata di `/pemilu`, uji permintaan suara paralel pada database MySQL/MariaDB staging untuk memverifikasi perilaku `lockForUpdate()` InnoDB pada [ElectionController.php](file:///d:/MY%20CODE/website-hmif-itats/hmif-itats/app/Http/Controllers/ElectionController.php#L155-L200).
+6. Sebelum membuka pemilihan nyata di `/pemilu`, uji permintaan suara paralel pada database MySQL/MariaDB staging untuk memverifikasi perilaku `lockForUpdate()` InnoDB pada [ElectionController.php](../app/Http/Controllers/ElectionController.php#L155-L200).
 
 ---
 

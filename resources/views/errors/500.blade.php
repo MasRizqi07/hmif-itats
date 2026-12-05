@@ -14,7 +14,7 @@
                             <span class="h-2.5 w-2.5 rounded-full bg-accent"></span>
                             <span class="h-2.5 w-2.5 rounded-full bg-focus-ring"></span>
                         </span>
-                        <span class="font-mono text-xs font-medium text-text">500-server-error.blade.php</span>
+                        <span class="font-mono text-xs font-medium text-text">gangguan-sistem</span>
                     </div>
                     <span class="font-mono text-xs text-danger">HTTP 500</span>
                 </div>
