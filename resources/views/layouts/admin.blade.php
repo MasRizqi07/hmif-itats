@@ -87,7 +87,7 @@
             <div class="p-4 mt-auto border-t border-border text-xs">
                 <div class="font-semibold text-band-text truncate">{{ auth()->user()->name }}</div>
                 <div class="font-mono text-on-band text-[11px] mb-3">{{ auth()->user()->roleLabel() }}</div>
-                <button type="button" data-modal-open="logoutModal" class="w-full min-h-11 text-left px-3 py-2 rounded-lg border border-border text-band-text hover:bg-danger/20 transition font-medium">
+                <button type="button" data-modal-open="logoutModal" class="w-full min-h-11 text-left px-3 py-2 rounded-lg border border-border-on-band text-band-text hover:bg-surface/10 transition font-medium">
                     Keluar dari Panel
                 </button>
             </div>

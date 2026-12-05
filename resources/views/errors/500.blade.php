@@ -16,11 +16,11 @@
                         </span>
                         <span class="font-mono text-xs font-medium text-text">gangguan-sistem</span>
                     </div>
-                    <span class="font-mono text-xs text-danger">HTTP 500</span>
+                    <span class="font-mono text-xs text-link">HTTP 500</span>
                 </div>
 
                 <div class="p-8 sm:p-10 space-y-5">
-                    <div class="font-mono text-sm font-semibold text-danger">
+                    <div class="font-mono text-sm font-semibold text-link">
                         Status 500
                     </div>
 

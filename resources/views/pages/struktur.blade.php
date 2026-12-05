@@ -54,10 +54,10 @@
                             </picture>
                             @if($selectedPeriod)
                                 <div class="min-w-0 pr-1">
-                                    <div class="font-editorial text-lg font-medium text-on-primary leading-tight">
+                                    <div class="font-editorial text-lg font-medium text-plate-text leading-tight">
                                         {{ $selectedPeriod->cabinet_name }}
                                     </div>
-                                    <div class="font-mono text-xs text-on-primary/80 mt-0.5">
+                                    <div class="font-mono text-xs text-plate-muted mt-0.5">
                                         {{ $selectedPeriod->name }}
                                     </div>
                                 </div>

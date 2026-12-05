@@ -19,7 +19,7 @@
                 @csrf
                 <button
                     type="submit"
-                    class="min-h-11 inline-flex items-center justify-center rounded-full border-2 border-danger bg-danger-surface px-5 py-2.5 text-sm font-semibold text-text hover:bg-bg-soft transition-colors"
+                    class="min-h-11 inline-flex items-center justify-center rounded-full border-2 border-primary bg-surface px-5 py-2.5 text-sm font-semibold text-link hover:bg-bg-soft transition-colors"
                 >
                     Ya, keluar
                 </button>

@@ -30,7 +30,7 @@
             @elseif($election->isCurrentlyOpen())
                 <div class="grid lg:grid-cols-12 gap-8 items-start">
                     <div class="lg:col-span-7 space-y-6">
-                        <div class="rounded-[20px] border border-success bg-success-surface p-6 space-y-2">
+                        <div class="rounded-[20px] border-2 border-primary bg-surface-raised p-6 shadow-card space-y-2">
                             <x-status-badge status="open" label="Pemungutan suara dibuka" />
 
                             <h2 class="font-display text-2xl font-bold text-text pt-1">
@@ -43,7 +43,7 @@
                                 </p>
                             @endif
 
-                            <p class="font-mono text-xs text-success pt-1">
+                            <p class="font-mono text-xs text-link pt-1">
                                 Jadwal: {{ $election->starts_at->timezone('Asia/Jakarta')->translatedFormat('d M Y, H:i') }} &mdash;
                                 {{ $election->ends_at->timezone('Asia/Jakarta')->translatedFormat('d M Y, H:i') }} WIB
                             </p>

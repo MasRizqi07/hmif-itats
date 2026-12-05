@@ -24,7 +24,7 @@
 
     $toneClass = match (abs(crc32((string) $name)) % 3) {
         0 => 'bg-bg-soft text-text',
-        1 => 'bg-warning-surface text-text',
+        1 => 'bg-band text-band-text',
         default => 'bg-surface-raised text-link',
     };
 @endphp

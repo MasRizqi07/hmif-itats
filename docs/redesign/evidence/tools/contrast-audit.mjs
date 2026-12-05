@@ -9,7 +9,8 @@
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { chromium } = require('D:\\Pacoel_SystemVault\\DevCaches\\npm-cache\\_npx\\e41f203b7505f1fb\\node_modules\\playwright');
+const playwrightPkg = process.env.PLAYWRIGHT_PATH || 'playwright';
+const { chromium } = require(playwrightPkg);
 
 const BASE_URL = process.env.VERIFY_BASE_URL || 'http://127.0.0.1:8099';
 
@@ -24,6 +25,7 @@ const ROUTES = [
     { path: '/pengumuman', expectedStatus: 200 },
     { path: '/kontak', expectedStatus: 200 },
     { path: '/pemilu', expectedStatus: 200 },
+    { path: '/login', expectedStatus: 200 },
     { path: '/halaman-tidak-ditemukan-404', expectedStatus: 404 },
 ];
 
@@ -214,7 +216,19 @@ async function auditPageContrast(page, routePath, width, theme) {
             return null;
         }
 
-        const fallbackCanvas = theme === 'dark' ? { r: 11, g: 15, b: 23, a: 1 } : { r: 250, g: 250, b: 247, a: 1 };
+        const fallbackCanvas = theme === 'dark' ? { r: 15, g: 15, b: 16, a: 1 } : { r: 255, g: 255, b: 255, a: 1 };
+
+        function isRgbClose(c, target, tol = 3) {
+            return (
+                Math.abs(c.r - target.r) <= tol &&
+                Math.abs(c.g - target.g) <= tol &&
+                Math.abs(c.b - target.b) <= tol
+            );
+        }
+
+        function isPinkHue(c) {
+            return c.r >= 150 && c.b >= 90 && c.g <= 115 && c.r > c.g * 1.4;
+        }
 
         const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
             acceptNode(node) {
@@ -313,11 +327,25 @@ async function auditPageContrast(page, routePath, width, theme) {
             const effFg = rawFg.a < 1 ? composite(rawFg, bg) : rawFg;
             const ratio = contrastRatio(effFg, bg);
 
-            if (ratio < threshold) {
-                const vKey = `${describeEl(el)}|${formatRgb(effFg)}|${formatRgb(bg)}|${snippet}`;
+            const isGray100Bg = isRgbClose(bg, { r: 236, g: 238, b: 238 }, 4);
+            const isPinkText = isPinkHue(effFg);
+            const isPink500Text = isRgbClose(effFg, { r: 232, g: 44, b: 152 }, 3);
+
+            let violationRule = null;
+            if (isPinkText && isGray100Bg) {
+                violationRule = 'pink-on-gray-100-banned';
+            } else if (isPink500Text && !isLarge) {
+                violationRule = 'pink-500-body-text-banned';
+            } else if (ratio < threshold) {
+                violationRule = 'wcag-contrast';
+            }
+
+            if (violationRule) {
+                const vKey = `${violationRule}|${describeEl(el)}|${formatRgb(effFg)}|${formatRgb(bg)}|${snippet}`;
                 if (!seenViolations.has(vKey)) {
                     seenViolations.add(vKey);
                     violations.push({
+                        rule: violationRule,
                         route: routePath,
                         viewport: width,
                         theme,

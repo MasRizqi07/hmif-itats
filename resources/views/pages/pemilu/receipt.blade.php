@@ -6,8 +6,8 @@
 @section('content')
     <section class="py-16 bg-bg">
         <div class="mx-auto max-w-xl px-4 sm:px-6">
-            <div class="rounded-[20px] border border-success bg-surface-raised p-8 text-center shadow-card space-y-5">
-                <div class="mx-auto h-12 w-12 rounded-full bg-success-surface text-success inline-flex items-center justify-center border border-success">
+            <div class="rounded-[20px] border-2 border-band bg-surface-raised p-8 text-center shadow-card space-y-5">
+                <div class="mx-auto h-12 w-12 rounded-full bg-band text-band-text inline-flex items-center justify-center border border-band">
                     <x-icon name="check-circle" size="24" />
                 </div>
 

@@ -79,7 +79,7 @@
                         <form method="POST" action="{{ route('admin.members.destroy', $member) }}" onsubmit="return confirm('Hapus pengurus ini?')">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="rounded-lg border border-danger bg-danger-surface px-3 py-1.5 text-xs font-semibold text-danger">Hapus</button>
+                            <button type="submit" class="rounded-lg border-2 border-primary bg-surface px-3 py-1.5 text-xs font-semibold text-link hover:bg-bg-soft">Hapus</button>
                         </form>
                     </div>
                 </div>

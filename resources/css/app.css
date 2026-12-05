@@ -35,13 +35,10 @@
     --color-band-text: var(--band-text);
     --color-band-muted: var(--band-muted);
     --color-border-on-band: var(--border-on-band);
-    --color-success: var(--success);
-    --color-danger: var(--danger);
-    --color-success-surface: var(--success-surface);
-    --color-danger-surface: var(--danger-surface);
-    --color-warning-surface: var(--warning-surface);
     --color-scrim: var(--scrim);
     --color-plate: var(--plate-bg);
+    --color-plate-text: var(--plate-text);
+    --color-plate-muted: var(--plate-muted);
 
     /* Legacy aliases for admin panel — delete when admin is restyled */
     --color-ink-950: var(--text);
@@ -49,9 +46,10 @@
     --color-ink-700: var(--text-muted);
     --color-ink-600: var(--text-muted);
     --color-ink-500: var(--text-muted);
-    --color-brand-700: var(--link);
-    --color-brand-600: var(--link);
-    --color-brand-500: var(--focus-ring);
+    --color-brand-800: var(--primary-hover);
+    --color-brand-700: var(--primary-hover);
+    --color-brand-600: var(--primary);
+    --color-brand-500: var(--accent);
     --color-brand-100: var(--bg-soft);
     --color-brand-50: var(--bg-soft);
     --color-cyan-600: var(--link);

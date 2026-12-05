@@ -97,6 +97,7 @@
                 <div class="flex flex-wrap gap-2 pt-2">
                     <x-status-badge status="completed" />
                     <x-status-badge status="in_progress" />
+                    <x-status-badge status="planned" />
                     <x-status-badge status="upcoming" />
                     <x-status-badge status="archive" />
                     <x-status-badge status="error" label="Ditolak" />

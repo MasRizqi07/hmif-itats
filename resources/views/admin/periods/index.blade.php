@@ -60,7 +60,7 @@
                             <span class="font-display text-lg font-bold text-ink-950">{{ $period->name }}</span>
                             <span class="text-sm text-ink-600">&mdash; {{ $period->cabinet_name }}</span>
                             @if($period->is_active)
-                                <span class="rounded-full border border-success bg-success-surface px-2.5 py-0.5 font-mono text-xs font-semibold text-success">AKTIF</span>
+                                <span class="rounded-full border border-band bg-band px-2.5 py-0.5 font-mono text-xs font-semibold text-band-text">AKTIF</span>
                             @endif
                         </div>
                         <div class="mt-1 font-mono text-xs text-ink-500">
@@ -71,7 +71,7 @@
                         @if(! $period->is_active)
                             <form method="POST" action="{{ route('admin.periods.activate', $period) }}">
                                 @csrf
-                                <button type="submit" class="rounded-lg border border-success bg-success-surface px-3 py-1.5 text-xs font-semibold text-success hover:bg-bg-soft">
+                                <button type="submit" class="rounded-lg border border-border-input bg-surface px-3 py-1.5 text-xs font-semibold text-text hover:bg-bg-soft">
                                     Aktifkan
                                 </button>
                             </form>

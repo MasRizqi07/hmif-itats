@@ -22,7 +22,7 @@
     $describedBy = collect([$hintId, $errorId])->filter()->implode(' ');
     $currentValue = old($name, $value);
 
-    $controlClasses = 'w-full min-h-11 rounded-[12px] border bg-surface px-3.5 py-2.5 text-base text-text placeholder:text-text-muted transition-colors '.($hasError ? 'border-danger' : 'border-border-input');
+    $controlClasses = 'w-full min-h-11 rounded-[12px] bg-surface px-3.5 py-2.5 text-base text-text placeholder:text-text-muted transition-colors '.($hasError ? 'border-2 border-primary' : 'border border-border-input');
 @endphp
 
 <div {{ $attributes->merge(['class' => 'space-y-1.5']) }}>
@@ -84,9 +84,9 @@
     @endif
 
     @if($hasError)
-        <p id="{{ $errorId }}" class="flex items-start gap-1.5 text-sm font-medium text-danger" role="alert">
-            <x-icon name="alert-circle" size="16" class="text-danger mt-0.5" />
-            <span>{{ $errors->first($name) }}</span>
+        <p id="{{ $errorId }}" class="flex items-start gap-1.5 text-sm font-medium text-link" role="alert">
+            <x-icon name="alert-circle" size="16" class="text-link mt-0.5 shrink-0" />
+            <span>Periksa isian: {{ $errors->first($name) }}</span>
         </p>
     @endif
 </div>
