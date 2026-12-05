@@ -17,7 +17,7 @@
                     Kabinet Asakusa &middot; 2026/2027
                 </p>
                 <p class="text-base text-text-muted leading-relaxed">
-                    Halaman khusus environment lokal untuk memverifikasi seluruh token 3 tingkat, kontras terang/gelap, dan keutuhan 13 komponen Blade.
+                    Halaman khusus environment lokal untuk memverifikasi palet Hitam-Pink-Putih, token 3 tingkat, kontras terang/gelap, serta 20 komponen Blade V1 dan V2.
                 </p>
             </div>
 
@@ -69,10 +69,10 @@
                     <div class="font-mono text-xs text-text">--band / --on-band</div>
                 </div>
                 <div class="rounded-[20px] border border-border bg-surface p-4 space-y-2">
-                    <div class="h-10 rounded-[12px] border-2 border-border-input flex items-center justify-center text-link text-xs font-semibold">
-                        Tautan
+                    <div class="h-10 rounded-[12px] bg-plate border border-border flex items-center justify-center font-semibold text-plate-text text-xs">
+                        Pelat Logo
                     </div>
-                    <div class="font-mono text-xs text-text">--link / --border-input</div>
+                    <div class="font-mono text-xs text-text">--plate / --plate-text</div>
                 </div>
             </div>
         </section>
@@ -101,6 +101,17 @@
                     <x-status-badge status="upcoming" />
                     <x-status-badge status="archive" />
                     <x-status-badge status="error" label="Ditolak" />
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-3 pt-2">
+                    <div class="rounded-[12px] border border-band bg-band px-4 py-3 text-sm text-band-text flex items-center gap-2.5">
+                        <x-icon name="check-circle" size="18" class="text-on-band shrink-0" />
+                        <span class="font-medium">Pesan terkirim</span>
+                    </div>
+                    <div class="rounded-[12px] border-2 border-primary bg-surface px-4 py-3 text-sm text-text flex items-center gap-2.5">
+                        <x-icon name="alert-circle" size="18" class="text-link shrink-0" />
+                        <span class="font-medium">Periksa isian pada kolom yang ditandai</span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -241,5 +252,156 @@
                 </div>
             </div>
         </section>
+
+        <section aria-labelledby="sg-v2-components" class="space-y-8">
+            <x-section-header id="sg-v2-components" title="Komponen baru V2 (DESIGN_V2 bagian 6)" />
+
+            <div class="space-y-4">
+                <h3 class="font-display text-lg font-semibold text-text">Kartu statistik berlabel periode (x-stat-card)</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <x-stat-card
+                        value="351+"
+                        label="Mahasiswa terlibat"
+                        period-label="Kabinet Reboot · 2025/2026"
+                    />
+                    <x-stat-card
+                        value="7"
+                        label="Mitra kerja sama"
+                        period-label="Kabinet Reboot · 2025/2026"
+                    />
+                    <x-stat-card
+                        value="4"
+                        label="Divisi aktif"
+                        period-label="Kabinet Asakusa · 2026/2027"
+                        tone="neutral"
+                    />
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="font-display text-lg font-semibold text-text">Kartu potret 4:5 (x-portrait-card)</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+                    <x-portrait-card
+                        name="Ketua Himpunan"
+                        position="Badan Pengurus Harian"
+                        :photo-url="asset('image/hmif-pmo.jpg')"
+                        alt="Potret dokumentasi kegiatan pengurus HMIF ITATS"
+                    />
+                    <x-portrait-card
+                        name="Sekretaris Umum"
+                        position="Monogram fallback"
+                    />
+                    <x-portrait-card
+                        name="Bendahara Umum"
+                        position="Monogram fallback"
+                    />
+                    <x-portrait-card
+                        name="Koordinator Divisi"
+                        position="Monogram fallback"
+                    />
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="font-display text-lg font-semibold text-text">Kartu flyer pengumuman (x-flyer-card) &amp; baris pengumuman (x-announcement-row)</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <x-flyer-card
+                        title="Open Recruitment Pengurus Baru 2026"
+                        date="26 Okt 2026"
+                        category="Kaderisasi"
+                        :pinned="true"
+                        :image="asset('image/hmif-webinar.jpg')"
+                        :href="route('pengumuman.index')"
+                    />
+                    <x-flyer-card
+                        title="Musyawarah Himpunan Mahasiswa Teknik Informatika"
+                        date="29 Okt 2026"
+                        category="Organisasi"
+                        :href="route('pengumuman.index')"
+                    />
+                </div>
+
+                <div class="space-y-4 pt-2">
+                    <x-announcement-row
+                        title="Contoh Pengumuman Resmi Berflyer"
+                        date="05 Des 2026"
+                        category="Akademik"
+                        :pinned="true"
+                        excerpt="Ringkasan informasi agenda resmi organisasi ditampilkan dalam baris berthumbnail dengan chip kategori dan tautan baca selengkapnya."
+                        :image="asset('image/hmif-wisuda72.jpg')"
+                        :href="route('pengumuman.index')"
+                    />
+                    <x-announcement-row
+                        title="Contoh Pengumuman Tanpa Flyer (Fallback Monokrom)"
+                        date="01 Des 2026"
+                        category="Himpunan"
+                        excerpt="Ketika berkas flyer belum diunggah, komponen menampilkan ubin hitam dengan garis aksen pink agar hierarki daftar tetap seragam."
+                        :href="route('pengumuman.index')"
+                    />
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="font-display text-lg font-semibold text-text">Kartu produk merchandise (x-product-card)</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl">
+                    <x-product-card
+                        name="Official PDH Informatika ITATS"
+                        :price="145000"
+                        status="open"
+                        status-label="Pre-Order Dibuka"
+                        :sizes="['S', 'M', 'L', 'XL', '2XL', '3XL']"
+                        description="Pakaian Dinas Harian resmi Teknik Informatika ITATS periode 2026."
+                        :image="asset('image/hmif-baksos.jpg')"
+                        cta-label="Detail produk"
+                        :cta-href="route('kontak')"
+                    />
+                    <x-product-card
+                        name="Official Jacket HMIF ITATS"
+                        :price="180000"
+                        status="planned"
+                        status-label="Segera Hadir"
+                        description="Jaket himpunan resmi dengan fallback placeholder saat foto produk belum tersedia."
+                        cta-label="Hubungi sekretariat"
+                        :cta-href="route('kontak')"
+                    />
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="font-display text-lg font-semibold text-text">Tab interaktif (x-tabs) &amp; pita hitam (x-band-section)</h3>
+                <x-tabs
+                    label="Contoh tab periode"
+                    :interactive="true"
+                    :items="[
+                        ['label' => 'Kabinet Asakusa 2026/2027', 'badge' => 'Aktif', 'panelId' => 'sg-tab-aktif', 'active' => true],
+                        ['label' => 'Kabinet Reboot 2025/2026', 'badge' => 'Arsip', 'panelId' => 'sg-tab-arsip', 'active' => false],
+                    ]"
+                />
+                <div id="sg-tab-aktif" role="tabpanel" class="rounded-[16px] border border-border bg-surface-raised p-5 text-sm text-text">
+                    Panel tab aktif: menampilkan ringkasan Kabinet Asakusa 2026/2027 dengan navigasi keyboard panah kiri/kanan.
+                </div>
+                <div id="sg-tab-arsip" role="tabpanel" class="hidden rounded-[16px] border border-border bg-surface-raised p-5 text-sm text-text-muted">
+                    Panel tab arsip: menampilkan data historis Kabinet Reboot 2025/2026 secara terpisah.
+                </div>
+            </div>
+        </section>
     </div>
+
+    <x-band-section
+        id="sg-band-demo"
+        eyebrow="Komponen x-band-section"
+        title="Pita hitam penyeimbang"
+        subtitle="Dipakai untuk visi misi kabinet, ajakan Instagram, tab banner Struktur, serta penekanan bagian penting pada kedua tema."
+        action-label="Lihat halaman Tentang"
+        :action-href="route('about')"
+    >
+        <x-tabs
+            tone="band"
+            label="Contoh tab pada pita hitam"
+            :items="[
+                ['label' => '2026/2027 · Asakusa', 'href' => route('struktur'), 'active' => true],
+                ['label' => '2025/2026 · Reboot', 'badge' => '(Arsip)', 'href' => route('struktur'), 'active' => false],
+            ]"
+        />
+    </x-band-section>
 @endsection

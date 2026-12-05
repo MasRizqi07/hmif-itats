@@ -27,6 +27,9 @@ const ROUTES = [
     { path: '/pemilu', expectedStatus: 200 },
     { path: '/login', expectedStatus: 200 },
     { path: '/halaman-tidak-ditemukan-404', expectedStatus: 404 },
+    ...(process.env.AUDIT_EXTRA_ROUTES
+        ? process.env.AUDIT_EXTRA_ROUTES.split(',').map((p) => p.trim()).filter(Boolean).map((p) => ({ path: p, expectedStatus: 200 }))
+        : []),
 ];
 
 const VIEWPORTS = [360, 1280];

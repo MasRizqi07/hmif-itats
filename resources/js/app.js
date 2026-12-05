@@ -209,4 +209,52 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    // Accessible interactive tablist handler (x-tabs interactive mode)
+    document.querySelectorAll('[data-tabs]').forEach((tablist) => {
+        const tabs = Array.from(tablist.querySelectorAll('[data-tab-trigger]'));
+        if (tabs.length === 0) return;
+
+        const activeClasses = (tablist.getAttribute('data-active-class') || '').split(/\s+/).filter(Boolean);
+        const inactiveClasses = (tablist.getAttribute('data-inactive-class') || '').split(/\s+/).filter(Boolean);
+
+        const activateTab = (nextTab, moveFocus = false) => {
+            tabs.forEach((tab) => {
+                const isSelected = tab === nextTab;
+                tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+                tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+
+                inactiveClasses.forEach((cls) => tab.classList.toggle(cls, !isSelected));
+                activeClasses.forEach((cls) => tab.classList.toggle(cls, isSelected));
+
+                const panelId = tab.getAttribute('data-tab-target');
+                if (panelId) {
+                    const panel = document.getElementById(panelId);
+                    if (panel) {
+                        panel.classList.toggle('hidden', !isSelected);
+                    }
+                }
+            });
+
+            if (moveFocus && nextTab instanceof HTMLElement) {
+                nextTab.focus();
+            }
+        };
+
+        tabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => activateTab(tab, false));
+            tab.addEventListener('keydown', (event) => {
+                let targetIndex = null;
+                if (event.key === 'ArrowRight') targetIndex = (index + 1) % tabs.length;
+                if (event.key === 'ArrowLeft') targetIndex = (index - 1 + tabs.length) % tabs.length;
+                if (event.key === 'Home') targetIndex = 0;
+                if (event.key === 'End') targetIndex = tabs.length - 1;
+
+                if (targetIndex !== null) {
+                    event.preventDefault();
+                    activateTab(tabs[targetIndex], true);
+                }
+            });
+        });
+    });
 });
