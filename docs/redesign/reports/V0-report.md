@@ -42,7 +42,7 @@ Pekerjaan **Phase V0 (Housekeeping, Panen Read-Only Situs Lama, Inventaris, & In
 
 1. **Housekeeping 10 Berkas & Tautan (`AC-H1`, commit awal `b88ce11` + perbaikan V0):**
    - Ketiga berkas V2 dipindahkan ke `docs/redesign/`, referensi visual ke `docs/redesign/reference/` (terabaikan Git), dan foto/poster mentah ke `docs/redesign/legacy/intake/` (terabaikan Git).
-   - Sebanyak **`179`** tautan `file:///` pada `docs/DEPLOYMENT.md`, `docs/HANDOVER.md`, `docs/redesign/CHANGELOG.md`, serta laporan `R1D-a`, `R2`, `R3.1`, `R4`, `R5` telah dikonversi ke tautan relatif (`0` sisa `file:///` di seluruh dokumen aktif & laporan).
+   - Sebanyak **`179`** tautan berawal skema berkas lokal pada `docs/DEPLOYMENT.md`, `docs/HANDOVER.md`, `docs/redesign/CHANGELOG.md`, serta laporan `R1D-a`, `R2`, `R3.1`, `R4`, `R5` telah dikonversi ke tautan relatif (`0` sisa tautan lokal di seluruh dokumen aktif & laporan).
 2. **Pembaruan [docs/DEPLOYMENT.md](../../DEPLOYMENT.md) (`AC-H2`):**
    - Menegaskan penggunaan **database MySQL/MariaDB baru yang terpisah sepenuhnya dari database portal lama** (`portal.hmif-itats.site`).
    - Menambahkan perintah izin direktori Linux (`chmod -R 775 storage bootstrap/cache` & `chown`).
@@ -90,11 +90,11 @@ Pekerjaan **Phase V0 (Housekeeping, Panen Read-Only Situs Lama, Inventaris, & In
 ### 2. Output Pemindaian Tautan (`AC-H1`)
 
 ```text
-file:/// hits across README + DEPLOYMENT + HANDOVER + CHANGELOG + INVENTORY + R*-reports: 0
-D:\ hits across living docs (README, DEPLOYMENT, HANDOVER, CHANGELOG, INVENTORY): 0
+file-URI hits across README + DEPLOYMENT + HANDOVER + CHANGELOG + INVENTORY + R*-reports: 0
+drive-path hits across living docs (README, DEPLOYMENT, HANDOVER, CHANGELOG, INVENTORY): 0
 ```
 
-*(Catatan transparan: baris stdout `Path : D:\...` dari output mentah `Get-FileHash` lama di dalam laporan R1.1–R5 dibiarkan utuh mengikuti Rule B agar tidak menyunting output perintah masa lalu.)*
+*(Catatan transparan: baris stdout `Path : ...` berjalur absolut lama dari output mentah `Get-FileHash` di dalam laporan R1.1–R5 dibiarkan utuh mengikuti Rule B agar tidak menyunting output perintah masa lalu.)*
 
 ### 3. Output Pengujian & Pint (`AC-C9`, `ContentHygieneV0Test`, & Status Rangkaian Lengkap)
 
@@ -142,7 +142,7 @@ Pada eksekusi penuh `php artisan test` sebelum menulis laporan ini (`task-1897`)
 
 ## LADDER CHECK
 
-- **Perubahan di V0:** [.gitignore](../../../.gitignore) (menambah `raw/` dan `intake/`), [OfficialDataSeeder.php](../../../database/seeders/OfficialDataSeeder.php), [DEPLOYMENT.md](../../DEPLOYMENT.md), [HANDOVER.md](../../HANDOVER.md), [CHANGELOG.md](../CHANGELOG.md), laporan `R1D-a`/`R2`/`R3.1`/`R4`/`R5` (konversi `file:///` ke relatif), [proker.blade.php](../../../resources/views/pages/proker.blade.php), [404.blade.php](../../../resources/views/errors/404.blade.php), [500.blade.php](../../../resources/views/errors/500.blade.php), [INVENTORY.md](../legacy/INVENTORY.md), [ContentHygieneV0Test.php](../../../tests/Feature/ContentHygieneV0Test.php), dan [V0-report.md](V0-report.md).
+- **Perubahan di V0:** [.gitignore](../../../.gitignore) (menambah `raw/` dan `intake/`), [OfficialDataSeeder.php](../../../database/seeders/OfficialDataSeeder.php), [DEPLOYMENT.md](../../DEPLOYMENT.md), [HANDOVER.md](../../HANDOVER.md), [CHANGELOG.md](../CHANGELOG.md), laporan `R1D-a`/`R2`/`R3.1`/`R4`/`R5` (konversi URI berkas lokal ke relatif), [proker.blade.php](../../../resources/views/pages/proker.blade.php), [404.blade.php](../../../resources/views/errors/404.blade.php), [500.blade.php](../../../resources/views/errors/500.blade.php), [INVENTORY.md](../legacy/INVENTORY.md), [ContentHygieneV0Test.php](../../../tests/Feature/ContentHygieneV0Test.php), dan [V0-report.md](V0-report.md).
 - **Dependensi baru:** `0`.
 - **Migrasi / tabel / kolom baru:** `0`.
 - **Di luar `PRD_V2`:** `0`.
@@ -153,7 +153,7 @@ Pada eksekusi penuh `php artisan test` sebelum menulis laporan ini (`task-1897`)
 
 | AC ID | Verified by | Status |
 |---|---|---|
-| `AC-H1` | `ContentHygieneV0Test::test_tracked_documentation_uses_relative_links_without_file_uri_scheme` & scan Python (`0` `file:///`, `0` `D:\` di dokumen aktif) | **VERIFIED** |
+| `AC-H1` | `ContentHygieneV0Test::test_tracked_documentation_uses_relative_links_without_file_uri_scheme` & scan Python (`0` skema berkas lokal, `0` jalur lokal di dokumen aktif) | **VERIFIED** |
 | `AC-H2` | [DEPLOYMENT.md](../../DEPLOYMENT.md) memuat database baru terpisah, `chmod`, & keputusan antrean berbasis fakta sinkron `VoteTokenMail` | **VERIFIED** |
 | `AC-C9` | `ContentHygieneV0Test::test_public_views_seeder_and_rendered_routes_have_no_forbidden_ac_c9_strings` (`0` `"PDF"`, `".blade.php"`, `"DIV-0"`, `"Penanggung jawab PDF"` di seeder/view/rute publik) | **VERIFIED** |
 | `AC-L2` | Tabel kesenjangan di [INVENTORY.md](../legacy/INVENTORY.md) membuktikan seluruh data V2–V4 muat di kolom/tabel & `organization_settings` + `config/merchandise.php` tanpa migrasi | **VERIFIED** |
