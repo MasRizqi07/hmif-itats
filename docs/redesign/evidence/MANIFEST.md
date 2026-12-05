@@ -74,7 +74,7 @@ Daftar lengkap berkas bukti visual, JSON audit, dan skrip verifikasi di bawah do
 | docs/redesign/evidence/R4/lighthouse-kontak-mobile.json | 530.68 | 49d5b9fca05e5edb9ca7aadefc6f43dd7dd3a1c7c9b1ea46374a10a5797b3237 | f1b7edf |
 | docs/redesign/evidence/R4/lighthouse-pengumuman-mobile.json | 516.96 | dfac9ed64232cfcb881f1fe5cb6ba96c733999c614350e37230a934604743de3 | f1b7edf |
 | docs/redesign/evidence/R4/lighthouse-struktur-mobile.json | 673.26 | 8302a15952bebed58dbf7bd5019769df52fb85a87efb3adb49599a69914672df | f1b7edf |
-| docs/redesign/evidence/tools/contrast-audit.mjs | 16.97 | af85505016ae91fbbdd1857fd1aced2ec047818f08a69fd1183896a2e597a602 | 915e8a4 |
+| docs/redesign/evidence/tools/contrast-audit.mjs | 17.15 | f18175ec984304ede84906de5b8334955c3be5428eeaf704d2d75450f07e5660 | f010860 |
 | docs/redesign/evidence/tools/verify-r1.mjs | 15.25 | e541f8d4ae186a805a53660b08942a3516f5d538e796622382e05bcaa50036d7 | 491375c |
 | docs/redesign/evidence/tools/verify-r2-1.mjs | 14.10 | bb27b75cb189409d7717a5177796b1d829e30f64cd93e3280548cc00b00dbe42 | 485eba1 |
 | docs/redesign/evidence/tools/verify-r2.mjs | 7.98 | 626d7186e62033d84f2cb7bcc5aa6f7d13b0f649300db25ffde44681260e35ec | bfd7374 |
@@ -83,6 +83,7 @@ Daftar lengkap berkas bukti visual, JSON audit, dan skrip verifikasi di bawah do
 | docs/redesign/evidence/tools/verify-r4-assets.mjs | 6.04 | f1ea6e2eaaf0b0d08eeb136218132ef2fc46fb951d2461eae5695c9a82f44fe5 | f1b7edf |
 | docs/redesign/evidence/tools/verify-r4-keyboard.mjs | 9.89 | 6e3ab0c93622ef1eab9fb31da66b0bd744bac753bb0f25a3c8297e1cc48351ac | f1b7edf |
 | docs/redesign/evidence/tools/verify-v1.mjs | 7.10 | 5c3a972e10a2b3eaf5e1a12b8a27de5c874a4d8da120bfdad8f3446e6338b9fd | 915e8a4 |
+| docs/redesign/evidence/tools/verify-v2.mjs | 6.77 | 91581c5d32817ba80ceae29132c4ff360ceb22806f6f242da6b9aa42139b7058 | f010860 |
 | docs/redesign/evidence/V1/admin-1280-dark.webp | 46.89 | 650867621a1d20b312ff823f3770361b96f289da8765fce5abd26d87735948d5 | 915e8a4 |
 | docs/redesign/evidence/V1/admin-1280-light.webp | 43.31 | 1776d5d56a070db76bcbc6de32c1a8dd749e0c741b5fbf6298d91e840501702c | 915e8a4 |
 | docs/redesign/evidence/V1/admin-360-dark.webp | 36.16 | c098e93d553e1e9265cb9450fd07b0be84518b9a9b906080f26de0596825d89e | 915e8a4 |
@@ -103,3 +104,7 @@ Daftar lengkap berkas bukti visual, JSON audit, dan skrip verifikasi di bawah do
 | docs/redesign/evidence/V1/struktur-1280-light.webp | 220.81 | 71d440725d643dca296cb34a3dfe92acc116f5ab7340c83a0afb08b25ec5e6a3 | 915e8a4 |
 | docs/redesign/evidence/V1/struktur-360-dark.webp | 187.34 | 2f21135f63da3e8b32adf13141bdf01e2bc3423d608668b2c26e677ebd640707 | 915e8a4 |
 | docs/redesign/evidence/V1/struktur-360-light.webp | 182.44 | d8caa31c322dc3152852a1f5ecd08eb16666e1e1ac044754b0c9866b9ec425b9 | 915e8a4 |
+| docs/redesign/evidence/V2/styleguide-1280-dark.webp | 243.84 | 31fce5f5f918d9e8fd225b36c59517378eada02715f5728723dc745f4924a98c | f010860 |
+| docs/redesign/evidence/V2/styleguide-1280-light.webp | 239.70 | 203bcd427f1496e39ee243c014c852d5a03062afeb994676503bcb0ae3b0237f | f010860 |
+| docs/redesign/evidence/V2/styleguide-360-dark.webp | 243.79 | 1a60e17f6b638c69a37fac52f7110555fa38dcac40a8a7f6ca1d728e9534d39d | f010860 |
+| docs/redesign/evidence/V2/styleguide-360-light.webp | 241.11 | 54596330caecc6ae8104267e798c0829354c8776031ea424869711e69acdb0b0 | f010860 |
