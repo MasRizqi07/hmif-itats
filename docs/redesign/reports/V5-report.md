@@ -54,7 +54,7 @@ Executed against isolated `APP_ENV=production` (`APP_DEBUG=false`, cached config
 | DOM Contrast (`contrast-audit.mjs`) | VERIFIED | `0` WCAG / token violations on post-edit run (`16` route entries × `360/1280` × `light/dark`) |
 | Keyboard Accessibility (`verify-r4-keyboard.mjs`) | VERIFIED | `"failures": []` (`#main-content` first Tab stop, `3px` focus rings, mobile drawer focus trap + `Esc`, ticker `Enter`/`Space`, `/kontak` invalid field auto-focus) |
 | Asset Integrity (`verify-r4-assets.mjs`) | VERIFIED | `"imageIssues": []`, `"consoleErrors": []`, `"failedAssets": []` |
-| Tracked PII & Hygiene Scan (`HEAD` / working tree) | VERIFIED | Zero phone numbers, NPM, bank accounts, old credentials, external CDNs, or `file:///` in any code, config, view, seeder, curated legacy JSON, or operational docs (`3beecad` history note preserved per `Q1`; pre-existing `DESIGN_V2.md` sample URL untouched per Rule C) |
+| Tracked PII & Hygiene Scan (`HEAD` / working tree) | VERIFIED | Zero phone numbers, NPM, bank accounts, old credentials, external CDNs, or local `file:` URIs in any code, config, view, seeder, curated legacy JSON, or operational docs (`3beecad` history note preserved per `Q1`; pre-existing `DESIGN_V2.md` sample URI untouched per Rule C) |
 | Zero migrations / deps (`b88ce11..HEAD`) | VERIFIED | `git diff --name-only b88ce11` across `database/migrations`, `composer.{json,lock}`, `package.{json,lock}` returned `0` changes |
 | E-Voting PHP backend vs `c77925d` | VERIFIED | `0` line changes across `ElectionController`, `Admin\ElectionController`, models, voter service, and `admin/elections` (`EVOTE_BACKEND_DIFF=0`); `EVotingSecurityTest` (`4/4`) passing |
 
