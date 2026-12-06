@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Merchandise Resmi — HMIF ITATS')
-@section('meta_description', 'Katalog atribut dan merchandise resmi HMIF ITATS Kabinet Asakusa yang dikelola oleh Divisi Danus.')
+@section('meta_description', 'Katalog atribut dan merchandise resmi HMIF ITATS Kabinet Asakusa yang dikelola melalui kanal resmi organisasi.')
 
 @section('content')
     <section class="bg-band text-band-text border-b border-border-on-band">
@@ -14,73 +14,86 @@
             </h1>
 
             <p class="text-base text-band-muted leading-relaxed max-w-[68ch]">
-                Katalog atribut dan merchandise resmi HMIF ITATS. Pemesanan diteruskan langsung melalui kanal resmi Divisi Dana Usaha dan Minat Bakat.
+                Katalog atribut dan merchandise resmi HMIF ITATS. Pemesanan dilakukan melalui formulir Pre-Order dan kanal komunikasi resmi himpunan.
             </p>
         </div>
     </section>
 
     <section class="py-14 lg:py-20 bg-bg">
-        <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @foreach($items as $item)
                     @php
                         $photoPath = (string) ($item['photo'] ?? '');
                         $photoUrl = str_starts_with($photoPath, 'http') ? $photoPath : asset(ltrim($photoPath, '/'));
-                        $orderUrl = (string) ($item['order_url'] ?? '');
-                        $isExternalOrder = str_starts_with($orderUrl, 'http');
+                        $rawOrderUrl = (string) ($item['order_url'] ?? '');
+                        $isExternalOrder = str_starts_with($rawOrderUrl, 'http');
+                        $resolvedOrderUrl = $rawOrderUrl !== ''
+                            ? ($isExternalOrder ? $rawOrderUrl : url($rawOrderUrl))
+                            : null;
+                        $hasPeriod = ! empty($item['period']);
                     @endphp
-                    <article class="rounded-[20px] border border-border bg-surface-raised shadow-card overflow-hidden flex flex-col justify-between">
-                        <div>
-                            @if($photoPath !== '')
-                                <div class="aspect-[4/3] w-full overflow-hidden bg-bg-soft border-b border-border">
-                                    <img
-                                        src="{{ $photoUrl }}"
-                                        alt="{{ $item['name'] }}"
-                                        width="720"
-                                        height="540"
-                                        loading="lazy"
-                                        class="h-full w-full object-cover"
-                                    >
-                                </div>
-                            @endif
-
-                            <div class="p-6 space-y-2.5">
-                                <div class="flex flex-wrap items-baseline justify-between gap-2">
-                                    <h2 class="font-display text-lg font-bold text-text">
-                                        {{ $item['name'] }}
-                                    </h2>
-                                    @if(! empty($item['price']))
-                                        <span class="font-mono text-sm font-semibold text-link">
-                                            {{ $item['price'] }}
-                                        </span>
-                                    @endif
-                                </div>
-
-                                @if(! empty($item['description']))
-                                    <p class="text-sm text-text-muted leading-relaxed">
-                                        {{ $item['description'] }}
-                                    </p>
-                                @endif
-                            </div>
-                        </div>
-
-                        @if($orderUrl !== '')
-                            <div class="px-6 pb-6 pt-2">
-                                <x-button
-                                    variant="primary"
-                                    :href="$orderUrl"
-                                    :target="$isExternalOrder ? '_blank' : null"
-                                    :rel="$isExternalOrder ? 'noopener noreferrer' : null"
-                                    class="w-full justify-center"
-                                >
-                                    <span>Pesan lewat kanal resmi</span>
-                                    <x-icon :name="$isExternalOrder ? 'arrow-up-right' : 'arrow-right'" size="16" />
-                                </x-button>
-                            </div>
-                        @endif
-                    </article>
+                    <x-product-card
+                        :name="$item['name']"
+                        :price-formatted="$item['price'] ?? null"
+                        :status="$hasPeriod ? 'open' : 'planned'"
+                        :status-label="$item['badge'] ?? ($hasPeriod ? 'Open Pre-Order' : 'Katalog Resmi')"
+                        :sizes="$item['sizes'] ?? []"
+                        :description="($item['description'] ?? '').($hasPeriod ? ' Periode Pre-Order: '.$item['period'].'.' : '')"
+                        :image="$photoPath !== '' ? $photoUrl : null"
+                        :alt="$item['name']"
+                        :cta-label="$item['cta_label'] ?? 'Pesan lewat kanal resmi'"
+                        :cta-href="$resolvedOrderUrl"
+                        :external="$isExternalOrder"
+                    />
                 @endforeach
             </div>
+
+            @php
+                $allNotes = collect($items)
+                    ->filter(fn ($i) => ! empty($i['notes']) && is_array($i['notes']))
+                    ->values();
+            @endphp
+
+            @if($allNotes->isNotEmpty())
+                <div class="rounded-[20px] border border-border bg-surface-raised p-6 sm:p-8 shadow-card space-y-4">
+                    <h2 class="font-display text-xl font-bold text-text">
+                        Ketentuan Pemesanan Merchandise
+                    </h2>
+                    <div class="grid md:grid-cols-2 gap-6 text-sm text-text-muted">
+                        @foreach($allNotes as $itemWithNotes)
+                            <div class="space-y-2">
+                                <h3 class="font-display text-base font-semibold text-text">
+                                    {{ $itemWithNotes['name'] }}
+                                </h3>
+                                <ul class="list-disc pl-5 space-y-1.5 leading-relaxed">
+                                    @foreach($itemWithNotes['notes'] as $note)
+                                        <li>{{ $note }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+
+            @if(config('merchandise.custom_whatsapp_url'))
+                <div class="rounded-[20px] border border-border bg-surface-raised p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <h2 class="font-display text-lg font-bold text-text">Pemesanan Khusus</h2>
+                        <p class="text-sm text-text-muted">Hubungi kanal resmi organisasi untuk kebutuhan pemesanan kolektif.</p>
+                    </div>
+                    <x-button
+                        variant="secondary"
+                        :href="config('merchandise.custom_whatsapp_url')"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <span>Hubungi Danus</span>
+                        <x-icon name="arrow-up-right" size="16" />
+                    </x-button>
+                </div>
+            @endif
         </div>
     </section>
 @endsection

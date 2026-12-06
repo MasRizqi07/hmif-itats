@@ -38,6 +38,14 @@ class AnnouncementController extends Controller
             ->where('slug', $slug)
             ->firstOrFail();
 
-        return view('pages.pengumuman.show', compact('announcement'));
+        $relatedAnnouncements = Announcement::query()
+            ->published()
+            ->whereKeyNot($announcement->id)
+            ->orderByDesc('is_pinned')
+            ->latest('published_at')
+            ->limit(4)
+            ->get();
+
+        return view('pages.pengumuman.show', compact('announcement', 'relatedAnnouncements'));
     }
 }

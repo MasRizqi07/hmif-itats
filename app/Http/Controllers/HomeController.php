@@ -83,7 +83,7 @@ class HomeController extends Controller
             ->published()
             ->orderByDesc('is_pinned')
             ->latest('published_at')
-            ->limit(3)
+            ->limit(4)
             ->get();
 
         $tickerAnnouncements = Announcement::query()
@@ -266,10 +266,14 @@ class HomeController extends Controller
     {
         $realPhotoActivities = Activity::query()
             ->published()
-            ->whereIn('cover_image', ['image/hmif-wisuda72.jpg', 'image/hmif-pmo.jpg', 'image/hmif-webinar.jpg', 'image/hmif-baksos.jpg'])
+            ->whereNotNull('cover_image')
             ->latest('event_date')
-            ->limit(2)
-            ->get();
+            ->latest('id')
+            ->limit(10)
+            ->get()
+            ->filter(fn (Activity $activity): bool => str_starts_with((string) $activity->cover_image, 'image/')
+                && is_file(public_path((string) $activity->cover_image)))
+            ->take(2);
 
         if ($realPhotoActivities->isNotEmpty()) {
             $cards = $realPhotoActivities->values()->map(function (Activity $activity, int $index): array {
@@ -343,7 +347,37 @@ class HomeController extends Controller
             : collect();
         $allPeriods = Period::query()->orderByDesc('is_active')->orderByDesc('name')->get();
 
-        return view('pages.about', compact('period', 'coreMembers', 'allPeriods'));
+        $prodiDefaults = [];
+        $prodiPath = database_path('data/legacy/prodi-about.json');
+        if (is_file($prodiPath)) {
+            $decoded = json_decode((string) file_get_contents($prodiPath), true);
+            if (is_array($decoded)) {
+                $prodiDefaults = $decoded;
+            }
+        }
+
+        $prodiVision = trim((string) OrganizationSetting::getValue('prodi_vision', ''))
+            ?: (string) ($prodiDefaults['prodi_vision'] ?? '');
+
+        $rawMission = OrganizationSetting::getValue('prodi_mission', '');
+        $decodedMission = is_string($rawMission) && $rawMission !== '' ? json_decode($rawMission, true) : null;
+        $prodiMission = is_array($decodedMission) && $decodedMission !== []
+            ? $decodedMission
+            : (array) ($prodiDefaults['prodi_mission'] ?? []);
+
+        $configuredGroupImage = trim((string) OrganizationSetting::getValue('about_group_image', ''));
+        $aboutGroupImage = $configuredGroupImage !== '' && is_file(public_path($configuredGroupImage))
+            ? $configuredGroupImage
+            : (is_file(public_path('image/asakusa-mushim-bersama.jpg')) ? 'image/asakusa-mushim-bersama.jpg' : 'image/hmif-webinar.jpg');
+
+        return view('pages.about', compact(
+            'period',
+            'coreMembers',
+            'allPeriods',
+            'prodiVision',
+            'prodiMission',
+            'aboutGroupImage'
+        ));
     }
 
     public function struktur(Request $request): View

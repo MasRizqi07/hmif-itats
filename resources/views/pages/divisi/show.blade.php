@@ -43,7 +43,7 @@
                 @if($division->members->isNotEmpty())
                     <div class="grid grid-cols-2 gap-3.5 sm:gap-5">
                         @foreach($division->members as $member)
-                            <x-member-card
+                            <x-portrait-card
                                 :name="$member->name"
                                 :position="$member->position"
                                 :photo-url="$member->photo_path ? $member->photo_url : null"

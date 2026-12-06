@@ -51,6 +51,9 @@
                     @if($activity->workProgram->division)
                         ({{ $activity->workProgram->division->name }})
                     @endif
+                    @if($activity->workProgram->target_participants)
+                        <span class="font-mono">&middot; {{ $activity->workProgram->target_participants }} peserta</span>
+                    @endif
                 </p>
             @endif
 

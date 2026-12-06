@@ -45,43 +45,16 @@
             @if($announcements->isNotEmpty())
                 <div class="space-y-4">
                     @foreach($announcements as $item)
-                        <article class="rounded-[20px] border border-border bg-surface-raised p-6 shadow-card space-y-3">
-                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-text-muted">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="rounded-full border border-border bg-bg-soft px-3 py-1 font-medium text-text">
-                                        {{ $item->category }}
-                                    </span>
-                                    @if($item->is_pinned)
-                                        <x-status-badge status="in_progress" label="Disematkan" />
-                                    @endif
-                                </div>
-                                <time datetime="{{ optional($item->published_at)->toIso8601String() }}" class="font-mono">
-                                    {{ optional($item->published_at)->translatedFormat('d F Y') }}
-                                </time>
-                            </div>
-
-                            <h2 class="font-display text-xl font-bold text-text leading-snug">
-                                <a href="{{ route('pengumuman.show', $item->slug) }}" class="hover:text-link hover:underline inline-block py-1">
-                                    {{ $item->title }}
-                                </a>
-                            </h2>
-
-                            @if($item->excerpt)
-                                <p class="text-sm sm:text-base text-text-muted leading-relaxed max-w-[68ch]">
-                                    {{ $item->excerpt }}
-                                </p>
-                            @endif
-
-                            <div>
-                                <a
-                                    href="{{ route('pengumuman.show', $item->slug) }}"
-                                    class="min-h-11 inline-flex items-center gap-1.5 text-sm font-semibold text-link hover:underline"
-                                >
-                                    <span>Baca selengkapnya</span>
-                                    <x-icon name="arrow-right" size="16" />
-                                </a>
-                            </div>
-                        </article>
+                        <x-announcement-row
+                            :title="$item->title"
+                            :date="optional($item->published_at)->translatedFormat('d F Y')"
+                            :category="$item->category"
+                            :excerpt="$item->excerpt"
+                            :image="$item->attachment_url"
+                            :alt="$item->title"
+                            :pinned="$item->is_pinned"
+                            :href="route('pengumuman.show', $item->slug)"
+                        />
                     @endforeach
                 </div>
 

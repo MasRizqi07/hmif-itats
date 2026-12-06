@@ -42,18 +42,21 @@
     $lcpPreloadHref = null;
     if (! empty($heroCardPrimary['image'])) {
         $lcpPath = parse_url((string) $heroCardPrimary['image'], PHP_URL_PATH) ?: (string) $heroCardPrimary['image'];
-        $lcpStem = pathinfo(basename($lcpPath), PATHINFO_FILENAME);
+        $lcpNormalized = str_replace('\\', '/', ltrim($lcpPath, '/'));
+        $lcpStem = pathinfo(basename($lcpNormalized), PATHINFO_FILENAME);
+        $lcpDir = trim(str_replace('\\', '/', dirname(\Illuminate\Support\Str::after($lcpNormalized, 'image/'))), './');
+        $lcpPrefix = $lcpDir !== '' ? "image/{$lcpDir}/{$lcpStem}" : "image/{$lcpStem}";
         $webpSet = [];
         foreach ([480, 720, 960, 1400] as $width) {
-            if (is_file(public_path("image/{$lcpStem}-{$width}w.webp"))) {
-                $webpSet[] = asset("image/{$lcpStem}-{$width}w.webp")." {$width}w";
+            if (is_file(public_path("{$lcpPrefix}-{$width}w.webp"))) {
+                $webpSet[] = asset("{$lcpPrefix}-{$width}w.webp")." {$width}w";
             }
         }
         if ($webpSet !== []) {
             $lcpPreloadSrcset = implode(', ', $webpSet);
-            $lcpPreloadHref = is_file(public_path("image/{$lcpStem}-720w.webp"))
-                ? asset("image/{$lcpStem}-720w.webp")
-                : asset("image/{$lcpStem}-960w.webp");
+            $lcpPreloadHref = is_file(public_path("{$lcpPrefix}-720w.webp"))
+                ? asset("{$lcpPrefix}-720w.webp")
+                : asset("{$lcpPrefix}-960w.webp");
         } else {
             $lcpPreloadHref = (string) $heroCardPrimary['image'];
         }
@@ -314,7 +317,35 @@
         </div>
     </section>
 
-    <section aria-labelledby="home-divisions-title" class="py-16 lg:py-24 border-t border-border bg-bg">
+    @if($latestAnnouncements->isNotEmpty())
+        <section aria-labelledby="home-announcements-title" class="py-16 lg:py-24 border-t border-border bg-bg">
+            <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+                <x-section-header
+                    id="home-announcements-title"
+                    title="Pengumuman & Berita"
+                    action-label="Semua pengumuman"
+                    :action-href="route('pengumuman.index')"
+                    class="mb-8"
+                />
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    @foreach($latestAnnouncements as $announcementItem)
+                        <x-flyer-card
+                            :title="$announcementItem->title"
+                            :date="optional($announcementItem->published_at)->translatedFormat('d M Y')"
+                            :category="$announcementItem->category"
+                            :pinned="$announcementItem->is_pinned"
+                            :image="$announcementItem->attachment_url"
+                            :alt="$announcementItem->title"
+                            :href="route('pengumuman.show', $announcementItem->slug)"
+                        />
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    <section aria-labelledby="home-divisions-title" class="py-16 lg:py-24 border-t border-border {{ $latestAnnouncements->isNotEmpty() ? 'bg-surface' : 'bg-bg' }}">
         <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
             <x-section-header
                 id="home-divisions-title"

@@ -22,12 +22,28 @@
 
                 <p class="text-base text-band-muted leading-relaxed max-w-[68ch]">
                     @if($period)
-                        Daftar program kerja resmi {{ $period->cabinet_name }} periode {{ $period->name }} beserta divisi pengampu dan catatan penanggung jawab.
+                        Daftar program kerja resmi {{ $period->cabinet_name }} periode {{ $period->name }} beserta divisi pengampu dan catatan pelaksanaan.
                     @else
                         Daftar program kerja resmi HMIF ITATS.
                     @endif
                 </p>
             </div>
+
+            @if($hasArchivePeriods)
+                @php
+                    $periodTabItems = $allPeriods->map(fn ($periodItem): array => [
+                        'label' => $periodItem->name.' · '.$periodItem->cabinet_name,
+                        'badge' => $periodItem->is_active ? null : '(Arsip)',
+                        'href' => $periodItem->is_active
+                            ? route('proker.index')
+                            : route('proker.index', ['periode' => $periodItem->name]),
+                        'active' => $period && $period->id === $periodItem->id,
+                    ])->values()->all();
+                @endphp
+                <nav aria-label="Pilih periode program kerja" class="pt-2">
+                    <x-tabs tone="band" label="Periode program kerja" :items="$periodTabItems" />
+                </nav>
+            @endif
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl">
                 <div class="rounded-[16px] border border-border-on-band px-4 py-3.5">
@@ -57,6 +73,9 @@
                 action="{{ route('proker.index') }}"
                 class="rounded-[20px] border border-border bg-surface-raised p-4 sm:p-5 shadow-card flex flex-col sm:flex-row flex-wrap sm:items-end gap-4"
             >
+                @if($period && ! $period->is_active)
+                    <input type="hidden" name="periode" value="{{ $period->name }}">
+                @endif
                 <div class="flex-1 min-w-[200px] space-y-1.5">
                     <label for="filter-divisi" class="block text-sm font-semibold text-text">
                         Divisi pengampu
@@ -97,7 +116,7 @@
                     </x-button>
 
                     @if($selectedDivision || $selectedStatus)
-                        <x-button variant="secondary" :href="route('proker.index')">
+                        <x-button variant="secondary" :href="($period && ! $period->is_active) ? route('proker.index', ['periode' => $period->name]) : route('proker.index')">
                             Reset
                         </x-button>
                     @endif
@@ -142,10 +161,14 @@
                             <div class="pt-4 border-t border-border space-y-2 text-xs text-text-muted">
                                 <div class="font-mono flex flex-wrap items-center justify-between gap-2">
                                     <span>
-                                        Target: {{ $program->target_date ? $program->target_date->translatedFormat('d F Y') : 'Belum dijadwalkan' }}
+                                        @if($program->status === 'completed' && $program->realized_at)
+                                            Terlaksana: {{ $program->realized_at->translatedFormat('d F Y') }}
+                                        @else
+                                            Target: {{ $program->target_date ? $program->target_date->translatedFormat('d F Y') : 'Belum dijadwalkan' }}
+                                        @endif
                                     </span>
                                     @if($program->target_participants)
-                                        <span>Sasaran: {{ $program->target_participants }} peserta</span>
+                                        <span>{{ $program->status === 'completed' ? 'Partisipan' : 'Sasaran' }}: {{ $program->target_participants }} peserta</span>
                                     @endif
                                 </div>
                             </div>

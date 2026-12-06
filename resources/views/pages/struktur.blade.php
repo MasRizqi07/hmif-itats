@@ -37,15 +37,25 @@
                     </p>
                 </div>
 
-                @if(is_file(public_path('image/logo-asakusa.webp')) || is_file(public_path('image/Logo-Icon-Kabinet-Asakusa-Potrait.jpg')))
+                @php
+                    $isRebootPeriod = $selectedPeriod && str_contains($selectedPeriod->name, '2025/2026');
+                    $plateLogoSrc = $isRebootPeriod
+                        ? asset('image/hima.png')
+                        : asset('image/Logo-Icon-Kabinet-Asakusa-Potrait.jpg');
+                    $plateWebp = ! $isRebootPeriod && is_file(public_path('image/logo-asakusa.webp'))
+                        ? asset('image/logo-asakusa.webp')
+                        : null;
+                @endphp
+
+                @if($isRebootPeriod ? is_file(public_path('image/hima.png')) : (is_file(public_path('image/logo-asakusa.webp')) || is_file(public_path('image/Logo-Icon-Kabinet-Asakusa-Potrait.jpg'))))
                     <div class="self-start md:self-center shrink-0">
                         <div class="rounded-[20px] bg-plate border border-border-on-band p-4 sm:p-5 shadow-card inline-flex items-center gap-4">
                             <picture class="shrink-0">
-                                @if(is_file(public_path('image/logo-asakusa.webp')))
-                                    <source type="image/webp" srcset="{{ asset('image/logo-asakusa.webp') }}">
+                                @if($plateWebp)
+                                    <source type="image/webp" srcset="{{ $plateWebp }}">
                                 @endif
                                 <img
-                                    src="{{ asset('image/Logo-Icon-Kabinet-Asakusa-Potrait.jpg') }}"
+                                    src="{{ $plateLogoSrc }}"
                                     alt="Logo {{ $selectedPeriod?->cabinet_name ?? 'Kabinet Asakusa' }}"
                                     width="88"
                                     height="73"
@@ -68,31 +78,21 @@
             </div>
 
             @if($hasArchivePeriods)
+                @php
+                    $periodTabItems = $allPeriods->map(fn ($periodItem): array => [
+                        'label' => $periodItem->name.' · '.$periodItem->cabinet_name,
+                        'badge' => $periodItem->is_active ? null : '(Arsip)',
+                        'href' => $periodItem->is_active
+                            ? route('struktur')
+                            : route('struktur', ['periode' => $periodItem->name]),
+                        'active' => $selectedPeriod && $selectedPeriod->id === $periodItem->id,
+                    ])->values()->all();
+                @endphp
                 <nav
                     aria-label="Pilih periode kepengurusan"
                     class="mt-8 pt-6 border-t border-border-on-band"
                 >
-                    <div role="tablist" aria-label="Periode kepengurusan" class="flex flex-wrap gap-2.5">
-                        @foreach($allPeriods as $periodItem)
-                            @php
-                                $isSelected = $selectedPeriod && $selectedPeriod->id === $periodItem->id;
-                                $tabHref = $periodItem->is_active
-                                    ? route('struktur')
-                                    : route('struktur', ['periode' => $periodItem->name]);
-                            @endphp
-                            <a
-                                role="tab"
-                                aria-selected="{{ $isSelected ? 'true' : 'false' }}"
-                                href="{{ $tabHref }}"
-                                class="min-h-11 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium border transition-colors {{ $isSelected ? 'bg-primary text-on-primary border-primary font-semibold' : 'bg-transparent text-band-text border-border-on-band hover:border-on-band hover:text-on-band' }}"
-                            >
-                                <span>{{ $periodItem->name }} &middot; {{ $periodItem->cabinet_name }}</span>
-                                @if(! $periodItem->is_active)
-                                    <span class="font-mono text-xs">(Arsip)</span>
-                                @endif
-                            </a>
-                        @endforeach
-                    </div>
+                    <x-tabs tone="band" label="Periode kepengurusan" :items="$periodTabItems" />
                 </nav>
             @endif
 
@@ -142,7 +142,7 @@
             @if($coreMembers->isNotEmpty())
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
                     @foreach($coreMembers as $member)
-                        <x-member-card
+                        <x-portrait-card
                             :name="$member->name"
                             :position="$member->position"
                             :photo-url="$member->photo_path ? $member->photo_url : null"
@@ -193,7 +193,7 @@
                             @if($division->members->isNotEmpty())
                                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
                                     @foreach($division->members as $member)
-                                        <x-member-card
+                                        <x-portrait-card
                                             :name="$member->name"
                                             :position="$member->position"
                                             :photo-url="$member->photo_path ? $member->photo_url : null"

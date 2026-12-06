@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Activity;
+use App\Models\OrganizationSetting;
+use App\Models\Period;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -11,7 +13,17 @@ class ActivityController extends Controller
     public function index(Request $request): View
     {
         $category = $request->query('kategori');
+        $selectedPeriod = $request->query('periode');
         $search = trim((string) $request->query('q', ''));
+
+        $allPeriods = Period::query()
+            ->orderByDesc('is_active')
+            ->orderByDesc('name')
+            ->get();
+
+        $activePeriodFilter = $selectedPeriod
+            ? $allPeriods->firstWhere('name', $selectedPeriod)
+            : null;
 
         $categories = Activity::query()
             ->published()
@@ -23,6 +35,7 @@ class ActivityController extends Controller
         $activities = Activity::query()
             ->published()
             ->with(['period', 'workProgram'])
+            ->when($activePeriodFilter, fn ($q) => $q->where('period_id', $activePeriodFilter->id))
             ->when($category, fn ($q) => $q->where('category', $category))
             ->when($search !== '', function ($q) use ($search) {
                 $q->where(function ($sub) use ($search) {
@@ -35,7 +48,19 @@ class ActivityController extends Controller
             ->paginate(9)
             ->withQueryString();
 
-        return view('pages.kegiatan.index', compact('activities', 'categories', 'category', 'search'));
+        $rawRecap = OrganizationSetting::getValue('reboot_recap_stats', '');
+        $decodedRecap = is_string($rawRecap) && $rawRecap !== '' ? json_decode($rawRecap, true) : null;
+        $recapStats = is_array($decodedRecap) && ! empty($decodedRecap['items']) ? $decodedRecap : null;
+
+        return view('pages.kegiatan.index', compact(
+            'activities',
+            'categories',
+            'category',
+            'search',
+            'allPeriods',
+            'selectedPeriod',
+            'recapStats'
+        ));
     }
 
     public function show(string $slug): View

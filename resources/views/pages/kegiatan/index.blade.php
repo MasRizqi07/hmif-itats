@@ -19,6 +19,29 @@
         </div>
     </section>
 
+    @if(! empty($recapStats))
+        <section aria-labelledby="kegiatan-recap-title" class="py-12 lg:py-16 bg-surface border-b border-border">
+            <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-6">
+                <x-section-header
+                    id="kegiatan-recap-title"
+                    title="Rekap Kegiatan"
+                    :subtitle="'Ringkasan dokumentasi resmi '.$recapStats['period_label']"
+                />
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                    @foreach($recapStats['items'] as $statCard)
+                        <x-stat-card
+                            :value="$statCard['value']"
+                            :label="$statCard['label']"
+                            :period-label="$recapStats['period_label']"
+                            :tone="$loop->first ? 'pink' : 'neutral'"
+                        />
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
     <section class="py-14 lg:py-20 bg-bg">
         <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-8">
             <form
@@ -58,12 +81,32 @@
                     </div>
                 @endif
 
+                @if($allPeriods->count() > 1)
+                    <div class="sm:w-52 space-y-1.5">
+                        <label for="periode-kegiatan" class="block text-sm font-semibold text-text">
+                            Periode
+                        </label>
+                        <select
+                            id="periode-kegiatan"
+                            name="periode"
+                            class="w-full min-h-11 rounded-[12px] border border-border-input bg-surface px-3.5 py-2.5 text-sm text-text"
+                        >
+                            <option value="">Semua periode</option>
+                            @foreach($allPeriods as $periodOpt)
+                                <option value="{{ $periodOpt->name }}" @selected($selectedPeriod === $periodOpt->name)>
+                                    {{ $periodOpt->name }} &middot; {{ $periodOpt->cabinet_name }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                @endif
+
                 <div class="flex flex-wrap items-center gap-2.5">
                     <x-button type="submit" variant="primary">
                         Cari
                     </x-button>
 
-                    @if($category || $search !== '')
+                    @if($category || $selectedPeriod || $search !== '')
                         <x-button variant="secondary" :href="route('kegiatan.index')">
                             Reset
                         </x-button>
@@ -102,7 +145,9 @@
                             </x-slot:badge>
 
                             <div class="pt-3 border-t border-border flex items-center justify-between gap-2 text-xs text-text-muted">
-                                <span class="truncate">{{ $activity->location ?? 'Kampus ITATS' }}</span>
+                                <span class="truncate">
+                                    {{ $activity->location ?? 'Kampus ITATS' }}@if($activity->workProgram?->target_participants) &middot; {{ $activity->workProgram->target_participants }} peserta @endif
+                                </span>
                                 <a
                                     href="{{ route('kegiatan.show', $activity->slug) }}"
                                     class="min-h-11 inline-flex items-center gap-1 font-semibold text-link hover:underline shrink-0"

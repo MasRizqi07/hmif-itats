@@ -11,7 +11,15 @@ class WorkProgramController extends Controller
 {
     public function index(Request $request): View
     {
-        $period = Period::current();
+        $allPeriods = Period::query()->orderByDesc('is_active')->orderByDesc('name')->get();
+        $hasArchivePeriods = $allPeriods->where('is_active', false)->isNotEmpty();
+        $requestedPeriod = $request->query('periode');
+
+        $period = $requestedPeriod
+            ? $allPeriods->firstWhere('name', $requestedPeriod)
+            : null;
+        $period ??= Period::current();
+
         $divisions = $period ? $period->divisions()->get() : collect();
         $selectedDivision = $request->query('divisi');
         $selectedStatus = $request->query('status');
@@ -38,6 +46,8 @@ class WorkProgramController extends Controller
         ];
 
         return view('pages.proker', compact(
+            'allPeriods',
+            'hasArchivePeriods',
             'period',
             'divisions',
             'programs',
