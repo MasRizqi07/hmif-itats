@@ -8,12 +8,17 @@
 
     if ($srcValue !== '') {
         $parsedPath = parse_url($srcValue, PHP_URL_PATH) ?: $srcValue;
-        $stem = pathinfo(basename($parsedPath), PATHINFO_FILENAME);
+        $normalizedPath = str_replace('\\', '/', ltrim($parsedPath, '/'));
+        $stem = pathinfo(basename($normalizedPath), PATHINFO_FILENAME);
 
-        if ($stem !== '' && (str_contains($parsedPath, '/image/') || str_starts_with($srcValue, 'image/'))) {
+        if ($stem !== '' && (str_contains($normalizedPath, '/image/') || str_starts_with($normalizedPath, 'image/'))) {
+            $afterImage = \Illuminate\Support\Str::after($normalizedPath, 'image/');
+            $dir = trim(str_replace('\\', '/', dirname($afterImage)), './');
+            $prefix = $dir !== '' ? "image/{$dir}/{$stem}" : "image/{$stem}";
+
             $webpCandidates = [];
             foreach ([480, 720, 960, 1400] as $candidateWidth) {
-                $relWebp = "image/{$stem}-{$candidateWidth}w.webp";
+                $relWebp = "{$prefix}-{$candidateWidth}w.webp";
                 if (is_file(public_path($relWebp))) {
                     $webpCandidates[] = asset($relWebp)." {$candidateWidth}w";
                 }
@@ -24,20 +29,22 @@
 
             $jpgCandidates = [];
             foreach ([480, 960] as $candidateWidth) {
-                $relJpg = "image/{$stem}-{$candidateWidth}w.jpg";
+                $relJpg = "{$prefix}-{$candidateWidth}w.jpg";
                 if (is_file(public_path($relJpg))) {
                     $jpgCandidates[] = asset($relJpg)." {$candidateWidth}w";
                 }
             }
-            if (is_file(public_path("image/{$stem}.jpg"))) {
-                $jpgCandidates[] = asset("image/{$stem}.jpg").' 1400w';
+            if (is_file(public_path("{$prefix}.jpg"))) {
+                $jpgCandidates[] = asset("{$prefix}.jpg").($jpgCandidates !== [] ? ' 1400w' : ' 960w');
             }
             if ($jpgCandidates !== []) {
                 $jpgSrcset = implode(', ', $jpgCandidates);
             }
 
-            if (is_file(public_path("image/{$stem}-960w.jpg"))) {
-                $fallbackSrc = asset("image/{$stem}-960w.jpg");
+            if (is_file(public_path("{$prefix}-960w.jpg"))) {
+                $fallbackSrc = asset("{$prefix}-960w.jpg");
+            } elseif (is_file(public_path("{$prefix}.jpg"))) {
+                $fallbackSrc = asset("{$prefix}.jpg");
             }
         }
     }

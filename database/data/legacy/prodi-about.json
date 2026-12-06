@@ -1,0 +1,36 @@
+{
+  "prodi_vision": "Menjadi program studi yang menghasilkan lulusan inovatif, berwawasan lingkungan, dan berkelanjutan di bidang rekayasa perangkat lunak terintegrasi, pembelajaran mesin, serta manajemen jaringan komputer di tingkat regional untuk mencapai reputasi internasional pada 2045.",
+  "prodi_mission": [
+    "Menyelenggarakan pendidikan tinggi yang unggul dan adaptif dalam bidang rekayasa perangkat lunak terintegrasi, pembelajaran mesin, dan manajemen jaringan komputer, guna menghasilkan lulusan yang inovatif, beretika, dan berwawasan lingkungan.",
+    "Mengembangkan penelitian terapan dan inovatif di bidang informatika yang mendukung kemajuan sains dan teknologi informasi serta berkontribusi terhadap penyelesaian masalah di tingkat lokal, nasional, dan regional.",
+    "Melaksanakan pengabdian kepada masyarakat berbasis teknologi informasi yang mampu meningkatkan literasi digital, produktivitas masyarakat, serta menunjang pembangunan berkelanjutan.",
+    "Membangun kerja sama strategis dengan industri, pemerintah, dan lembaga pendidikan di dalam dan luar negeri guna meningkatkan daya saing lulusan dan reputasi internasional program studi.",
+    "Mendorong budaya inovasi, kewirausahaan, dan pembelajaran dalam lingkungan akademik yang inklusif, kolaboratif, dan mendukung keberlanjutan teknologi informasi di era transformasi digital."
+  ],
+  "about_group_image": "image/hmif-reboot-group.jpg",
+  "reboot_recap_stats": {
+    "period_label": "Kabinet Reboot · 2025/2026",
+    "items": [
+      {
+        "value": "10",
+        "label": "Program Kerja Selesai",
+        "sublabel": "Berbagai kegiatan akademik dan non-akademik"
+      },
+      {
+        "value": "351+",
+        "label": "Mahasiswa Terlibat",
+        "sublabel": "Partisipasi aktif dari seluruh angkatan"
+      },
+      {
+        "value": "7",
+        "label": "Mitra Kerjasama",
+        "sublabel": "Kolaborasi dengan industri dan institusi"
+      },
+      {
+        "value": "8",
+        "label": "Bulan Aktif",
+        "sublabel": "Konsistensi kegiatan sepanjang periode"
+      }
+    ]
+  }
+}

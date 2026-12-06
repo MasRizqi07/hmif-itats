@@ -1,0 +1,611 @@
+{
+  "period": {
+    "name": "2025/2026",
+    "cabinet_name": "Kabinet Reboot",
+    "tagline": "Bersama Kita Bisa",
+    "vision": "Terwujudnya Himpunan Mahasiswa Teknik Informatika (HMIF ITATS) sebagai wadah pergerakan yang inklusif, adaptif, profesional, dan berorientasi pada pengembangan potensi berasaskan kekeluargaan serta inovasi teknologi.",
+    "mission": [
+      "Memperkuat tata kelola internal organisasi secara profesional, transparan, dan akuntabel.",
+      "Menyediakan ruang kreasi, penelitian, dan inovasi teknologi bagi seluruh mahasiswa Teknik Informatika ITATS.",
+      "Mempererat tali kekeluargaan, solidaritas, dan kolaborasi antar mahasiswa, alumni, serta elemen akademis ITATS.",
+      "Meningkatkan peran aktif HMIF ITATS dalam kegiatan pengabdian masyarakat dan jejaring keorganisasian tingkat regional maupun nasional."
+    ],
+    "is_active": false,
+    "starts_at": "2025-09-01",
+    "ends_at": "2026-09-30"
+  },
+  "divisions": [
+    {
+      "code": "LITBANG",
+      "slug": "penelitian-dan-pengembangan",
+      "name": "Penelitian dan Pengembangan",
+      "short_description": "Motor inovasi untuk meningkatkan kualitas sumber daya mahasiswa dan efektivitas organisasi.",
+      "description": "Divisi Penelitian dan Pengembangan (Litbang) adalah motor inovasi yang bertugas meningkatkan kualitas sumber daya mahasiswa dan efektivitas organisasi.",
+      "sort_order": 1
+    },
+    {
+      "code": "PSDM",
+      "slug": "pengembangan-sumber-daya-manusia",
+      "name": "Pengembangan Sumber Daya Manusia",
+      "short_description": "Pengembangan kapasitas sumber daya mahasiswa Teknik Informatika ITATS.",
+      "description": "Divisi Pengembangan Sumber Daya Manusia berperan membina dan mengembangkan kapasitas mahasiswa Teknik Informatika melalui kaderisasi dan pengembangan diri.",
+      "sort_order": 2
+    },
+    {
+      "code": "HUMAS",
+      "slug": "media-digital-dan-hubungan-masyarakat",
+      "name": "Media Digital dan Hubungan Masyarakat",
+      "short_description": "Pengelolaan media informasi digital, publikasi, dan hubungan masyarakat HMIF ITATS.",
+      "description": "Divisi Media Digital dan Hubungan Masyarakat mengelola komunikasi publik, publikasi program, dokumentasi, dan kemitraan HMIF ITATS.",
+      "sort_order": 3
+    },
+    {
+      "code": "DANUS",
+      "slug": "dana-dan-usaha",
+      "name": "Dana dan Usaha",
+      "short_description": "Divisi yang menunjang himpunan dalam bidang usaha dan kemandirian finansial.",
+      "description": "Divisi yang menunjang himpunan dalam bidang usaha serta pengelolaan merchandise resmi HMIF ITATS.",
+      "sort_order": 4
+    },
+    {
+      "code": "MINBA",
+      "slug": "pengembangan-minat-dan-bakat",
+      "name": "Pengembangan Minat dan Bakat",
+      "short_description": "Divisi yang bekerja dalam pengembangan minat dan bakat mahasiswa Informatika.",
+      "description": "Divisi yang memfasilitasi penyaluran minat, bakat, olahraga, serta kompetisi mahasiswa Teknik Informatika ITATS.",
+      "sort_order": 5
+    },
+    {
+      "code": "PSD",
+      "slug": "pengembangan-dan-sistem-digital",
+      "name": "Pengembangan dan Sistem Digital",
+      "short_description": "Divisi yang mengembangkan dan memelihara sistem informasi himpunan.",
+      "description": "Divisi yang mengembangkan dan memelihara sistem informasi digital HMIF ITATS.",
+      "sort_order": 6
+    }
+  ],
+  "members": [
+    {
+      "name": "R. Abiyyu Ardi Lian Permadi",
+      "position": "Ketua Himpunan",
+      "is_core": true,
+      "division_slug": null,
+      "sort_order": 1,
+      "photo_path": "image/legacy/members/r-abiyyu-ardi-lian-permadi.webp"
+    },
+    {
+      "name": "Nur Layli Ramadhani Sufyan",
+      "position": "Wakil Ketua Himpunan",
+      "is_core": true,
+      "division_slug": null,
+      "sort_order": 2,
+      "photo_path": "image/legacy/members/nur-layli-ramadhani-sufyan.webp"
+    },
+    {
+      "name": "Ridho Pangestu",
+      "position": "Sekretaris Umum",
+      "is_core": true,
+      "division_slug": null,
+      "sort_order": 3,
+      "photo_path": "image/legacy/members/ridho-pangestu.webp"
+    },
+    {
+      "name": "Rizka Amalia",
+      "position": "Bendahara Umum",
+      "is_core": true,
+      "division_slug": null,
+      "sort_order": 4,
+      "photo_path": null
+    },
+    {
+      "name": "Amelya Sofia Anggraini",
+      "position": "Koordinator",
+      "is_core": false,
+      "division_slug": "penelitian-dan-pengembangan",
+      "sort_order": 1,
+      "photo_path": "image/legacy/members/amelya-sofia-anggraini.webp"
+    },
+    {
+      "name": "Achmad Ali Fattahillah",
+      "position": "Anggota",
+      "is_core": false,
+      "division_slug": "penelitian-dan-pengembangan",
+      "sort_order": 2,
+      "photo_path": "image/legacy/members/achmad-ali-fattahillah.webp"
+    },
+    {
+      "name": "Moch. Syahril Akbar",
+      "position": "Anggota",
+      "is_core": false,
+      "division_slug": "penelitian-dan-pengembangan",
+      "sort_order": 3,
+      "photo_path": null
+    },
+    {
+      "name": "Wahyu Aditya Putra",
+      "position": "Anggota",
+      "is_core": false,
+      "division_slug": "penelitian-dan-pengembangan",
+      "sort_order": 4,
+      "photo_path": "image/legacy/members/wahyu-aditya-putra.webp"
+    },
+    {
+      "name": "Muhammad Naufal Rizki Alviyanto",
+      "position": "Anggota",
+      "is_core": false,
+      "division_slug": "penelitian-dan-pengembangan",
+      "sort_order": 5,
+      "photo_path": "image/legacy/members/muhammad-naufal-rizki-alviyanto.webp"
+    },
+    {
+      "name": "Nazwa Zahira Eka Ariyanto",
+      "position": "Anggota",
+      "is_core": false,
+      "division_slug": "penelitian-dan-pengembangan",
+      "sort_order": 6,
+      "photo_path": "image/legacy/members/nazwa-zahira-eka-ariyanto.webp"
+    },
+    {
+      "name": "Firman Ardiansyah",
+      "position": "Koordinator",
+      "is_core": false,
+      "division_slug": "pengembangan-sumber-daya-manusia",
+      "sort_order": 1,
+      "photo_path": "image/legacy/members/firman-ardiansyah.webp"
+    },
+    {
+      "name": "Madadina Adilah Pamuji",
+      "position": "Anggota",
+      "is_core": false,
+      "division_slug": "pengembangan-sumber-daya-manusia",
+      "sort_order": 2,
+      "photo_path": "image/legacy/members/madadina-adilah-pamuji.webp"
+    },
+    {
+      "name": "Gansa Alega Putra Utomo",
+      "position": "Anggota",
+      "is_core": false,
+      "division_slug": "pengembangan-sumber-daya-manusia",
+      "sort_order": 3,
+      "photo_path": "image/legacy/members/gansa-alega-putra-utomo.webp"
+    },
+    {
+      "name": "Aryo Syarif Kamal Akbar",
+      "position": "Anggota",
+      "is_core": false,
+      "division_slug": "pengembangan-sumber-daya-manusia",
+      "sort_order": 4,
+      "photo_path": "image/legacy/members/aryo-syarif-kamal-akbar.webp"
+    },
+    {
+      "name": "Achmad Rizqi Mubarok",
+      "position": "Anggota",
+      "is_core": false,
+      "division_slug": "pengembangan-sumber-daya-manusia",
+      "sort_order": 5,
+      "photo_path": "image/legacy/members/achmad-rizqi-mubarok.webp"
+    },
+    {
+      "name": "Danu Dwi Saputra",
+      "position": "Anggota",
+      "is_core": false,
+      "division_slug": "pengembangan-sumber-daya-manusia",
+      "sort_order": 6,
+      "photo_path": "image/legacy/members/danu-dwi-saputra.webp"
+    },
+    {
+      "name": "Maria Yesinta Fernanda",
+      "position": "Anggota",
+      "is_core": false,
+      "division_slug": "pengembangan-sumber-daya-manusia",
+      "sort_order": 7,
+      "photo_path": "image/legacy/members/maria-yesinta-fernanda.webp"
+    },
+    {
+      "name": "Raesyitha Elga Rolobessy",
+      "position": "Anggota",
+      "is_core": false,
+      "division_slug": "pengembangan-sumber-daya-manusia",
+      "sort_order": 8,
+      "photo_path": "image/legacy/members/raesyitha-elga-rolobessy.webp"
+    },
+    {
+      "name": "Hasan Abdul Latif",
+      "position": "Anggota",
+      "is_core": false,
+      "division_slug": "pengembangan-sumber-daya-manusia",
+      "sort_order": 9,
+      "photo_path": "image/legacy/members/hasan-abdul-latif.webp"
+    },
+    {
+      "name": "Tarishah Ardidhah Zhafirah",
+      "position": "Koordinator",
+      "is_core": false,
+      "division_slug": "media-digital-dan-hubungan-masyarakat",
+      "sort_order": 1,
+      "photo_path": "image/legacy/members/tarishah-ardidhah-zhafirah.webp"
+    },
+    {
+      "name": "Ardhi Fadli",
+      "position": "Anggota",
+      "is_core": false,
+      "division_slug": "media-digital-dan-hubungan-masyarakat",
+      "sort_order": 2,
+      "photo_path": "image/legacy/members/ardhi-fadli.webp"
+    },
+    {
+      "name": "Muhammad Rifqi",
+      "position": "Anggota",
+      "is_core": false,
+      "division_slug": "media-digital-dan-hubungan-masyarakat",
+      "sort_order": 3,
+      "photo_path": null
+    },
+    {
+      "name": "Abdiel Rozi Syahputra",
+      "position": "Anggota",
+      "is_core": false,
+      "division_slug": "media-digital-dan-hubungan-masyarakat",
+      "sort_order": 4,
+      "photo_path": "image/legacy/members/abdiel-rozi-syahputra.webp"
+    },
+    {
+      "name": "M. Farhan Magribi",
+      "position": "Anggota",
+      "is_core": false,
+      "division_slug": "media-digital-dan-hubungan-masyarakat",
+      "sort_order": 5,
+      "photo_path": "image/legacy/members/m-farhan-magribi.webp"
+    },
+    {
+      "name": "Rafly Rizky Pratama",
+      "position": "Anggota",
+      "is_core": false,
+      "division_slug": "media-digital-dan-hubungan-masyarakat",
+      "sort_order": 6,
+      "photo_path": "image/legacy/members/rafly-rizky-pratama.webp"
+    },
+    {
+      "name": "Timy Kakeru",
+      "position": "Anggota",
+      "is_core": false,
+      "division_slug": "media-digital-dan-hubungan-masyarakat",
+      "sort_order": 7,
+      "photo_path": "image/legacy/members/timy-kakeru.webp"
+    },
+    {
+      "name": "Ahmad Maulana Ismaindra",
+      "position": "Anggota",
+      "is_core": false,
+      "division_slug": "media-digital-dan-hubungan-masyarakat",
+      "sort_order": 8,
+      "photo_path": "image/legacy/members/ahmad-maulana-ismaindra.webp"
+    }
+  ],
+  "work_programs": [
+    {
+      "division_slug": "pengembangan-sumber-daya-manusia",
+      "title": "Penyambutan Mahasiswa Baru Teknik Informatika 2026",
+      "slug": "penyambutan-mahasiswa-baru-teknik-informatika-2026",
+      "description": "Kegiatan ini dilaksanakan dalam rangka memeriahkan PKKMB ITATS 2026 sekaligus menyambut generasi baru Teknik Informatika ITATS Angkatan 2026.",
+      "status": "completed",
+      "target_date": "2026-09-19",
+      "realized_at": "2026-09-19",
+      "target_participants": 30
+    },
+    {
+      "division_slug": "pengembangan-sumber-daya-manusia",
+      "title": "HUT RI 81 Mahasiswa Baru Teknik Informatika 2026",
+      "slug": "hut-ri-81-mahasiswa-baru-teknik-informatika-2026",
+      "description": "Penyambutan mahasiswa Teknik Informatika 2026 pada kegiatan Upacara Kemerdekaan 17 Agustus.",
+      "status": "completed",
+      "target_date": "2026-08-17",
+      "realized_at": "2026-08-21",
+      "target_participants": 30
+    },
+    {
+      "division_slug": "pengembangan-minat-dan-bakat",
+      "title": "Mobile Legends Competition 2026 X HIMATETA ITATS",
+      "slug": "mobile-legends-competition-2026-x-himateta-itats",
+      "description": "MLBB Competition X Himpunan Mahasiswa Teknik Pertambangan ITATS merupakan program kerja kolaborasi antara Himpunan Mahasiswa Teknik Informatika ITATS dan Himpunan Mahasiswa Teknik Pertambangan ITATS yang menjadi wadah kompetisi esports mahasiswa.",
+      "status": "completed",
+      "target_date": "2026-07-31",
+      "realized_at": "2026-08-01",
+      "target_participants": 20
+    },
+    {
+      "division_slug": "media-digital-dan-hubungan-masyarakat",
+      "title": "Bakti Sosial Bulan Ramadhan 2026",
+      "slug": "bakti-sosial-bulan-ramadhan-2026",
+      "description": "Bakti Sosial Bulan Ramadhan 2026 merupakan program kerja Himpunan Mahasiswa Teknik Informatika ITATS yang bertujuan menumbuhkan kepedulian sosial dan semangat berbagi kepada sesama, khususnya anak-anak yatim.",
+      "status": "completed",
+      "target_date": "2026-03-13",
+      "realized_at": "2026-03-13",
+      "target_participants": 30
+    },
+    {
+      "division_slug": "pengembangan-minat-dan-bakat",
+      "title": "Informatics Coding Competition 2026",
+      "slug": "informatics-coding-competition-2026",
+      "description": "Informatics Coding Competition 2026 merupakan program kerja Himpunan Mahasiswa Teknik Informatika ITATS berupa kompetisi akademik bidang Pemrograman Terstruktur C++ dan Basis Data MySQL.",
+      "status": "completed",
+      "target_date": "2026-01-10",
+      "realized_at": "2026-01-13",
+      "target_participants": 100
+    },
+    {
+      "division_slug": "pengembangan-sumber-daya-manusia",
+      "title": "Pengembangan Manajemen Organisasi HMIF ITATS 2025",
+      "slug": "pengembangan-manajemen-organisasi-hmif-itats-2025",
+      "description": "Pengembangan Manajemen Organisasi merupakan program kerja Himpunan Mahasiswa Teknik Informatika ITATS yang bertujuan meningkatkan kualitas tata kelola organisasi, kapasitas kepengurusan, dan efektivitas koordinasi antarbidang.",
+      "status": "completed",
+      "target_date": "2025-12-23",
+      "realized_at": "2025-12-23",
+      "target_participants": 26
+    },
+    {
+      "division_slug": "media-digital-dan-hubungan-masyarakat",
+      "title": "Penyambutan Wisuda ke-73",
+      "slug": "penyambutan-wisuda-ke-73",
+      "description": "Penyambutan Wisuda ke-73 merupakan program kerja Himpunan Mahasiswa Teknik Informatika ITATS untuk memberikan apresiasi dan sambutan hangat kepada para wisudawan dan wisudawati Teknik Informatika.",
+      "status": "completed",
+      "target_date": "2025-11-15",
+      "realized_at": "2025-11-15",
+      "target_participants": 30
+    },
+    {
+      "division_slug": "pengembangan-sumber-daya-manusia",
+      "title": "Open Recruitment HMIF ITATS 2025",
+      "slug": "open-recruitment-hmif-itats-2025",
+      "description": "Open Recruitment HMIF ITATS 2025 merupakan program kerja untuk mengajak mahasiswa Program Studi Teknik Informatika ITATS mengembangkan softskill dan hardskill dalam organisasi kemahasiswaan.",
+      "status": "completed",
+      "target_date": "2025-10-20",
+      "realized_at": "2025-10-31",
+      "target_participants": 15
+    },
+    {
+      "division_slug": "media-digital-dan-hubungan-masyarakat",
+      "title": "Open Pre Order PDH Teknik Informatika ITATS",
+      "slug": "open-pre-order-pdh-teknik-informatika-itats",
+      "description": "PDH (Pakaian Dinas Harian) resmi Teknik Informatika ITATS hadir sebagai simbol identitas dan profesionalisme mahasiswa untuk memperkuat solidaritas keluarga besar Informatika ITATS.",
+      "status": "completed",
+      "target_date": "2025-10-05",
+      "realized_at": "2025-11-05",
+      "target_participants": 40
+    },
+    {
+      "division_slug": "pengembangan-sumber-daya-manusia",
+      "title": "Mengenal Lebih Dekat Teknik Informatika ITATS",
+      "slug": "mengenal-lebih-dekat-teknik-informatika-itats",
+      "description": "Mengenal Lebih Dekat Teknik Informatika ITATS merupakan inisiatif edukatif untuk membedah kurikulum, budaya akademik, hingga prospek karier Teknik Informatika ITATS.",
+      "status": "completed",
+      "target_date": "2025-10-01",
+      "realized_at": "2025-10-01",
+      "target_participants": 30
+    }
+  ],
+  "activities": [
+    {
+      "slug": "terbang-tinggi-bersama-teknik-informatika-itats-semangat-mahasiswa-baru-2026-dalam-balutan-kepak-sayap",
+      "work_program_slug": "penyambutan-mahasiswa-baru-teknik-informatika-2026",
+      "title": "Terbang Tinggi Bersama Teknik Informatika ITATS: Semangat Mahasiswa Baru 2026 dalam Balutan KEPAK SAYAP",
+      "category": "Sosial",
+      "event_date": "2026-09-19",
+      "location": "Graha ITATS",
+      "summary": "Rangkaian PKKMB ITATS 2026 bertajuk “KEPAK SAYAP” menjadi awal perjalanan inspiratif bagi mahasiswa baru Teknik Informatika.",
+      "content": "Surabaya – Semangat kebersamaan dan antusiasme membara menyelimuti kampus Institut Teknologi Adhi Tama Surabaya (ITATS) dalam gelaran Pengenalan Kehidupan Kampus bagi Mahasiswa Baru (PKKMB) 2026. Mengusung tema besar “KEPAK SAYAP ITATS 2026” (Kegiatan Pengenalan Akademik, Kreatifitas Sahabat ITATS yang Aktif dan Potensial), kegiatan ini menjadi gerbang awal bagi para mahasiswa baru Teknik Informatika untuk memulai perjalanan akademis dan pengembangan dirinya sebagai calon technopreneur dan ahli teknologi masa depan.\n\nMengenal Rumah Baru Lewat Agenda PERISAI\n\nPerjalanan mahasiswa baru Teknik Informatika diawali dengan penuh kesiapan melalui rangkaian tes pemetaan akademik serta agenda rohani dan wawasan kebangsaan. Memasuki sesi PERISAI (Pengenalan Program Studi dan Sistem Akademik), mahasiswa baru diperkenalkan secara mendalam dengan lingkungan Program Studi Teknik Informatika.\n\nDalam agenda ini, mahasiswa baru dibekali pemahaman mengenai kurikulum perkuliahan, sistem informasi akademik kampus (SIM ITATS), fasilitas laboratorium komputasi, serta pengenalan para dosen dan pembimbing akademik. Suasana interaktif terjalin hangat saat para mahasiswa mulai mengenal wadah riset, pemrograman, dan komunitas kompetisi teknologi yang siap mengasah keahlian mereka selama berkuliah.\n\nUnjuk Kreativitas Tanpa Batas di Puncak RODA ITATS\n\nPuncak kemeriahan PKKMB berlangsung megah di Graha ITATS dalam agenda RODA (Ragam Orientasi dan Aksi). Mahasiswa baru Teknik Informatika turut unjuk gigi menampilkan inovasi dan bakat terbaik mereka, mulai dari panggung ITATS Got Talent hingga lomba karya kostum bertema “Futuristik Bersayap” yang memanfaatkan bahan daur ulang. Nuansa futuristik ini sangat selaras dengan identitas mahasiswa Informatika yang lekat dengan kemajuan inovasi dan visi masa depan.\n\nSambutan Hangat dan Solidaritas Himpunan Mahasiswa\n\nMomen yang paling ditunggu dan penuh haru terjadi saat sesi penutupan di Graha ITATS, yaitu penyambutan resmi oleh Himpunan Mahasiswa (HIMA). Yel-yel kebanggaan, atribut kebersamaan, dan gemuruh tepuk tangan dari para senior menyambut resmi para mahasiswa baru angkatan 2026 sebagai bagian dari keluarga besar Teknik Informatika ITATS.\n\nPenyambutan ini bukan sekadar seremoni, melainkan simbol estafet perjuangan dan kolaborasi kekeluargaan. Melalui wadah himpunan, mahasiswa baru didorong untuk aktif berorganisasi, berkolaborasi dalam proyek teknologi, serta siap mencetak prestasi di ajang kompetisi nasional maupun internasional.\n\n Selamat datang mahasiswa baru Teknik Informatika ITATS 2026! Rentangkan sayapmu, asah potensimu, dan ukir jejak inovasi terbaik bagi almamater dan bangsa.",
+      "cover_image": "image/legacy/activities/penyambutan-mahasiswa-baru-teknik-informatika-2026.jpg",
+      "registration_url": null,
+      "is_published": true
+    },
+    {
+      "slug": "semangat-kemerdekaan-itats-sambut-mahasiswa-baru-teknik-informatika-pada-upacara-17-agustus",
+      "work_program_slug": "hut-ri-81-mahasiswa-baru-teknik-informatika-2026",
+      "title": "Semangat Kemerdekaan: ITATS Sambut Mahasiswa Baru Teknik Informatika pada Upacara 17 Agustus",
+      "category": "Sosial",
+      "event_date": "2026-08-17",
+      "location": "Kampus ITATS",
+      "summary": "Momen peringatan Hari Kemerdekaan Republik Indonesia di kampus Institut Teknologi Adhi Tama Surabaya (ITATS) menjadi ajang istimewa untuk menyambut mahasiswa baru Teknik Informatika.",
+      "content": "Surabaya – Suasana khidmat dan penuh semangat kebangsaan mewarnai kampus Institut Teknologi Adhi Tama Surabaya (ITATS) pada pagi tanggal 17 Agustus. Upacara peringatan Hari Kemerdekaan Republik Indonesia kali ini terasa semakin istimewa karena dirangkaikan dengan momen penyambutan resmi mahasiswa baru, khususnya dari program studi Teknik Informatika.\n\nDi tengah derap langkah petugas upacara dan momen pengibaran bendera Merah Putih, para mahasiswa baru tampak antusias mengikuti jalannya kegiatan. Kehadiran mereka di lapangan upacara bukan sekadar rutinitas seremonial, melainkan sebuah simbolisasi bahwa generasi muda memiliki tanggung jawab besar untuk meneruskan perjuangan para pahlawan melalui jalur pendidikan.\n\nPesan utama yang ditekankan dalam kegiatan ini adalah pentingnya peran mahasiswa Teknik Informatika dalam menjaga \"kedaulatan digital\" di era modern. Kemerdekaan di masa kini tidak lagi diperjuangkan dengan bambu runcing, melainkan dengan barisan kode, perangkat lunak, dan inovasi sistem informasi yang mampu memecahkan masalah masyarakat. Para mahasiswa baru diajak untuk menjadikan semangat juang 45 sebagai katalisator pantang menyerah saat menghadapi tantangan perkuliahan.\n\n\"Selamat datang dan selamat bergabung di keluarga besar Teknik Informatika ITATS. Mari kita isi kemerdekaan bangsa ini dengan prestasi, karya nyata, dan inovasi teknologi yang membawa manfaat luas,\" pesan perwakilan program studi di sela-sela acara.\n\nKegiatan upacara dan penyambutan ini ditutup dengan sesi ramah tamah yang hangat. Momen 17 Agustus ini diharapkan tidak hanya menanamkan jiwa patriotisme, tetapi juga mengobarkan semangat para mahasiswa baru Teknik Informatika ITATS untuk menjadi inovator andal di masa depan.",
+      "cover_image": "image/legacy/activities/hut-ri-81-mahasiswa-baru-teknik-informatika-2026.jpg",
+      "registration_url": null,
+      "is_published": true
+    },
+    {
+      "slug": "mobile-legends-competition-2026-x-himateta-itats",
+      "work_program_slug": "mobile-legends-competition-2026-x-himateta-itats",
+      "title": "Mobile Legends Competition 2026 X HIMATETA ITATS",
+      "category": "Kompetisi",
+      "event_date": "2026-07-31",
+      "location": "Ruang H3-103 ITATS",
+      "summary": "Himpunan Mahasiswa Teknik Informatika (HMIF) ITATS menyelenggarakan Mobile Legends Competition 2026 berkolaborasi dengan Himpunan Mahasiswa Teknik Pertambangan (HIMATETA) ITATS sebagai ajang kompetisi esports yang bertujuan mengembangkan kemampuan strategi, kerja sama tim, komunikasi, serta…",
+      "content": "MLBB Competition X HIMATETA ITATS 2026\n\nHimpunan Mahasiswa Teknik Informatika (HMIF) ITATS kembali menghadirkan MLBB Competition X HIMATETA ITATS 2026, sebuah turnamen Mobile Legends: Bang Bang yang menjadi wadah bagi mahasiswa untuk menunjukkan kemampuan, strategi, dan kekompakan tim dalam dunia esports.\n\nKompetisi ini HMIF ITATS berkolaborasi dengan Himpunan Mahasiswa Teknik Pertambangan (HIMATETA) ITATS diselenggarakan sebagai upaya mendukung perkembangan esports di kalangan mahasiswa sekaligus menjadi sarana untuk mempererat hubungan antarmahasiswa dari berbagai program studi. Selain menghadirkan persaingan yang kompetitif, kegiatan ini juga mengedepankan nilai-nilai sportivitas, kerja sama tim, komunikasi yang efektif, serta semangat saling menghargai antar peserta.\n\nPeserta akan bertanding melalui sistem kompetisi yang telah ditentukan untuk memperebutkan gelar juara dan berbagai penghargaan yang telah disiapkan panitia. Setiap pertandingan akan menjadi ajang pembuktian kemampuan dalam menyusun strategi, mengambil keputusan secara cepat, dan beradaptasi dengan berbagai situasi permainan.\n\nMelalui MLBB Competition X HIMATETA ITATS 2026, diharapkan mahasiswa tidak hanya memperoleh pengalaman berkompetisi, tetapi juga mampu meningkatkan kemampuan berpikir kritis, kepemimpinan, koordinasi tim, serta membangun relasi dengan sesama mahasiswa yang memiliki minat di bidang esports.\n\nHIMATETA ITATS mengundang seluruh mahasiswa untuk berpartisipasi dan meramaikan turnamen ini, baik sebagai peserta maupun pendukung. Mari jadikan kompetisi ini sebagai ajang untuk menunjukkan kemampuan terbaik, menjunjung tinggi sportivitas, serta mempererat kebersamaan di lingkungan kampus.\n\nSiapkan tim terbaikmu, susun strategi kemenangan, dan buktikan bahwa timmu layak menjadi juara di MLBB Competition X HIMATETA ITATS 2026 Selanjutnya!",
+      "cover_image": "image/legacy/activities/mobile-legends-competition-2026-x-himateta-itats.jpg",
+      "registration_url": null,
+      "is_published": true
+    },
+    {
+      "slug": "bakti-sosial-ramadhan-2026-berbagi-kebahagiaan-bersama-anak-yatim",
+      "work_program_slug": "bakti-sosial-bulan-ramadhan-2026",
+      "title": "Bakti Sosial Ramadhan 2026: Berbagi Kebahagiaan Bersama Anak Yatim",
+      "category": "Sosial",
+      "event_date": "2026-03-13",
+      "location": "Sahabat Yatim Klampis Surabaya",
+      "summary": "Himpunan Mahasiswa Informatika (HMIF) ITATS menyelenggarakan Bakti Sosial Ramadhan 2026 sebagai wujud kepedulian terhadap sesama, khususnya anak-anak yatim. Kegiatan ini bertujuan menumbuhkan semangat berbagi, mempererat tali silaturahmi, serta menghadirkan kebahagiaan di bulan suci Ramadhan.",
+      "content": "Bakti Sosial Ramadhan 2026: Berbagi Kebahagiaan Bersama Anak Yatim\n\nDalam semangat kebersamaan dan kepedulian di bulan suci Ramadhan, Himpunan Mahasiswa Informatika (HMIF) ITATS menyelenggarakan Bakti Sosial Ramadhan 2026 sebagai salah satu bentuk pengabdian kepada masyarakat. Kegiatan ini ditujukan untuk berbagi kebahagiaan dan memberikan santunan kepada anak-anak yatim sebagai wujud nyata kepedulian sosial mahasiswa.\n\nBakti sosial ini menjadi momentum bagi seluruh civitas akademika untuk memperkuat nilai-nilai kemanusiaan, empati, dan solidaritas. Melalui kegiatan ini, HMIF ITATS berharap dapat memberikan manfaat bagi mereka yang membutuhkan sekaligus mengajak mahasiswa untuk menjadikan semangat berbagi sebagai bagian dari kehidupan sehari-hari.\n\nRangkaian kegiatan meliputi penyaluran santunan dan bantuan, penyerahan bingkisan, sesi kebersamaan bersama anak-anak yatim, tausiyah Ramadhan, serta doa bersama. Tidak hanya memberikan bantuan secara materi, kegiatan ini juga bertujuan menghadirkan kebahagiaan, perhatian, dan dukungan moral bagi para penerima manfaat.\n\nBakti Sosial Ramadhan 2026 juga menjadi sarana bagi mahasiswa untuk mengimplementasikan nilai-nilai kepedulian sosial yang sejalan dengan Tri Dharma Perguruan Tinggi, khususnya dalam aspek pengabdian kepada masyarakat. Melalui kolaborasi seluruh pengurus, mahasiswa, dan para donatur, kegiatan ini diharapkan dapat memberikan dampak positif yang berkelanjutan bagi masyarakat.\n\nHMIF ITATS mengucapkan terima kasih kepada seluruh pihak yang telah berpartisipasi dan mendukung terselenggaranya kegiatan ini. Semoga setiap kebaikan yang diberikan menjadi amal yang bernilai dan membawa keberkahan bagi semua pihak.\n\nMari jadikan Ramadhan sebagai momentum untuk berbagi, mempererat ukhuwah, dan menebarkan manfaat bagi sesama. Bersama HMIF ITATS, wujudkan kepedulian melalui aksi nyata.",
+      "cover_image": null,
+      "registration_url": null,
+      "is_published": true
+    },
+    {
+      "slug": "informatics-coding-competition-2026",
+      "work_program_slug": "informatics-coding-competition-2026",
+      "title": "Informatics Coding Competition 2026",
+      "category": "Kompetisi",
+      "event_date": "2026-01-10",
+      "location": "LCSE ITATS",
+      "summary": "Himpunan Mahasiswa Informatika (HMIF) ITATS menyelenggarakan Informatics Coding Competition 2026 sebagai ajang kompetisi yang menguji kemampuan mahasiswa dalam bidang Pemrograman Terstruktur menggunakan C++ dan Basis Data menggunakan MySQL.",
+      "content": "Informatics Coding Competition 2026: Kompetisi C++ dan MySQL\n\nHimpunan Mahasiswa Informatika (HMIF) ITATS dengan bangga menyelenggarakan Informatics Coding Competition (ICC) 2026, sebuah kompetisi akademik yang menjadi wadah bagi mahasiswa untuk menunjukkan kemampuan terbaiknya dalam bidang Pemrograman Terstruktur menggunakan C++ dan Basis Data menggunakan MySQL.\n\nKompetisi ini diselenggarakan sebagai bentuk dukungan terhadap pengembangan kompetensi mahasiswa di bidang informatika, khususnya dalam kemampuan berpikir logis, analisis, pemecahan masalah, serta implementasi solusi melalui pemrograman dan pengelolaan basis data.\n\nPada kategori Pemrograman Terstruktur C++, peserta akan dihadapkan pada berbagai studi kasus yang menguji kemampuan dalam menyusun algoritma, mengimplementasikan struktur data dasar, serta menghasilkan program yang efisien dan tepat sesuai dengan kebutuhan yang diberikan.\n\nSementara itu, pada kategori Basis Data MySQL, peserta akan mengerjakan tantangan yang berkaitan dengan perancangan basis data, pembuatan query SQL, normalisasi data, serta pengolahan informasi menggunakan sistem manajemen basis data MySQL.\n\nMelalui Informatics Coding Competition 2026, peserta diharapkan tidak hanya mampu meningkatkan kemampuan teknis, tetapi juga mengembangkan kemampuan berpikir kritis, ketelitian, serta kepercayaan diri dalam menghadapi tantangan di dunia teknologi informasi yang terus berkembang.\n\nHMIF ITATS mengundang seluruh mahasiswa yang memiliki minat dan kemampuan di bidang pemrograman maupun basis data untuk berpartisipasi dalam kompetisi ini. Jadikan ajang ini sebagai kesempatan untuk mengasah kemampuan, memperluas pengalaman, membangun relasi, serta meraih prestasi di bidang informatika.\n\nTunjukkan kemampuan terbaikmu, pecahkan setiap tantangan, dan jadilah bagian dari generasi programmer serta database engineer yang siap bersaing di era digital bersama Informatics Coding Competition 2026.",
+      "cover_image": "image/legacy/activities/informatics-coding-competition-2026.jpg",
+      "registration_url": null,
+      "is_published": true
+    },
+    {
+      "slug": "pengembangan-manajemen-organisasi-hmif-itats-2025",
+      "work_program_slug": "pengembangan-manajemen-organisasi-hmif-itats-2025",
+      "title": "Pengembangan Manajemen Organisasi HMIF ITATS 2025",
+      "category": "Sosial",
+      "event_date": "2025-12-23",
+      "location": "Student Center ITATS",
+      "summary": "Himpunan Mahasiswa Informatika (HMIF) ITATS menyelenggarakan kegiatan Pengembangan Manajemen Organisasi (PMO) 2025 sebagai upaya meningkatkan kualitas kepengurusan, memperkuat koordinasi antarbidang, serta membangun organisasi yang profesional, solid, dan berorientasi pada pelayanan mahasiswa.",
+      "content": "Pengembangan Manajemen Organisasi HMIF ITATS 2025\n\nHimpunan Mahasiswa Informatika (HMIF) ITATS mengadakan Pengembangan Manajemen Organisasi (PMO) 2025 sebagai salah satu program kerja yang berfokus pada peningkatan kapasitas organisasi dan kualitas sumber daya pengurus.\n\nKegiatan ini dirancang untuk membekali seluruh pengurus dengan pemahaman mengenai tata kelola organisasi yang efektif, kepemimpinan, komunikasi, koordinasi, serta perencanaan dan pelaksanaan program kerja. Melalui PMO, diharapkan setiap pengurus mampu menjalankan tugas dan tanggung jawabnya secara profesional serta berkontribusi aktif dalam mewujudkan visi dan misi HMIF ITATS.\n\nSelain sesi penyampaian materi, kegiatan ini juga menghadirkan diskusi interaktif, studi kasus, dan kegiatan penguatan kerja sama tim yang bertujuan meningkatkan kemampuan problem solving, pengambilan keputusan, dan kolaborasi antarbidang. Dengan demikian, seluruh pengurus dapat membangun sinergi yang lebih baik dalam menjalankan setiap program kerja organisasi.\n\nPengembangan Manajemen Organisasi bukan hanya menjadi sarana pembelajaran, tetapi juga momentum untuk memperkuat komitmen, rasa tanggung jawab, dan semangat kebersamaan dalam membangun HMIF ITATS sebagai organisasi mahasiswa yang aktif, inovatif, dan adaptif terhadap perkembangan zaman.\n\nMelalui kegiatan ini, diharapkan HMIF ITATS mampu menciptakan budaya organisasi yang profesional, transparan, dan berintegritas sehingga dapat memberikan kontribusi nyata bagi mahasiswa Teknik Informatika serta mendukung terciptanya lingkungan akademik yang lebih berkualitas.\n\nBersama membangun organisasi yang solid, profesional, dan siap memberikan dampak positif bagi kemajuan Teknik Informatika ITATS.",
+      "cover_image": "image/legacy/activities/pengembangan-manajemen-organisasi-hmif-itats-2025.jpg",
+      "registration_url": null,
+      "is_published": true
+    },
+    {
+      "slug": "penyambutan-wisuda-ke-73-teknik-informatika-itats",
+      "work_program_slug": "penyambutan-wisuda-ke-73",
+      "title": "Penyambutan Wisuda ke-73 Teknik Informatika ITATS",
+      "category": "Sosial",
+      "event_date": "2025-11-15",
+      "location": "Graha ITATS",
+      "summary": "Himpunan Mahasiswa Teknik Informatika ITATS menyelenggarakan kegiatan Penyambutan Wisuda ke-73 sebagai bentuk apresiasi kepada para wisudawan dan wisudawati atas pencapaian mereka dalam menyelesaikan studi.",
+      "content": "Penyambutan Wisuda ke-73 Teknik Informatika ITATS\n\nHimpunan Mahasiswa Teknik Informatika (HMIF) ITATS kembali menyelenggarakan Penyambutan Wisuda ke-73 sebagai bentuk penghormatan dan apresiasi kepada para wisudawan dan wisudawati Teknik Informatika yang telah berhasil menyelesaikan masa studinya.\n\nWisuda merupakan salah satu momen paling berharga dalam perjalanan akademik mahasiswa. Oleh karena itu, HMIF ITATS turut hadir untuk memberikan sambutan hangat serta ucapan selamat kepada para lulusan yang telah menyelesaikan perjuangan mereka dengan penuh dedikasi dan kerja keras.\n\nMelalui kegiatan ini, diharapkan tercipta suasana penuh kebersamaan antara wisudawan, mahasiswa aktif, alumni, dosen, dan seluruh keluarga besar Teknik Informatika ITATS. Selain sebagai bentuk apresiasi, kegiatan ini juga menjadi sarana untuk mempererat hubungan kekeluargaan serta membangun jaringan yang tetap terjalin setelah para lulusan memasuki dunia profesional.\n\nRangkaian kegiatan Penyambutan Wisuda ke-73 akan diisi dengan pemberian ucapan selamat, sesi dokumentasi bersama, penyerahan cendera mata sebagai bentuk penghargaan, serta momen kebersamaan yang menjadi kenangan indah bagi para wisudawan dan wisudawati.\n\nSelamat kepada seluruh wisudawan dan wisudawati Teknik Informatika ITATS. Semoga ilmu, pengalaman, dan kompetensi yang telah diperoleh selama masa perkuliahan menjadi bekal untuk meraih kesuksesan, memberikan manfaat bagi masyarakat, serta mengharumkan nama almamater di dunia profesional.\n\nSelamat atas kelulusan dan selamat menempuh perjalanan baru. Terus berkarya, menginspirasi, dan membawa nama baik Teknik Informatika ITATS di mana pun berada.",
+      "cover_image": "image/legacy/activities/penyambutan-wisuda-ke-73-teknik-informatika-itats.jpg",
+      "registration_url": null,
+      "is_published": true
+    },
+    {
+      "slug": "open-recruitment-anggota-himpunan-mahasiswa-teknik-informatika-itats-2025",
+      "work_program_slug": "open-recruitment-hmif-itats-2025",
+      "title": "Open Recruitment Anggota Himpunan Mahasiswa Teknik Informatika ITATS 2025",
+      "category": "Sosial",
+      "event_date": "2025-10-20",
+      "location": "Ruang H3-301 ITATS",
+      "summary": "Himpunan Mahasiswa Teknik Informatika ITATS membuka kesempatan bagi seluruh mahasiswa Teknik Informatika untuk bergabung sebagai anggota aktif.",
+      "content": "Open Recruitment Anggota Himpunan Mahasiswa Teknik Informatika ITATS 2026\n\nHimpunan Mahasiswa Teknik Informatika (HMIF) ITATS secara resmi membuka Open Recruitment Anggota 2026 bagi seluruh mahasiswa Program Studi Teknik Informatika yang ingin mengembangkan potensi diri melalui kegiatan organisasi.\n\nOpen Recruitment ini merupakan kesempatan bagi mahasiswa untuk menjadi bagian dari organisasi kemahasiswaan yang aktif dalam bidang akademik, pengembangan minat dan bakat, pengabdian kepada masyarakat, serta pengembangan kepemimpinan. Melalui keikutsertaan dalam himpunan, anggota akan memperoleh pengalaman dalam mengelola program kerja, membangun kerja sama tim, meningkatkan kemampuan komunikasi, dan memperluas relasi di lingkungan kampus.\n\nSelama proses rekrutmen, calon anggota akan mengikuti beberapa tahapan, mulai dari pendaftaran, seleksi administrasi, wawancara, hingga sesi pengenalan organisasi. Setiap tahapan dirancang untuk memberikan gambaran mengenai visi, misi, budaya organisasi, serta peran anggota dalam mendukung berbagai kegiatan Himpunan Mahasiswa Teknik Informatika ITATS.\n\nKami mengajak seluruh mahasiswa Teknik Informatika yang memiliki semangat belajar, bertanggung jawab, kreatif, dan ingin berkontribusi bagi kemajuan program studi untuk bergabung bersama keluarga besar HMIF ITATS.\n\nMari menjadi bagian dari generasi mahasiswa yang aktif, inovatif, dan siap memberikan dampak positif bagi lingkungan kampus. Bersama Himpunan Mahasiswa Teknik Informatika ITATS, mari bertumbuh, berkarya, dan menginspirasi.\n\n\"Berkolaborasi, Berkembang, dan Berkontribusi untuk Teknik Informatika ITATS.\"",
+      "cover_image": "image/legacy/activities/open-recruitment-hmif-itats-2025.jpg",
+      "registration_url": null,
+      "is_published": true
+    },
+    {
+      "slug": "open-pre-order-pdh-teknik-informatika-itats-2025",
+      "work_program_slug": "open-pre-order-pdh-teknik-informatika-itats",
+      "title": "Open Pre Order PDH Teknik Informatika ITATS 2025",
+      "category": "Sosial",
+      "event_date": "2025-10-05",
+      "location": "Kampus ITATS",
+      "summary": "Himpunan Mahasiswa Teknik Informatika ITATS membuka Pre Order (PO) Pakaian Dinas Harian (PDH) resmi bagi seluruh mahasiswa Teknik Informatika. PDH ini menjadi identitas mahasiswa dalam berbagai kegiatan akademik, organisasi, maupun kegiatan resmi di lingkungan kampus.",
+      "content": "Open Pre Order PDH Teknik Informatika ITATS 2026\n\nHimpunan Mahasiswa Teknik Informatika (HMIF) ITATS resmi membuka Open Pre Order (PO) Pakaian Dinas Harian (PDH) bagi seluruh mahasiswa Teknik Informatika ITATS.\n\nPDH merupakan atribut resmi yang mencerminkan identitas dan profesionalisme mahasiswa Teknik Informatika dalam mengikuti berbagai kegiatan akademik maupun non-akademik, seperti seminar, pelatihan, kepanitiaan, kunjungan industri, pengabdian kepada masyarakat, hingga kegiatan resmi yang diselenggarakan oleh program studi maupun himpunan.\n\nMelalui program Open PO ini, mahasiswa memiliki kesempatan untuk memperoleh PDH dengan desain resmi yang telah ditetapkan. Seluruh proses pemesanan dilakukan dalam periode yang telah ditentukan, sehingga diharapkan seluruh mahasiswa dapat melakukan pendaftaran dan pembayaran sesuai jadwal yang berlaku.\n\nCalon pemesan diwajibkan mengisi formulir pemesanan, memilih ukuran yang sesuai, serta menyelesaikan proses pembayaran sebelum batas waktu yang telah ditentukan. Informasi mengenai harga, spesifikasi bahan, ukuran, mekanisme pembayaran, dan jadwal distribusi akan diumumkan melalui media informasi resmi Himpunan Mahasiswa Teknik Informatika ITATS.\n\nKami mengajak seluruh mahasiswa Teknik Informatika untuk memanfaatkan kesempatan ini dan memiliki PDH resmi sebagai bentuk identitas serta kebanggaan menjadi bagian dari keluarga besar Teknik Informatika ITATS. ",
+      "cover_image": null,
+      "registration_url": null,
+      "is_published": true
+    },
+    {
+      "slug": "mengenal-lebih-dekat-teknik-informatika-itats",
+      "work_program_slug": "mengenal-lebih-dekat-teknik-informatika-itats",
+      "title": "Mengenal Lebih Dekat Teknik Informatika ITATS",
+      "category": "Sosial",
+      "event_date": "2025-10-01",
+      "location": "Graha ITATS",
+      "summary": "Kegiatan Pengenalan Teknik Informatika ITATS diselenggarakan sebagai sarana awal bagi Mahasiswa Baru Teknik Informatika ITATS Angkatan ke-25 untuk mengenal lingkungan akademik, kurikulum, serta budaya belajar di Program Studi Teknik Informatika.",
+      "content": "Program Studi Teknik Informatika Institut Teknologi Adhi Tama Surabaya (ITATS) menyelenggarakan kegiatan Pengenalan Teknik Informatika ITATS bagi Mahasiswa Baru Teknik Informatika Angkatan ke-25 sebagai langkah awal dalam mempersiapkan mahasiswa memasuki dunia perkuliahan. Kegiatan ini bertujuan untuk memberikan pemahaman dasar mengenai sistem akademik, kurikulum, serta ruang lingkup keilmuan Teknik Informatika yang akan dipelajari selama masa studi. Dalam kegiatan ini, mahasiswa baru diperkenalkan dengan visi dan misi Program Studi Teknik Informatika ITATS, struktur kurikulum, serta capaian pembelajaran lulusan. Penjelasan tersebut disampaikan untuk membantu mahasiswa memahami arah pembelajaran dan kompetensi yang diharapkan, sehingga mereka dapat merencanakan perjalanan akademik secara lebih terarah dan optimal. Selain itu, mahasiswa juga mendapatkan pemaparan mengenai berbagai bidang minat yang ada di Teknik Informatika, seperti Rekayasa Perangkat Lunak, Kecerdasan Buatan, Basis Data, Jaringan Komputer, dan Keamanan Informasi. Pengenalan bidang minat ini bertujuan untuk membuka wawasan mahasiswa terhadap beragam peluang pengembangan keilmuan dan karier di dunia teknologi informasi. Kegiatan Pengenalan Teknik Informatika ITATS juga menjadi sarana untuk memperkenalkan lingkungan kampus, dosen pengajar, serta berbagai kegiatan penunjang akademik dan non-akademik. Mahasiswa didorong untuk aktif mengikuti organisasi, komunitas, dan kompetisi yang relevan dengan bidang informatika sebagai bagian dari pengembangan soft skill dan pengalaman praktis. Melalui kegiatan ini, diharapkan Mahasiswa Baru Teknik Informatika ITATS Angkatan ke-25 dapat beradaptasi dengan baik terhadap lingkungan perkuliahan, memiliki motivasi belajar yang tinggi, serta siap menghadapi tantangan akademik di era digital. Pengenalan ini menjadi fondasi awal dalam membentuk mahasiswa yang berkompeten, beretika, dan mampu bersaing di dunia industri teknologi informasi.",
+      "cover_image": "image/legacy/activities/mengenal-lebih-dekat-teknik-informatika-itats.jpg",
+      "registration_url": null,
+      "is_published": true
+    }
+  ],
+  "announcements": [
+    {
+      "slug": "debat-calon-ketua-hmif-itats-2026",
+      "title": "Debat Calon Ketua HMIF ITATS 2026",
+      "category": "Organisasi",
+      "published_at": "2026-09-27 10:00:00",
+      "is_pinned": true,
+      "attachment_path": "image/legacy/announcements/debat-calon-ketua-hmif-itats-2026.jpg",
+      "excerpt": "Kawal proses regenerasi organisasi dengan menyaksikan penyampaian visi, misi, dan program kerja Calon Ketua HMIF ITATS 2026 secara daring.",
+      "content": "DEBAT CALON KETUA HIMPUNAN MAHASISWA TEKNIK INFORMATIKA ITATS 2026\n\nMasa depan kepengurusan Himpunan Mahasiswa Teknik Informatika (HMIF) ITATS berada di tangan kita bersama! Mari kenali visi, misi, dan gagasan terobosan para calon pemimpin dalam agenda resmi Debat Cakahim HMIF ITATS 2026:\n\n- Hari / Tanggal: Minggu, 27 September 2026\n- Waktu: 19.00 - 21.00 WIB\n- Media: Online via Google Meet\n- Tautan Pertemuan: https://meet.google.com/xcq-oxsy-gmo\n\nKawal proses regenerasi organisasi kita, saksikan adu argumen program kerja terbaik, dan tentukan pilihanmu demi HMIF yang lebih progresif."
+    },
+    {
+      "slug": "mobile-legends-competition-x-himateta-itats-2026",
+      "title": "Mobile Legends Competition X HIMATETA ITATS 2026",
+      "category": "Kompetisi",
+      "published_at": "2026-07-24 09:00:00",
+      "is_pinned": false,
+      "attachment_path": "image/legacy/announcements/mobile-legends-competition-x-himateta-itats-2026.jpg",
+      "excerpt": "Turnamen esports Mobile Legends kolaborasi HMIF x HIMATETA ITATS terbuka untuk mahasiswa ITATS dan umum dengan total hadiah Rp1.200.000.",
+      "content": "MLBB COMPETITION X HIMATETA ITATS 2026\n\nSaatnya tunjukkan kemampuan dan strategi terbaik timmu di ajang MLBB Competition X HIMATETA ITATS 2026!\n\nTotal Hadiah: Rp1.200.000 + Sertifikat + Best MVP Award\n\nJadwal Kegiatan:\n- Pendaftaran: 24-29 Juli 2026\n- Technical Meeting: 30 Juli 2026 (Online)\n- Babak Penyisihan: 31 Juli 2026 (Online)\n- Grand Final: 1 Agustus 2026 (Offline di Kampus ITATS)\n\nKetentuan:\n- Biaya Pendaftaran: Rp75.000/Tim\n- Kuota: 16 Tim (Terbatas)\n- Peserta: Terbuka untuk Mahasiswa ITATS dan Umum\n- Status: Pendaftaran telah ditutup.\n\nAjak squad terbaikmu dan junjung tinggi sportivitas di ajang MLBB Competition X HIMATETA ITATS 2026!"
+    },
+    {
+      "slug": "bakti-sosial-hmif-itats-2026",
+      "title": "Bakti Sosial HMIF ITATS 2026",
+      "category": "Sosial",
+      "published_at": "2026-03-01 09:00:00",
+      "is_pinned": false,
+      "attachment_path": "image/legacy/announcements/bakti-sosial-hmif-itats-2026.jpg",
+      "excerpt": "Ajakan berbagi kebahagiaan di bulan suci Ramadhan bersama Sahabat Yatim Klampis Surabaya.",
+      "content": "Dalam keberkahan bulan suci Ramadhan, Himpunan Mahasiswa Teknik Informatika Institut Teknologi Adhi Tama Surabaya menghadirkan kegiatan Bakti Sosial sebagai wujud kepedulian dan rasa syukur bersama.\n\nMelalui kegiatan ini, kami mengajak mahasiswa dan civitas akademika untuk berbagi kebahagiaan dengan anak-anak yatim di Sahabat Yatim Klampis Surabaya.\n\nPelaksanaan Penyaluran Donasi:\n- Tanggal: 13 Maret 2026\n- Lokasi: Sahabat Yatim Klampis Surabaya, Jl. Klampis Semolo No. AB-63, Semolowaru, Kec. Sukolilo, Surabaya 60119\n\nPenyaluran donasi serta koordinasi kegiatan dikoordinasikan melalui kanal informasi resmi HMIF ITATS.\n\nSemoga setiap kebaikan yang dititipkan menjadi ladang pahala dan membawa keberkahan bagi semua pihak."
+    },
+    {
+      "slug": "informatics-coding-competition-2026",
+      "title": "Informatics Coding Competition 2026",
+      "category": "Kompetisi",
+      "published_at": "2025-12-29 09:00:00",
+      "is_pinned": false,
+      "attachment_path": "image/legacy/announcements/informatics-coding-competition-2026.jpg",
+      "excerpt": "Kompetisi akademik pemrograman C++ dan Basis Data MySQL tanpa biaya pendaftaran dengan total hadiah Rp2.000.000.",
+      "content": "INFORMATICS CODING COMPETITION 2026\n\nHalo Sobat Informatika ITATS! Siapkan kemampuan terbaik kalian untuk berkompetisi di Informatics Coding Competition 2026.\n\nCabang Lomba:\n- Basis Data (Khusus Angkatan 2024 & sudah menempuh mata kuliah Basis Data)\n- Pemrograman Terstruktur (Khusus Angkatan 2025 & sudah menempuh mata kuliah Pemrograman Terstruktur)\n\nTimeline Penting:\n- Babak Penyisihan (Online): 10 Januari 2026 (08.00 - 16.00 WIB)\n- Babak Final Basis Data (Offline): 12 Januari 2026\n- Babak Final Pemrograman Terstruktur (Offline): 13 Januari 2026\n- Lokasi Final: Lab Computing and Simulation Engineering (LCSE) ITATS\n\nKetentuan & Pendaftaran:\n- Biaya Pendaftaran: GRATIS\n- Pool Prize: Rp2.000.000 + Plakat, Sertifikat, & Uang Pembinaan\n- Ketentuan Tim: 1 tim terdiri dari 3 mahasiswa aktif ITATS (Angkatan 2024 & 2025)\n- Tautan Pendaftaran: https://informatics-event.sistemin.site/ (Batas pendaftaran: 9 Januari 2026)."
+    },
+    {
+      "slug": "pelatihan-manajemen-organisasi-hmif-itats-2025",
+      "title": "Pelatihan Manajemen Organisasi HMIF ITATS 2025",
+      "category": "Pelatihan",
+      "published_at": "2025-12-15 09:00:00",
+      "is_pinned": false,
+      "attachment_path": "image/legacy/announcements/pelatihan-manajemen-organisasi-hmif-itats-2025.jpg",
+      "excerpt": "Pembekalan wajib manajemen struktur, kepemimpinan, rapat, dan perencanaan program kerja bagi seluruh anggota HMIF ITATS.",
+      "content": "PELATIHAN MANAJEMEN ORGANISASI HMIF ITATS 2025\n\nHimpunan Mahasiswa Informatika (HMIF) ITATS menyelenggarakan Pelatihan Manajemen Organisasi sebagai upaya meningkatkan kapasitas dan kualitas seluruh anggota dalam menjalankan organisasi secara profesional, efektif, dan kolaboratif.\n\nJadwal Pelaksanaan:\n- Hari / Tanggal: Selasa, 23 Desember 2025\n- Waktu: 13.00 - 16.30 WIB\n- Tempat: Student Center Kampus ITATS\n- Pemateri: Hamdi Bahalwan, S.T., M.Ds.\n\nMateri Pelatihan:\n1. Manajemen Struktur Organisasi\n2. Kepemimpinan Organisasi\n3. Manajemen Rapat\n4. Komunikasi Organisasi\n5. Perencanaan Program Kerja\n\nKegiatan ini diperuntukkan bagi seluruh anggota Himpunan Mahasiswa Teknik Informatika (HMIF) ITATS sebagai bekal kepemimpinan dan penguatan tata kelola organisasi."
+    },
+    {
+      "slug": "penyambutan-wisudawan-teknik-informatika-ke-73",
+      "title": "Penyambutan Wisudawan Teknik Informatika ke-73",
+      "category": "Akademik",
+      "published_at": "2025-11-14 09:00:00",
+      "is_pinned": false,
+      "attachment_path": "image/legacy/announcements/penyambutan-wisudawan-teknik-informatika-ke-73.jpg",
+      "excerpt": "Perayaan dan apresiasi kelulusan bagi para wisudawan dan wisudawati Teknik Informatika ITATS ke-73.",
+      "content": "PENYAMBUTAN WISUDAWAN TEKNIK INFORMATIKA KE-73\n\nMari bersama-sama merayakan momen istimewa kelulusan para mahasiswa Teknik Informatika Institut Teknologi Adhi Tama Surabaya (ITATS). Hadirkan semangat kebersamaan dan berikan apresiasi kepada para wisudawan yang telah menyelesaikan perjalanan akademiknya.\n\nJadwal Pelaksanaan:\n- Hari / Tanggal: Sabtu, 15 November 2025\n- Waktu: 10.00 - 13.00 WIB\n- Tempat: Kampus ITATS\n\nKegiatan ini menjadi ajang memberikan ucapan selamat serta mempererat silaturahmi antara mahasiswa aktif, alumni, dan dosen sebelum para lulusan melangkah ke dunia profesional.\n\nSelamat kepada seluruh Wisudawan Teknik Informatika ke-73."
+    },
+    {
+      "slug": "open-recruitment-hmif-itats-2025",
+      "title": "Open Recruitment HMIF ITATS 2025",
+      "category": "Rekrutmen",
+      "published_at": "2025-10-17 09:00:00",
+      "is_pinned": false,
+      "attachment_path": "image/legacy/announcements/open-recruitment-hmif-itats-2025.jpg",
+      "excerpt": "Pendaftaran calon anggota baru HMIF ITATS periode 2025/2026 dibuka pada 19-23 Oktober 2025.",
+      "content": "OPEN RECRUITMENT HMIF ITATS 2025\n\nHimpunan Mahasiswa Informatika (HMIF) ITATS membuka kesempatan bagi mahasiswa Teknik Informatika yang ingin mengembangkan potensi diri, memperluas relasi, serta berkontribusi aktif dalam organisasi kemahasiswaan.\n\nJadwal Open Recruitment:\n- 19 - 23 Oktober 2025: Pendaftaran Calon Anggota\n- 24 Oktober 2025: Wawancara\n- 27 Oktober 2025: Pengumuman Hasil Seleksi\n\nPastikan mengikuti seluruh tahapan sesuai jadwal yang telah ditentukan. Bersama HMIF ITATS: Berkembang, Berkarya, dan Berkontribusi!"
+    },
+    {
+      "slug": "open-pre-order-pdh-teknik-informatika-itats-2025",
+      "title": "Open Pre Order PDH Teknik Informatika ITATS",
+      "category": "Merchandise",
+      "published_at": "2025-10-05 09:00:00",
+      "is_pinned": false,
+      "attachment_path": "image/legacy/announcements/open-pre-order-pdh-teknik-informatika-itats-2025.jpg",
+      "excerpt": "Arsip informasi pembukaan Pre-Order PDH Teknik Informatika ITATS periode Kabinet Reboot 2025.",
+      "content": "OPEN PRE ORDER (PO) PDH TEKNIK INFORMATIKA ITATS\n\nHimpunan Mahasiswa Teknik Informatika (HMIF) ITATS membuka Pre Order (PO) Pakaian Dinas Harian (PDH) resmi Teknik Informatika.\n\nInformasi Periode Arsip:\n- Harga periode arsip 2025: Rp135.000 (S - XL; tambahan Rp10.000 untuk ukuran XXL ke atas).\n- Pemesanan aktif periode terbaru tersedia melalui laman Merchandise resmi HMIF ITATS.\n\nPastikan mengisi formulir pemesanan melalui kanal resmi dan mengikuti jadwal pre-order yang berlaku."
+    },
+    {
+      "slug": "mengenal-lebih-dekat-teknik-informatika-itats",
+      "title": "Mengenal Lebih Dekat Teknik Informatika ITATS",
+      "category": "Akademik",
+      "published_at": "2025-09-29 09:00:00",
+      "is_pinned": false,
+      "attachment_path": "image/legacy/announcements/mengenal-lebih-dekat-teknik-informatika-itats.jpg",
+      "excerpt": "Sesi ngopi, ngoding, networking, dan pengenalan dunia Teknik Informatika bersama dosen Teknik Informatika ITATS di Graha ITATS.",
+      "content": "MENGENAL LEBIH DEKAT TEKNIK INFORMATIKA ITATS\n\nYuk, ikuti kegiatan Mengenal Lebih Dekat Teknik Informatika ITATS yang membahas seputar dunia perkuliahan, pengalaman belajar, serta peluang dan prospek karier di bidang informatika bersama dosen serta mahasiswa Teknik Informatika ITATS.\n\nJadwal Pelaksanaan:\n- Tanggal: 01 Oktober 2025\n- Waktu: 16.00 - 17.00 WIB\n- Tempat: Graha ITATS\n- Pembicara: Muhammad Kurniawan, S.Kom., M.Kom.\n\nJangan lewatkan kesempatan untuk menambah wawasan dan memperluas jejaring di lingkungan Teknik Informatika ITATS."
+    }
+  ]
+}
