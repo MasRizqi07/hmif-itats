@@ -54,6 +54,7 @@
                             :alt="$item->title"
                             :pinned="$item->is_pinned"
                             :href="route('pengumuman.show', $item->slug)"
+                            heading-tag="h2"
                         />
                     @endforeach
                 </div>

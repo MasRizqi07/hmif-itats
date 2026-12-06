@@ -9,10 +9,12 @@
     'pinned' => false,
     'ctaLabel' => 'Baca selengkapnya',
     'sizes' => '(max-width: 639px) 120px, 160px',
+    'headingTag' => 'h3',
 ])
 
 @php
     $hasImage = is_string($image) && $image !== '';
+    $resolvedHeadingTag = in_array($headingTag, ['h2', 'h3', 'h4'], true) ? $headingTag : 'h3';
 @endphp
 
 <article {{ $attributes->merge(['class' => 'group relative rounded-[20px] border border-border bg-surface-raised p-4 sm:p-5 shadow-card grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-6 items-start hover:border-border-input focus-within:border-accent transition-colors']) }}>
@@ -53,7 +55,7 @@
             @endif
         </div>
 
-        <h3 class="font-display text-lg sm:text-xl font-bold text-text leading-snug">
+        <{{ $resolvedHeadingTag }} class="font-display text-lg sm:text-xl font-bold text-text leading-snug">
             @if($href)
                 <a href="{{ $href }}" class="hover:text-link hover:underline focus:outline-none">
                     {{ $title }}
@@ -61,7 +63,7 @@
             @else
                 {{ $title }}
             @endif
-        </h3>
+        </{{ $resolvedHeadingTag }}>
 
         @if($excerpt)
             <p class="text-sm text-text-muted leading-relaxed line-clamp-2 max-w-[68ch]">

@@ -4,7 +4,7 @@ Portal informasi resmi, manajemen organisasi, dan sistem E-Voting terverifikasi 
 
 ## Arsitektur & Fitur Utama
 
-- **Portal Publik Dinamis:** Beranda (statistik terhitung langsung dari database), Tentang & Visi/Misi per periode, Struktur Kepengurusan (tanpa mengekspos NPM publik sesuai prinsip privasi data/UU PDP), Profil Divisi, Program Kerja, Kegiatan, Pengumuman, dan Kontak.
+- **Portal Publik Dinamis:** Beranda (statistik terhitung langsung dari database), Tentang (termasuk Visi & Misi Program Studi Teknik Informatika ITATS dan pilar `CONNECT · INNOVATE · EMPOWER`), Struktur Kepengurusan per periode dengan pemilih arsip (`2025/2026` & `2026/2027`, tanpa NPM/NIP publik), Profil Divisi, Program Kerja, Kegiatan beserta Rekap Kabinet Reboot `2025/2026`, Pengumuman ber-flyer, Merchandise berbasis konfigurasi, dan Kontak.
 - **Panel Admin CMS & RBAC:** Manajemen Periode/Kabinet, Divisi, Pengurus, Program Kerja, Kegiatan, Pengumuman, Pesan Masuk, dan Audit Log untuk pengurus inti & pengelola portal.
 - **Sistem E-Voting Pemilu Terverifikasi:**
   - Daftar Pemilih Tetap (DPT) dengan penyimpanan identifier ter-hash (HMAC-SHA256) & email wajib terverifikasi.
@@ -78,13 +78,14 @@ php artisan route:list --except-vendor
 Antarmuka publik HMIF ITATS dibangun di atas sistem token CSS tiga tingkat yang dipetakan ke Tailwind CSS v4:
 
 1. **Tiga tingkat token (`resources/css/tokens.css` & `resources/css/app.css`):**
-   - **Tingkat 1 (Palet dasar):** Skala navy band, biru aksen, emas kabinet Asakusa, serta warna status netral.
-   - **Tingkat 2 (Token semantik terang & gelap):** `--bg`, `--bg-soft`, `--surface`, `--surface-raised`, `--plate`, `--band`, `--text`, `--text-muted`, `--link`, `--primary`, `--on-primary`, serta pasangan status (`--success-*`, `--warning-*`, `--danger-*`, `--info-*`), dialihkan otomatis via `data-theme="light|dark"` atau `prefers-color-scheme: dark`.
+   - **Tingkat 1 (Palet daftar putih `DESIGN_V2`):** Skala netral monokrom (surface `#F5F5F7` terang / `#0F0F10` gelap, `#0A0B0D` pita gelap) dan aksen tunggal *Identity Pink* (`#FF1F9D` merek, `#D41783` tautan terang, `#EC50AA` tautan gelap) serta warna status netral berbasis ikon & bentuk pill.
+   - **Tingkat 2 (Token semantik terang & gelap):** `--bg`, `--bg-soft`, `--surface`, `--surface-raised`, `--plate`, `--band`, `--text`, `--text-muted`, `--link`, `--primary`, `--on-primary`, dialihkan otomatis via `data-theme="light|dark"` atau `prefers-color-scheme: dark`.
    - **Tingkat 3 (`@theme` Tailwind v4):** Pemetaan ke utilitas seperti `bg-surface`, `bg-surface-raised`, `text-text`, `text-text-muted`, `bg-band`, `text-band-text`, `bg-primary`, `text-on-primary`, `border-border`. Seluruh view publik dilarang memakai hex mentah maupun kelas warna bawaan Tailwind.
-2. **Menambah komponen Blade:** Tambahkan komponen di `resources/views/components/` memakai `@props([...])` tanpa skrip inline dan gunakan token semantik plus target sentuh minimum `min-h-11` (`44px`) pada tombol/tautan interaktif.
-3. **Mengganti aksen warna antar-periode kabinet:** Ubah nilai variabel tingkat 1/2 (`--primary`, `--primary-hover`, `--on-primary`, `--band`) di `resources/css/tokens.css` lalu jalankan `npm run build`; perubahan langsung merata ke seluruh situs tanpa menyunting view satu per satu.
-4. **Inspeksi komponen lokal (`/_styleguide`):** Jalankan server lokal (`APP_ENV=local`) lalu buka `/_styleguide` untuk memeriksa tombol, kartu, badge, formulir, dan kontras terang/gelap (rute ini mengembalikan `404` saat `APP_ENV=production`).
-5. **Validasi build & kode:** Jalankan `npm run build`, `php vendor/bin/pint --test`, dan `php artisan test` sebelum membuat commit.
+2. **Komponen Blade (`resources/views/components/`):** Termasuk kartu potret (`x-portrait-card` berfallback monogram inisial), `x-stat-card`, `x-flyer-card`, `x-announcement-row`, `x-product-card`, `x-band-section`, dan `x-tabs` tanpa skrip inline serta target sentuh minimal `min-h-11` (`44px`).
+3. **Impor Arsip Kabinet Terkurasi (`legacy:import`):** Jalankan `php artisan legacy:import` (atau `--dry-run`) pasca `OfficialDataSeeder` untuk mengisi arsip PII-free `Kabinet Reboot 2025/2026` serta Visi & Misi Program Studi dari `database/data/legacy/` secara idempoten (sekali jalan, tidak menimpa suntingan admin).
+4. **Katalog Merchandise (`config/merchandise.php`):** Daftar produk resmi (`Official PDH` & `Official Jacket`); rute `/merchandise` otomatis mengembalikan `404` bila array `items` dikosongkan.
+5. **Inspeksi komponen lokal (`/_styleguide`):** Jalankan server lokal (`APP_ENV=local`) lalu buka `/_styleguide` untuk memeriksa komponen & kontras terang/gelap (otomatis `404` pada `APP_ENV=production`).
+6. **Validasi build & kode:** Jalankan `npm run build`, `php vendor/bin/pint --test`, dan `php artisan test` sebelum membuat commit.
 
 ## Tata Kelola Pengembangan
 

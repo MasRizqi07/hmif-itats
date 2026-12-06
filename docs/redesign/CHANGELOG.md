@@ -47,3 +47,17 @@ Ringkasan perubahan dari baseline `c77925d` melalui fase **R0 -> R5** sesuai spe
 1. **`AC-2.5` (LCP beranda `<= 2.5 s`):** Di server PHP CLI lokal tanpa gzip maupun OPcache tercatat `2.6 s`; perlu diverifikasi ulang di server staging dengan gzip/Brotli dan PHP OPcache aktif.
 2. **Kunci Penggantian Konkuren E-Voting (`lockForUpdate()`):** Pengujian lokal berjalan di SQLite (yang mengabaikan klausa `SELECT ... FOR UPDATE`); sebelum pemilu langsung di produksi, jalankan uji kirim bersamaan terhadap database MySQL/MariaDB staging.
 3. **Gerbang Pemilik Sebelum Deploy:** Konfirmasi keabsahan Sertijab (`O2`), domain/hosting (`PRD D9`), data merchandise (`PRD D3`), rotasi kredensial (`O1`), serta pembaruan status proker aktif melalui panel admin.
+
+
+---
+
+## Redesain Design V2 & Kurasi Konten Legacy (`V0 -> V5`)
+
+Ringkasan pembaruan terstruktur mengikuti `PRD_V2.md` dan `DESIGN_V2.md` pada basis V1.4:
+
+1. **Pembersihan Repositori & Kurasi Awal (`V0`):** Pemindaian ketat tanpa PII/token internal (`ContentHygieneV0Test`), dokumentasi relatif tanpa URI lokal (`file://`), serta panen arsip lokal ke direktori `.gitignore` (`docs/redesign/legacy/raw/`) beserta inventaris [INVENTORY.md](legacy/INVENTORY.md).
+2. **Token Palet Monokrom + *Identity Pink* (`V1`):** Pembaharuan [tokens.css](../../resources/css/tokens.css) ke daftar putih 13 hex monokrom + pink tunggal (`#FF1F9D` / `#D41783` / `#EC50AA`), pembaruan badge/error berbasis bentuk tanpa kelas hijau/merah (`ThemeTokensV1Test`), serta regenerasi [og-hmif-itats.jpg](../../public/image/og-hmif-itats.jpg).
+3. **Pustaka 7 Komponen V2 (`V2`):** Penambahan `x-portrait-card`, `x-stat-card`, `x-flyer-card`, `x-announcement-row`, `x-product-card`, `x-band-section`, dan `x-tabs` (beserta keyboard navigation & `responsive-image.blade.php` bersama), terdokumentasi di `/_styleguide` (`ComponentsV2Test`).
+4. **Kurasi Gambar, Redaksi PII & Impor Idempoten (`V3`):** Optimasi 4 foto MUSHIM/Sertijab Asakusa (termasuk pemotongan bagian SK pada foto Sertijab), foto grup Prodi, 24 potret pengurus & 8 foto kegiatan Reboot (`public/image/legacy/`), 9 poster pengumuman bebas nomor WA/rekening pribadi, katalog `Official PDH` & `Official Jacket` pada [merchandise.php](../../config/merchandise.php), serta perintah `php artisan legacy:import` ([LegacyImportCommand.php](../../app/Console/Commands/LegacyImportCommand.php), `LegacyImportV3Test`).
+5. **Pemulihan Halaman Publik & Uji Ganda (`V4`):** Pembaruan halaman `/`, `/about` (Visi & Misi Prodi + pilar `CONNECT / INNOVATE / EMPOWER`), `/struktur`, `/divisi/{slug}`, `/proker`, `/kegiatan` (Rekap `Kabinet Reboot · 2025/2026`), `/pengumuman`, dan `/merchandise` beserta paginasi bertoken tema di [tailwind.blade.php](../../resources/views/vendor/pagination/tailwind.blade.php) (`ContentRestorationV4Test`), terverifikasi pada dua kondisi (produksi segar & pasca `legacy:import`).
+6. **QA Akhir & Pelaporan (`V5`):** Verifikasi Lighthouse Mobile pada 6 rute utama, uji keyboard & integritas gambar, dry-run cache produksi (`config:cache`, `route:cache`, `view:cache`, `event:cache`), audit PII working tree/Git HEAD, dan pembaruan dokumentasi operasional.

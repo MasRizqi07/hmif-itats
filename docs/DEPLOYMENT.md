@@ -8,7 +8,7 @@ Dokumen teknis ini disusun berdasarkan **simulasi produksi (*production-mode dry
 
 - **PHP `>= 8.2`** dengan ekstensi: `pdo_mysql` (atau `pdo_sqlite` untuk staging lokal), `mbstring`, `openssl`, `gd`, `fileinfo`, `curl`, `tokenizer`, `xml`, `ctype`.
 - **PHP OPcache aktif** pada mode produksi (kunci utama menurunkan TTFB PHP dan membantu LCP beranda mencapai `<= 2.5 s`).
-- **Kompresi HTTP (`gzip` / `Brotli`) aktif** di web server (kompresi mengurangi CSS bundel dari `~49.56 kB` menjadi `9.78 kB` gzip).
+- **Kompresi HTTP (`gzip` / `Brotli`) aktif** di web server (kompresi mengurangi CSS bundel dari `~50.59 kB` menjadi `~9.88 kB` gzip).
 - **Composer `>= 2.x`** dan **Node.js `>= 20` + NPM** (hanya diperlukan di mesin build / server deploy saat menjalankan `npm ci && npm run build`).
 - **Database:** Gunakan **database MySQL / MariaDB (InnoDB) baru yang terpisah sepenuhnya dari database portal lama** (`portal.hmif-itats.site`) agar skema dan data lama tidak bentrok dengan tabel portal baru. Jika memakai SQLite untuk staging lokal sementara, simpan berkas `.sqlite` **di luar direktori `public/`**.
 - **Izin direktori server (`chmod` Linux):** Web server/PHP-FPM wajib memiliki hak tulis ke direktori cache dan penyimpanan. Setel sebelum rilis:
@@ -49,6 +49,9 @@ npm run build
 # 3. Jalankan migrasi & bootstrap seeder resmi (aman diulang; bootstrap-sekali)
 php artisan migrate --force
 php artisan db:seed --force
+
+# 3b. Opsional — impor arsip historis PII-free Kabinet Reboot 2025/2026 & Visi Misi Prodi (aman diulang; idempoten)
+php artisan legacy:import --no-interaction
 
 # 4. Pastikan symlink storage aktif
 php artisan storage:link
@@ -104,9 +107,9 @@ Tambahkan blok `<IfModule mod_headers.c>` bersama aturan rewrite yang sudah ada 
 
 ## 5. Verifikasi Pasca-Deploy (Wajib di Staging & Produksi)
 
-1. Buka seluruh rute publik utama (`/`, `/about`, `/struktur`, `/divisi`, `/divisi/psdm`, `/proker`, `/kegiatan`, `/pengumuman`, `/kontak`, `/pemilu`, `/sitemap.xml`, `/robots.txt`) dan pastikan status `200 OK`.
+1. Buka seluruh rute publik utama (`/`, `/about`, `/struktur`, `/divisi`, `/divisi/psdm`, `/proker`, `/kegiatan`, `/pengumuman`, `/merchandise`, `/kontak`, `/pemilu`, `/sitemap.xml`, `/robots.txt`) dan pastikan status `200 OK` (juga `/struktur?periode=2025/2026` & `/proker?periode=2025/2026` setelah menjalankan `legacy:import`).
 2. Pastikan **`/_styleguide` mengembalikan `404`** (membuktikan `APP_ENV=production` aktif dan route cache mengecualikannya).
-3. Pastikan **`/merchandise` mengembalikan `404`** apabila `config/merchandise.php` masih kosong.
+3. Pastikan `/merchandise` menampilkan katalog dari `config/merchandise.php` (atau `404` bila `items` dikosongkan).
 4. Periksa header respons HTTP (`X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, dan `Content-Encoding: gzip`/`br` pada `/build/assets/*.css`).
 5. Jalankan ulang Lighthouse Mobile pada URL `/` staging/produksi untuk mengonfirmasi `AC-2.5` (`LCP <= 2.5 s`) dengan gzip/Brotli dan OPcache aktif.
 6. Sebelum membuka pemilihan nyata di `/pemilu`, uji permintaan suara paralel pada database MySQL/MariaDB staging untuk memverifikasi perilaku `lockForUpdate()` InnoDB pada [ElectionController.php](../app/Http/Controllers/ElectionController.php#L155-L200).
