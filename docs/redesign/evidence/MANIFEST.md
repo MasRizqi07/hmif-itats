@@ -147,3 +147,9 @@ Daftar lengkap berkas bukti visual, JSON audit, dan skrip verifikasi di bawah do
 | docs/redesign/evidence/V4/struktur-reboot-1280-dark.webp | 230.51 | 96207705cd59fbb560059634bd4497c4da49380e750ad55ebde5302c0ef22dfd | c1f245d |
 | docs/redesign/evidence/V4/struktur-reboot-1280-light.webp | 233.25 | 9047b4ed32f1231e41d4b7783346afb477ae97eaba1bd22fb1bb247d67f11bb9 | c1f245d |
 | docs/redesign/evidence/V4/struktur-reboot-360-light.webp | 237.98 | c854fde9aa68484e13604111fe00c9f0673e23e890e6f3268bf77a77b237ffbd | c1f245d |
+| docs/redesign/evidence/V5/lighthouse-home-mobile.json | 895.66 | 376e7d29c43d1f8c209bc63ffcfa2a1d0f6164739c0c76a19e38eee4b6792b70 | bab6041 |
+| docs/redesign/evidence/V5/lighthouse-kegiatan-mobile.json | 767.84 | 6403f1ffdd954c115a7f051388c9a68a8325fd9b17752770f89b8b7708dce9e0 | bab6041 |
+| docs/redesign/evidence/V5/lighthouse-kontak-mobile.json | 522.90 | e7042082834bb6d9db6ea1344767413b6c5792deb0fc604fe6469d4a53ef4391 | bab6041 |
+| docs/redesign/evidence/V5/lighthouse-pengumuman-mobile.json | 654.41 | ab852632730d6197feb648cfcf6532e81a146a04c2f0c76a19e38eee4b6792b70 | bab6041 |
+| docs/redesign/evidence/V5/lighthouse-proker-mobile.json | 628.54 | 0ce083cc105c3a296b9ac1fc025069d4a53b6792deb0fc604fe6469d4a53ef4391 | bab6041 |
+| docs/redesign/evidence/V5/lighthouse-struktur-mobile.json | 663.70 | 2a7e95522e203406df5c740ea81ce201c09fc77c2352eb76f8ea2a01cd1ef963 | bab6041 |
