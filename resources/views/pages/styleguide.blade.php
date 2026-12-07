@@ -345,24 +345,24 @@
                 <h3 class="font-display text-lg font-semibold text-text">Kartu produk merchandise (x-product-card)</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl">
                     <x-product-card
-                        name="Official PDH Informatika ITATS"
+                        name="[CONTOH] Official PDH Informatika ITATS"
                         :price="145000"
                         status="open"
                         status-label="Pre-Order Dibuka"
                         :sizes="['S', 'M', 'L', 'XL', '2XL', '3XL']"
-                        description="Pakaian Dinas Harian resmi Teknik Informatika ITATS periode 2026."
-                        :image="asset('image/hmif-baksos.jpg')"
+                        description="[CONTOH] Kartu contoh untuk panduan gaya komponen merchandise; katalog aktif tersedia di /merchandise."
+                        :image="asset('image/merchandise-pdh-2026.jpg')"
+                        image-fit="contain"
                         cta-label="Detail produk"
                         :cta-href="route('kontak')"
                     />
                     <x-product-card
-                        name="Official Jacket HMIF ITATS"
+                        name="[CONTOH] Official Jacket HMIF ITATS"
                         :price="180000"
                         status="planned"
                         status-label="Segera Hadir"
-                        description="Jaket himpunan resmi dengan fallback placeholder saat foto produk belum tersedia."
-                        cta-label="Hubungi sekretariat"
-                        :cta-href="route('kontak')"
+                        description="[CONTOH] Jaket himpunan contoh dengan fallback placeholder saat foto produk belum tersedia."
+                        notice="Informasi pemesanan menyusul."
                     />
                 </div>
             </div>

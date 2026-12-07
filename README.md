@@ -87,8 +87,9 @@ Antarmuka publik HMIF ITATS dibangun di atas sistem token CSS tiga tingkat yang 
 5. **Inspeksi komponen lokal (`/_styleguide`):** Jalankan server lokal (`APP_ENV=local`) lalu buka `/_styleguide` untuk memeriksa komponen & kontras terang/gelap (otomatis `404` pada `APP_ENV=production`).
 6. **Validasi build & kode:** Jalankan `npm run build`, `php vendor/bin/pint --test`, dan `php artisan test` sebelum membuat commit.
 
-## Tata Kelola Pengembangan
+## Tata Kelola Pengembangan & Dokumentasi
 
 1. Gunakan branch `feature/<nama-fitur>` atau `fix/<nama-perbaikan>` dari `main`.
 2. Jangan pernah meng-commit `.env`, kredensial database, dump data pemilih produksi, maupun berkas PDF/screenshot referensi di `docs/redesign/source/` dan `docs/redesign/reference/`.
 3. Pastikan seluruh test dan CI checks lulus melalui Pull Request sebelum merge ke `main`.
+4. Rujukan operasional utama: [Panduan Deployment](docs/DEPLOYMENT.md), [Handover Pengurus](docs/HANDOVER.md), [Checklist Go-Live](docs/redesign/GO_LIVE_CHECKLIST.md), dan [Changelog Redesain](docs/redesign/CHANGELOG.md).

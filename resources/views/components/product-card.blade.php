@@ -11,6 +11,8 @@
     'ctaLabel' => 'Detail produk',
     'ctaHref' => null,
     'external' => false,
+    'notice' => null,
+    'imageFit' => 'cover',
     'imageSizes' => '(max-width: 639px) calc(100vw - 32px), 380px',
 ])
 
@@ -18,6 +20,7 @@
     $hasImage = is_string($image) && $image !== '';
     $displayPrice = $priceFormatted ?? ($price !== null && $price !== '' ? 'Rp '.number_format((int) $price, 0, ',', '.') : null);
     $sizeList = is_array($sizes) ? array_values(array_filter($sizes)) : [];
+    $imgFitClass = $imageFit === 'contain' ? 'h-full w-full object-contain' : 'h-full w-full object-cover';
 @endphp
 
 <article {{ $attributes->merge(['class' => 'rounded-[20px] border border-border bg-surface-raised shadow-card overflow-hidden flex flex-col justify-between']) }}>
@@ -30,7 +33,7 @@
                     'width' => 720,
                     'height' => 540,
                     'sizes' => $imageSizes,
-                    'imgClass' => 'h-full w-full object-cover',
+                    'imgClass' => $imgFitClass,
                 ])
             @else
                 <div class="h-full w-full bg-band text-band-text p-6 flex flex-col justify-between">
@@ -90,6 +93,12 @@
                 <span>{{ $ctaLabel }}</span>
                 <x-icon :name="$external ? 'arrow-up-right' : 'arrow-right'" size="16" />
             </x-button>
+        </div>
+    @elseif($notice)
+        <div class="px-5 pb-5 sm:px-6 sm:pb-6 pt-1">
+            <div class="rounded-[12px] border border-border bg-bg-soft px-4 py-3 text-sm font-medium text-text-muted text-center">
+                {{ $notice }}
+            </div>
         </div>
     @endif
 </article>

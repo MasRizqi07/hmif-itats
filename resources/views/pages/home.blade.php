@@ -69,7 +69,7 @@
             rel="preload"
             as="image"
             href="{{ $lcpPreloadHref }}"
-            @if($lcpPreloadSrcset) imagesrcset="{{ $lcpPreloadSrcset }}" imagesizes="(max-width: 767px) calc(100vw - 32px), 340px" @endif
+            @if($lcpPreloadSrcset) type="image/webp" imagesrcset="{{ $lcpPreloadSrcset }}" imagesizes="(max-width: 767px) calc(100vw - 32px), 340px" @endif
             fetchpriority="high"
         >
     @endpush

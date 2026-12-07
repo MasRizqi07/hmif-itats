@@ -63,7 +63,7 @@
             height="{{ $height ?? 720 }}"
             loading="{{ $loadingAttr }}"
             @if(($fetchpriority ?? null) === 'high') fetchpriority="high" @endif
-            decoding="async"
+            decoding="{{ $decoding ?? ($loadingAttr === 'eager' ? 'sync' : 'async') }}"
             class="{{ $imgClass ?? 'h-full w-full object-cover' }}"
         >
     </picture>

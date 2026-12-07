@@ -1,7 +1,11 @@
 @extends('layouts.app')
 
 @section('title', 'Merchandise Resmi — HMIF ITATS')
-@section('meta_description', 'Katalog atribut dan merchandise resmi HMIF ITATS Kabinet Asakusa yang dikelola melalui kanal resmi organisasi.')
+@section('meta_description', 'Katalog atribut dan merchandise resmi HMIF ITATS Kabinet Asakusa beserta status pre-order, ketentuan pemesanan, dan panduan ukuran.')
+
+@php
+    $instagramUrl = trim((string) ($orgSettings['instagram_url'] ?? '')) ?: 'https://www.instagram.com/hmif_itats/';
+@endphp
 
 @section('content')
     <section class="bg-band text-band-text border-b border-border-on-band">
@@ -14,7 +18,7 @@
             </h1>
 
             <p class="text-base text-band-muted leading-relaxed max-w-[68ch]">
-                Katalog atribut dan merchandise resmi HMIF ITATS. Pemesanan dilakukan melalui formulir Pre-Order dan kanal komunikasi resmi himpunan.
+                Katalog atribut dan merchandise resmi HMIF ITATS. Pemesanan dilakukan melalui tautan resmi yang dibuka sesuai jadwal pre-order.
             </p>
         </div>
     </section>
@@ -26,28 +30,72 @@
                     @php
                         $photoPath = (string) ($item['photo'] ?? '');
                         $photoUrl = str_starts_with($photoPath, 'http') ? $photoPath : asset(ltrim($photoPath, '/'));
-                        $rawOrderUrl = (string) ($item['order_url'] ?? '');
-                        $isExternalOrder = str_starts_with($rawOrderUrl, 'http');
-                        $resolvedOrderUrl = $rawOrderUrl !== ''
-                            ? ($isExternalOrder ? $rawOrderUrl : url($rawOrderUrl))
-                            : null;
+                        $displayPrice = trim(($item['price'] ?? '').(! empty($item['price_unit']) ? ' '.$item['price_unit'] : ''));
                         $hasPeriod = ! empty($item['period']);
+                        $descriptionParts = array_filter([
+                            $item['description'] ?? null,
+                            $hasPeriod ? 'Periode Pre-Order: '.$item['period'].'.' : null,
+                            $item['mandatory_note'] ?? null,
+                        ]);
                     @endphp
                     <x-product-card
                         :name="$item['name']"
-                        :price-formatted="$item['price'] ?? null"
-                        :status="$hasPeriod ? 'open' : 'planned'"
-                        :status-label="$item['badge'] ?? ($hasPeriod ? 'Open Pre-Order' : 'Katalog Resmi')"
+                        :price-formatted="$displayPrice !== '' ? $displayPrice : null"
+                        :status="$item['status_key']"
+                        :status-label="$item['status_label']"
                         :sizes="$item['sizes'] ?? []"
-                        :description="($item['description'] ?? '').($hasPeriod ? ' Periode Pre-Order: '.$item['period'].'.' : '')"
+                        :description="implode(' ', $descriptionParts)"
                         :image="$photoPath !== '' ? $photoUrl : null"
                         :alt="$item['name']"
-                        :cta-label="$item['cta_label'] ?? 'Pesan lewat kanal resmi'"
-                        :cta-href="$resolvedOrderUrl"
-                        :external="$isExternalOrder"
+                        :cta-label="! empty($item['cta_label']) ? $item['cta_label'] : 'Pesan lewat kanal resmi'"
+                        :cta-href="$item['resolved_order_url']"
+                        :external="$item['is_external_order']"
+                        :notice="$item['resolved_notice']"
+                        image-fit="contain"
                     />
                 @endforeach
             </div>
+
+            @foreach($items as $item)
+                @if(! empty($item['size_chart']['rows']))
+                    <section aria-labelledby="size-chart-{{ $item['slug'] ?? $loop->index }}" class="rounded-[20px] border border-border bg-surface-raised p-6 sm:p-8 shadow-card space-y-4">
+                        <div class="space-y-1">
+                            <h2 id="size-chart-{{ $item['slug'] ?? $loop->index }}" class="font-display text-xl font-bold text-text">
+                                Panduan Ukuran — {{ $item['name'] }}
+                            </h2>
+                            <p class="text-sm font-medium text-link">
+                                {{ $item['size_chart']['note'] ?? 'Periksa tabel ukuran sebelum memesan.' }}
+                            </p>
+                        </div>
+
+                        <div class="overflow-x-auto rounded-[12px] border border-border bg-surface">
+                            <table class="w-full text-left text-sm border-collapse">
+                                <caption class="sr-only">
+                                    {{ $item['size_chart']['caption'] ?? ('Panduan ukuran '.$item['name']) }}
+                                </caption>
+                                <thead>
+                                    <tr class="border-b border-border bg-bg-soft text-text">
+                                        <th scope="col" class="px-4 py-3 font-semibold">Ukuran</th>
+                                        @foreach($item['size_chart']['sizes'] as $sizeCol)
+                                            <th scope="col" class="px-4 py-3 font-mono font-semibold text-center">{{ $sizeCol }}</th>
+                                        @endforeach
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-border text-text-muted">
+                                    @foreach($item['size_chart']['rows'] as $row)
+                                        <tr>
+                                            <th scope="row" class="px-4 py-3 font-medium text-text whitespace-nowrap">{{ $row['label'] }}</th>
+                                            @foreach($row['values'] as $val)
+                                                <td class="px-4 py-3 font-mono text-center">{{ $val }}</td>
+                                            @endforeach
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                @endif
+            @endforeach
 
             @php
                 $allNotes = collect($items)
@@ -56,10 +104,23 @@
             @endphp
 
             @if($allNotes->isNotEmpty())
-                <div class="rounded-[20px] border border-border bg-surface-raised p-6 sm:p-8 shadow-card space-y-4">
-                    <h2 class="font-display text-xl font-bold text-text">
-                        Ketentuan Pemesanan Merchandise
-                    </h2>
+                <section aria-labelledby="merch-notes-title" class="rounded-[20px] border border-border bg-surface-raised p-6 sm:p-8 shadow-card space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                        <h2 id="merch-notes-title" class="font-display text-xl font-bold text-text">
+                            Ketentuan Pemesanan &amp; Kanal Pertanyaan
+                        </h2>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <a href="{{ route('kontak') }}" class="min-h-11 inline-flex items-center gap-1.5 rounded-full border border-border-input bg-surface px-4 py-2 text-xs font-semibold text-text hover:bg-bg-soft transition-colors">
+                                <span>Kontak resmi</span>
+                                <x-icon name="arrow-right" size="14" />
+                            </a>
+                            <a href="{{ $instagramUrl }}" target="_blank" rel="noopener noreferrer" class="min-h-11 inline-flex items-center gap-1.5 rounded-full border border-border-input bg-surface px-4 py-2 text-xs font-semibold text-link hover:bg-bg-soft transition-colors">
+                                <span>@hmif_itats</span>
+                                <x-icon name="arrow-up-right" size="14" />
+                            </a>
+                        </div>
+                    </div>
+
                     <div class="grid md:grid-cols-2 gap-6 text-sm text-text-muted">
                         @foreach($allNotes as $itemWithNotes)
                             <div class="space-y-2">
@@ -74,7 +135,7 @@
                             </div>
                         @endforeach
                     </div>
-                </div>
+                </section>
             @endif
 
             @if(config('merchandise.custom_whatsapp_url'))

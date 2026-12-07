@@ -61,3 +61,17 @@ Ringkasan pembaruan terstruktur mengikuti `PRD_V2.md` dan `DESIGN_V2.md` pada ba
 4. **Kurasi Gambar, Redaksi PII & Impor Idempoten (`V3`):** Optimasi 4 foto MUSHIM/Sertijab Asakusa (termasuk pemotongan bagian SK pada foto Sertijab), foto grup Prodi, 24 potret pengurus & 8 foto kegiatan Reboot (`public/image/legacy/`), 9 poster pengumuman bebas nomor WA/rekening pribadi, katalog `Official PDH` & `Official Jacket` pada [merchandise.php](../../config/merchandise.php), serta perintah `php artisan legacy:import` ([LegacyImportCommand.php](../../app/Console/Commands/LegacyImportCommand.php), `LegacyImportV3Test`).
 5. **Pemulihan Halaman Publik & Uji Ganda (`V4`):** Pembaruan halaman `/`, `/about` (Visi & Misi Prodi + pilar `CONNECT / INNOVATE / EMPOWER`), `/struktur`, `/divisi/{slug}`, `/proker`, `/kegiatan` (Rekap `Kabinet Reboot · 2025/2026`), `/pengumuman`, dan `/merchandise` beserta paginasi bertoken tema di [tailwind.blade.php](../../resources/views/vendor/pagination/tailwind.blade.php) (`ContentRestorationV4Test`), terverifikasi pada dua kondisi (produksi segar & pasca `legacy:import`).
 6. **QA Akhir & Pelaporan (`V5`):** Verifikasi Lighthouse Mobile pada 6 rute utama, uji keyboard & integritas gambar, dry-run cache produksi (`config:cache`, `route:cache`, `view:cache`, `event:cache`), audit PII working tree/Git HEAD, dan pembaruan dokumentasi operasional.
+
+---
+
+## Penyesuaian Pasca-Review & Penutupan (`V6`)
+
+Mengikuti temuan audit V0–V5 pada [PRD_V2_ADDENDUM.md](PRD_V2_ADDENDUM.md):
+
+1. **Performa LCP Beranda Pasca `legacy:import` (`AC-P1`):** Menyatukan `window-card` untuk memakai partial [responsive-image.blade.php](../../resources/views/partials/responsive-image.blade.php) berdukungan subdirektori, menambahkan varian `-720w.webp` ke seluruh foto `legacy/activities/*`, dan menyertakan `type="image/webp"` pada `<link rel="preload">` elemen hero LCP sehingga LCP turun dari `3.3 s` menjadi `2.3 s` (skor Performance naik dari `92` menjadi `98`).
+2. **Merchandise Berjangka & Panduan Ukuran (`AC-M1..M6`):** Penjadwalan otomatis jendela pre-order PDH (`2026-11-30` s.d. `2026-12-14` `Asia/Jakarta`), label harga `Rp 145.000 / pcs`, keterangan wajib angkatan 2026, tabel ukuran `S–3XL`, penonaktifan CTA `Official Jacket` dengan keterangan `"Informasi pemesanan menyusul."`, serta label `[CONTOH]` dan poster resmi pada `/_styleguide`.
+3. **Tata Kelola Identitas, Sertijab, & Kebersihan Dokumen (`AC-I1`, `AC-X1`, `AC-X2`, `AC-G1`, `AC-G2`):** Menghapus opsi ganti warna kabinet di [HANDOVER.md](../HANDOVER.md) menjadi aturan permanen Hitam-Pink-Putih, memperjelas status bukti Sertijab `O2` dan risiko riwayat `3beecad`, menambahkan uji otomatis seluruh tautan relatif Markdown pada [ContentHygieneV0Test.php](../../tests/Feature/ContentHygieneV0Test.php), membekukan bukti `V6` ([MANIFEST.md](evidence/MANIFEST.md)), dan menghasilkan lembar tinjauan privasi gambar resolusi tinggi di area `.gitignore`.
+
+## Daftar Tunggu (Di Luar Cakupan)
+
+- Menu admin mobile di 360 px menumpuk di atas konten — di luar cakupan redesain publik dan dijadwalkan pada peningkatan panel admin terpisah.

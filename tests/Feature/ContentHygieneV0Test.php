@@ -81,4 +81,69 @@ class ContentHygieneV0Test extends TestCase
             $this->assertStringNotContainsString('file:///', $content, "{$doc} still contains a file:/// URI.");
         }
     }
+
+    public function test_all_tracked_markdown_relative_links_resolve_to_existing_files(): void
+    {
+        $docs = [];
+        $readme = base_path('README.md');
+        if (is_file($readme)) {
+            $docs[] = $readme;
+        }
+
+        $ignoredSegments = [
+            DIRECTORY_SEPARATOR.'source'.DIRECTORY_SEPARATOR,
+            DIRECTORY_SEPARATOR.'reference'.DIRECTORY_SEPARATOR,
+            DIRECTORY_SEPARATOR.'raw'.DIRECTORY_SEPARATOR,
+            DIRECTORY_SEPARATOR.'review-sheets'.DIRECTORY_SEPARATOR,
+        ];
+
+        $iterator = new \RecursiveIteratorIterator(
+            new \RecursiveDirectoryIterator(base_path('docs'), \FilesystemIterator::SKIP_DOTS)
+        );
+
+        foreach ($iterator as $file) {
+            if (! $file->isFile() || strtolower($file->getExtension()) !== 'md') {
+                continue;
+            }
+            $pathname = $file->getPathname();
+            $skip = false;
+            foreach ($ignoredSegments as $seg) {
+                if (str_contains($pathname, $seg)) {
+                    $skip = true;
+                    break;
+                }
+            }
+            if (! $skip) {
+                $docs[] = $pathname;
+            }
+        }
+
+        $this->assertNotEmpty($docs);
+
+        $broken = [];
+        foreach ($docs as $doc) {
+            $raw = (string) file_get_contents($doc);
+            $stripped = (string) preg_replace('/```.*?```/s', '', $raw);
+            $stripped = (string) preg_replace('/`[^`]*`/', '', $stripped);
+
+            if (preg_match_all('/\[[^\]]+\]\(([^)]+)\)/', $stripped, $matches)) {
+                foreach ($matches[1] as $target) {
+                    $target = trim($target);
+                    if ($target === '' || preg_match('/^(https?:|mailto:|tel:|javascript:|#|<)/i', $target)) {
+                        continue;
+                    }
+                    $relPath = explode('#', $target, 2)[0];
+                    if ($relPath === '') {
+                        continue;
+                    }
+                    $resolved = dirname($doc).DIRECTORY_SEPARATOR.$relPath;
+                    if (! file_exists($resolved)) {
+                        $broken[] = "{$doc} -> {$target}";
+                    }
+                }
+            }
+        }
+
+        $this->assertSame([], $broken, 'Broken relative Markdown links found: '.implode(', ', $broken));
+    }
 }
