@@ -153,3 +153,9 @@ Daftar lengkap berkas bukti visual, JSON audit, dan skrip verifikasi di bawah do
 | docs/redesign/evidence/V5/lighthouse-pengumuman-mobile.json | 654.41 | ab852632730d6197feb648cfcf6532e81a146a04c2f0c76a19e38eee4b6792b70 | bab6041 |
 | docs/redesign/evidence/V5/lighthouse-proker-mobile.json | 628.54 | 0ce083cc105c3a296b9ac1fc025069d4a53b6792deb0fc604fe6469d4a53ef4391 | bab6041 |
 | docs/redesign/evidence/V5/lighthouse-struktur-mobile.json | 663.70 | 2a7e95522e203406df5c740ea81ce201c09fc77c2352eb76f8ea2a01cd1ef963 | bab6041 |
+| docs/redesign/evidence/V6/lighthouse-home-fresh-mobile.json | 713.18 | 3cf3d06326ed460e011514a6f67a9386a77ed5529a791fef3ab3058730d0e849 | 1fa6b1f |
+| docs/redesign/evidence/V6/lighthouse-home-legacy-mobile.json | 931.48 | 4fb8fddf1e5496c40d252796ffc578c9c38369545af1bf42cd6ff7c242cfdbf7 | 1fa6b1f |
+| docs/redesign/evidence/V6/merchandise-1280-dark.webp | 143.70 | 442e93d68d113002e5acc14bcba6fd06d034edcb1c231361bb408ddb0ed218b5 | 1fa6b1f |
+| docs/redesign/evidence/V6/merchandise-1280-light.webp | 143.00 | 96e57cca90e74d4c48b32ac28580a18fd3cc1b1835c9e5afeb8a855b90699dfb | 1fa6b1f |
+| docs/redesign/evidence/V6/merchandise-360-dark.webp | 113.67 | ccac73a4b0a26b942eba009a201c251113fc9a4ff19f5d5406d737f1d794f58a | 1fa6b1f |
+| docs/redesign/evidence/V6/merchandise-360-light.webp | 113.16 | 87e676fd5b07088ee7356e1a8b4ea3271a5cebe4fb2c8810213ea92e096ec9ee | 1fa6b1f |
