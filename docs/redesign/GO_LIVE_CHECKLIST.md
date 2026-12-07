@@ -3,9 +3,9 @@
 > 6 Desember 2026. Satu daftar, urut, dengan pemilik dan cara bukti. Kerjakan dari atas; jangan melompat. Penjelasan ada di `DEPLOY_RUNBOOK.md` dan `ROADMAP_REKOMENDASI.md`.
 
 ## Tahap 0 — Sebelum push apa pun (Kahim, 30 menit)
-- [ ] Baca lembar kontak gambar di `docs/redesign/legacy/review-sheets/`: tidak ada nomor telepon, QR, rekening, atau NPM yang terbaca. Tulis "gambar disetujui" ke agen.
+- [x] Baca lembar kontak gambar di `docs/redesign/legacy/review-sheets/`: tidak ada nomor telepon, QR, rekening, atau NPM yang terbaca. Tulis "gambar disetujui" ke agen. *(Disetujui Kahim: `"gambar disetujui"`, 7 Desember 2026.)*
 - [ ] Jalankan 5 menit uji manual (ROADMAP bagian 7) di `php artisan serve`, kedua tema, 360 px.
-- [ ] `git log --all --oneline -- docs/redesign/source docs/redesign/reference docs/redesign/legacy/raw docs/redesign/legacy/intake` kosong.
+- [x] `git log --all --oneline -- docs/redesign/source docs/redesign/reference docs/redesign/legacy/raw docs/redesign/legacy/intake` kosong. *(Terverifikasi kosong pada 7 Desember 2026.)*
 
 ## Tahap 1 — Kendali (Kahim + Divisi 6)
 - [ ] Buat GitHub Organization HMIF; **repo baru dengan riwayat bersih** (menghilangkan sandi lama dan berkas ber-NPM dari jejak). Repo lama dijadikan privat/arsip. Minimal 2 admin, 2FA wajib.
@@ -27,7 +27,7 @@
 - [ ] Unggah foto potret pengurus Kabinet Asakusa; yang belum ada tetap monogram.
 - [ ] Terbitkan 3 sampai 5 kegiatan/pengumuman Asakusa (MUSHIM dan Sertijab, Open Recruitment 2026, PO PDH).
 - [ ] Merchandise: pastikan status PO (ditutup 14 Desember 2026) dan tautan Google Form benar.
-- [ ] Konfirmasi tertulis Sertijab sah (bukti SK 29 Oktober 2026 sudah ada).
+- [x] Konfirmasi tertulis Sertijab sah (bukti SK 29 Oktober 2026 sudah ada). *(Dikonfirmasi Kahim: `"ya, sah"`, 7 Desember 2026.)*
 - [ ] Nomor WhatsApp resmi organisasi (opsional) dan URL LinkedIn/YouTube (opsional).
 
 ## Tahap 4 — Tayang

@@ -53,7 +53,7 @@ Setiap kali kepengurusan HMIF ITATS berganti periode:
 
 Butir di bawah masih menjadi prasyarat operasional pemilik sebelum situs dipublikasikan ke domain live (lihat rincian bertahap pada [GO_LIVE_CHECKLIST.md](redesign/GO_LIVE_CHECKLIST.md) dan prosedur teknis di [DEPLOYMENT.md](DEPLOYMENT.md)):
 
-- [ ] **Gerbang O2 (Sertijab):** Bukti ada (`SK Nomor 05/MUSHIM/HMIF-ITATS/X/2026`, tanggal `29 Oktober 2026`); konfirmasi tertulis eksplisit Kahim atas keabsahan Sertijab tetap diperlukan sebelum deploy publik agar roster 34 pengurus dan 5 pembina dapat ditayangkan.
+- [x] **Gerbang O2 (Sertijab):** Bukti ada (`SK Nomor 05/MUSHIM/HMIF-ITATS/X/2026`, tanggal `29 Oktober 2026`); **konfirmasi tertulis eksplisit Kahim telah diterima (`"ya, sah"`, 7 Desember 2026)** sehingga roster 34 pengurus dan 5 pembina Kabinet Asakusa sah ditayangkan saat deploy.
 - [ ] **Gerbang D9 (Domain & Hosting):** Menetapkan URL domain produksi dan target server/hosting dengan PHP `>= 8.2`, OPcache, gzip/Brotli, serta sertifikat HTTPS aktif.
 - [ ] **Gerbang O1 (Rotasi Preventif):** Memastikan portal admin live tidak memakai akun/sandi baseline lama.
 - [x] **Arsip Kabinet Reboot `2025/2026` & Visi Misi Prodi:** Paket JSON bebas PII dan aset teroptimasi siap diimpor sekali jalan lewat `php artisan legacy:import`.

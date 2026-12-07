@@ -164,7 +164,7 @@ size-garbage: 0 bytes
 
 ## OPEN_GATES & RISKS
 
-1. **Human Image Privacy Approval (`AC-G1` — BLOCKING `git push`):** Kahim must inspect the 5 contact sheets in `docs/redesign/legacy/review-sheets/` and explicitly reply **`"gambar disetujui"`** before any `git push` is executed.
-2. **Sertijab Validity Written Confirmation (`O2` — BLOCKING Public Deploy):** Documented proof exists (`SK Nomor 05/MUSHIM/HMIF-ITATS/X/2026`, `29 Oktober 2026`); explicit written Kahim confirmation (`"ya, sah"`) is still required before deploying Kabinet Asakusa rosters live.
+1. **Human Image Privacy Approval (`AC-G1` — APPROVED):** Kahim approved the 5 contact sheets in `docs/redesign/legacy/review-sheets/` with explicit confirmation `"gambar disetujui"` (`2026-12-07`), clearing `git push` to `origin/main` while keeping `review-sheets/` git-ignored.
+2. **Sertijab Validity Written Confirmation (`O2` — APPROVED):** Documented proof exists (`SK Nomor 05/MUSHIM/HMIF-ITATS/X/2026`, `29 Oktober 2026`) and Kahim confirmed `"ya, sah"` (`2026-12-07`), recorded in [HANDOVER.md](../../HANDOVER.md) and [GO_LIVE_CHECKLIST.md](../GO_LIVE_CHECKLIST.md).
 3. **Production Server Prerequisites (`O1`, `D9`, `GO_LIVE_CHECKLIST.md`):** Configure rotated `ADMIN_SEED_EMAIL`/`ADMIN_SEED_PASSWORD`, enable PHP `OPcache` + HTTP `gzip`/`Brotli` (and re-run Lighthouse `/` against live staging per `AC-2.5`), test `lockForUpdate()` under staging MySQL/MariaDB before any live election, and set official work program statuses via `/admin`.
 4. **Out-of-Scope Admin Mobile Menu Stacking:** Tracked in [CHANGELOG.md](../CHANGELOG.md) under `Daftar Tunggu (Di Luar Cakupan)` and left untouched per scope boundaries.
