@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'HMIF ITATS — Himpunan Mahasiswa Teknik Informatika')
+@section('title', 'HMIF ITATS | Himpunan Mahasiswa Teknik Informatika')
 @section('meta_description', 'Portal resmi HMIF Institut Teknologi Adhi Tama Surabaya: informasi program kerja, divisi, kegiatan, dan pengumuman resmi.')
 
 @push('structured_data')
@@ -264,6 +264,9 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     @foreach($featuredPrograms as $program)
+                        @php
+                            $programMeta = $program->officialMetadata();
+                        @endphp
                         <article class="rounded-[20px] border border-border bg-surface-raised p-6 shadow-card flex flex-col justify-between gap-4">
                             <div class="space-y-3">
                                 <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -282,6 +285,12 @@
                                 @if($program->description)
                                     <p class="text-sm text-text-muted leading-relaxed line-clamp-3">
                                         {{ $program->description }}
+                                    </p>
+                                @endif
+
+                                @if(! empty($programMeta['schedule']) || ! empty($programMeta['scope']))
+                                    <p class="font-mono text-xs text-text-muted pt-1">
+                                        {{ collect([$programMeta['schedule'] ?? null, ! empty($programMeta['scope']) ? 'Lingkup '.$programMeta['scope'] : null])->filter()->implode(' · ') }}
                                     </p>
                                 @endif
                             </div>
@@ -357,11 +366,18 @@
 
             <div class="border-t border-border">
                 @forelse($divisions as $division)
+                    @php
+                        $divisionCounts = collect([
+                            ($division->members_count ?? 0) > 0 ? $division->members_count.' pengurus' : null,
+                            ($division->work_programs_count ?? 0) > 0 ? $division->work_programs_count.' program kerja' : null,
+                        ])->filter()->implode(' · ');
+                    @endphp
                     <x-division-item
                         :name="$division->name"
+                        :tagline="$divisionTaglines[$division->slug] ?? null"
                         :description="$division->short_description"
                         :href="route('divisi.show', $division->slug)"
-                        :count="$division->work_programs_count > 0 ? $division->work_programs_count.' program kerja' : null"
+                        :count="$divisionCounts !== '' ? $divisionCounts : null"
                     />
                 @empty
                     <x-empty-state

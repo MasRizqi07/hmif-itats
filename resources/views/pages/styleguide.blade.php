@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Styleguide Desain Sistem — HMIF ITATS')
+@section('title', 'Styleguide Desain Sistem | HMIF ITATS')
 @section('meta_description', 'Galeri token warna, tipografi, dan komponen UI HMIF ITATS untuk verifikasi tema terang dan gelap.')
 
 @section('content')
@@ -377,10 +377,10 @@
                         ['label' => 'Kabinet Reboot 2025/2026', 'badge' => 'Arsip', 'panelId' => 'sg-tab-arsip', 'active' => false],
                     ]"
                 />
-                <div id="sg-tab-aktif" role="tabpanel" class="rounded-[16px] border border-border bg-surface-raised p-5 text-sm text-text">
+                <div id="sg-tab-aktif" role="tabpanel" aria-labelledby="tab-sg-tab-aktif" class="rounded-[16px] border border-border bg-surface-raised p-5 text-sm text-text">
                     Panel tab aktif: menampilkan ringkasan Kabinet Asakusa 2026/2027 dengan navigasi keyboard panah kiri/kanan.
                 </div>
-                <div id="sg-tab-arsip" role="tabpanel" class="hidden rounded-[16px] border border-border bg-surface-raised p-5 text-sm text-text-muted">
+                <div id="sg-tab-arsip" role="tabpanel" aria-labelledby="tab-sg-tab-arsip" class="hidden rounded-[16px] border border-border bg-surface-raised p-5 text-sm text-text-muted">
                     Panel tab arsip: menampilkan data historis Kabinet Reboot 2025/2026 secara terpisah.
                 </div>
             </div>

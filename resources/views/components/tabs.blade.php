@@ -28,6 +28,7 @@
             $isActive = (bool) ($item['active'] ?? false);
             $href = $item['href'] ?? null;
             $panelId = $item['panelId'] ?? null;
+            $tabId = $item['id'] ?? ($panelId ? 'tab-'.$panelId : null);
             $badge = $item['badge'] ?? null;
             $tabClasses = $isActive ? $activeTabClasses : $inactiveTabClasses;
         @endphp
@@ -36,6 +37,7 @@
             <a
                 role="tab"
                 aria-selected="{{ $isActive ? 'true' : 'false' }}"
+                @if($isActive) aria-current="page" @endif
                 href="{{ $href }}"
                 class="min-h-11 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm border transition-colors whitespace-nowrap {{ $tabClasses }}"
             >
@@ -48,6 +50,7 @@
             <button
                 type="button"
                 role="tab"
+                @if($tabId) id="{{ $tabId }}" @endif
                 data-tab-trigger
                 aria-selected="{{ $isActive ? 'true' : 'false' }}"
                 tabindex="{{ $isActive ? '0' : '-1' }}"

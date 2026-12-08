@@ -58,7 +58,7 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="font-display text-lg font-bold text-ink-950">{{ $period->name }}</span>
-                            <span class="text-sm text-ink-600">&mdash; {{ $period->cabinet_name }}</span>
+                            <span class="text-sm text-ink-600">&middot; {{ $period->cabinet_name }}</span>
                             @if($period->is_active)
                                 <span class="rounded-full border border-band bg-band px-2.5 py-0.5 font-mono text-xs font-semibold text-band-text">AKTIF</span>
                             @endif

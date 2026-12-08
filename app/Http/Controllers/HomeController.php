@@ -46,8 +46,12 @@ class HomeController extends Controller
         }
 
         $divisions = $period
-            ? $period->divisions()->withCount('workPrograms')->get()
+            ? $period->divisions()->withCount(['members', 'workPrograms'])->get()
             : collect();
+
+        $rawTaglines = OrganizationSetting::getValue('division_taglines', '{}');
+        $decodedTaglines = json_decode((string) $rawTaglines, true);
+        $divisionTaglines = is_array($decodedTaglines) ? $decodedTaglines : [];
 
         $latestActivities = Activity::query()
             ->published()
@@ -127,6 +131,7 @@ class HomeController extends Controller
             'stats',
             'statItems',
             'divisions',
+            'divisionTaglines',
             'heroCards',
             'latestActivities',
             'featuredPrograms',
@@ -345,7 +350,12 @@ class HomeController extends Controller
         $coreMembers = $period
             ? $period->boardMembers()->where('is_core', true)->orderBy('sort_order')->get()
             : collect();
-        $allPeriods = Period::query()->orderByDesc('is_active')->orderByDesc('name')->get();
+        $allPeriods = Period::query()
+            ->withCount(['divisions', 'boardMembers', 'workPrograms', 'activities'])
+            ->orderByDesc('is_active')
+            ->orderByDesc('name')
+            ->get();
+        $archivePeriods = $allPeriods->where('is_active', false)->values();
 
         $prodiDefaults = [];
         $prodiPath = database_path('data/legacy/prodi-about.json');
@@ -370,13 +380,46 @@ class HomeController extends Controller
             ? $configuredGroupImage
             : (is_file(public_path('image/asakusa-mushim-bersama.jpg')) ? 'image/asakusa-mushim-bersama.jpg' : 'image/hmif-webinar.jpg');
 
+        $asakusaGallery = array_values(array_filter([
+            [
+                'path' => 'image/asakusa-sertijab.jpg',
+                'filename' => 'asakusa-sertijab.jpg',
+                'date' => '29 Okt 2026',
+                'title' => 'Serah Terima Jabatan Kabinet Asakusa',
+                'summary' => 'Penyerahan mandat kepengurusan kepada Kabinet Asakusa 2026/2027 berdasarkan SK Nomor 05/MUSHIM/HMIF-ITATS/X/2026.',
+            ],
+            [
+                'path' => 'image/asakusa-mushim-bersama.jpg',
+                'filename' => 'asakusa-mushim-bersama.jpg',
+                'date' => 'Okt 2026',
+                'title' => 'Kebersamaan Forum MUSHIM & Sertijab',
+                'summary' => 'Dokumentasi bersama fungsionaris lintas periode usai penetapan kepengurusan baru HMIF ITATS.',
+            ],
+            [
+                'path' => 'image/asakusa-mushim-sidang.jpg',
+                'filename' => 'asakusa-mushim-sidang.jpg',
+                'date' => 'Okt 2026',
+                'title' => 'Sidang Pleno Musyawarah Himpunan',
+                'summary' => 'Pembahasan tata tertib persidangan, AD/ART, GBHO, dan laporan pertanggungjawaban organisasi.',
+            ],
+            [
+                'path' => 'image/asakusa-mushim-forum.jpg',
+                'filename' => 'asakusa-mushim-forum.jpg',
+                'date' => 'Okt 2026',
+                'title' => 'Forum Musyawarah Mahasiswa Informatika',
+                'summary' => 'Partisipasi pengurus dan delegasi mahasiswa Teknik Informatika dalam forum permusyawaratan himpunan.',
+            ],
+        ], fn (array $item): bool => is_file(public_path($item['path']))));
+
         return view('pages.about', compact(
             'period',
             'coreMembers',
             'allPeriods',
+            'archivePeriods',
             'prodiVision',
             'prodiMission',
-            'aboutGroupImage'
+            'aboutGroupImage',
+            'asakusaGallery'
         ));
     }
 
@@ -412,8 +455,13 @@ class HomeController extends Controller
 
             $divisions = $selectedPeriod->divisions()
                 ->with(['members' => fn ($q) => $q->orderBy('sort_order')])
+                ->withCount('workPrograms')
                 ->get();
         }
+
+        $rawTaglines = OrganizationSetting::getValue('division_taglines', '{}');
+        $decodedTaglines = json_decode((string) $rawTaglines, true);
+        $divisionTaglines = is_array($decodedTaglines) ? $decodedTaglines : [];
 
         return view('pages.struktur', compact(
             'allPeriods',
@@ -421,7 +469,8 @@ class HomeController extends Controller
             'selectedPeriod',
             'advisors',
             'coreMembers',
-            'divisions'
+            'divisions',
+            'divisionTaglines'
         ));
     }
 }

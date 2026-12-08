@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Masuk Portal Pengurus — HMIF ITATS')
+@section('title', 'Masuk Portal Pengurus | HMIF ITATS')
 @section('meta_description', 'Halaman autentikasi pengurus resmi HMIF ITATS.')
 
 @section('content')

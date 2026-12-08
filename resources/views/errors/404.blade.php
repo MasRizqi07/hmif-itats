@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Halaman Tidak Ditemukan (404) — HMIF ITATS')
+@section('title', 'Halaman Tidak Ditemukan (404) | HMIF ITATS')
 @section('meta_description', 'Halaman yang Anda buka tidak ditemukan di portal resmi HMIF ITATS.')
 
 @section('content')

@@ -78,6 +78,9 @@
                     <li><a href="{{ route('proker.index') }}" class="min-h-11 min-w-11 inline-flex items-center text-band-muted hover:text-band-text hover:underline">Program kerja</a></li>
                     <li><a href="{{ route('kegiatan.index') }}" class="min-h-11 min-w-11 inline-flex items-center text-band-muted hover:text-band-text hover:underline">Kegiatan</a></li>
                     <li><a href="{{ route('pengumuman.index') }}" class="min-h-11 min-w-11 inline-flex items-center text-band-muted hover:text-band-text hover:underline">Pengumuman</a></li>
+                    @if(! empty(config('merchandise.items', [])) && \Illuminate\Support\Facades\Route::has('merchandise'))
+                        <li><a href="{{ route('merchandise') }}" class="min-h-11 min-w-11 inline-flex items-center text-band-muted hover:text-band-text hover:underline">Merchandise</a></li>
+                    @endif
                     <li>
                         <a href="{{ route('pemilu.index') }}" class="min-h-11 min-w-11 inline-flex items-center text-band-muted hover:text-band-text hover:underline">
                             {{ $openElection ? 'Pemilu (berlangsung)' : 'Pemilu dan arsip' }}
@@ -131,7 +134,7 @@
 
         <div class="mt-12 pt-6 border-t border-border-on-band flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-band-muted">
             <p>
-                &copy; {{ date('Y') }} <strong class="text-band-text">HMIF ITATS</strong> — Institut Teknologi Adhi Tama Surabaya.
+                &copy; {{ date('Y') }} <strong class="text-band-text">HMIF ITATS</strong> &middot; Institut Teknologi Adhi Tama Surabaya.
             </p>
             <div class="flex flex-wrap items-center gap-4">
                 <a href="{{ route('kontak') }}" class="min-h-11 inline-flex items-center hover:text-band-text hover:underline">Kontak HMIF</a>

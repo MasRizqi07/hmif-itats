@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', \Illuminate\Support\Str::limit($announcement->title, 43).' — HMIF ITATS')
+@section('title', \Illuminate\Support\Str::limit($announcement->title, 43).' | HMIF ITATS')
 @section('meta_description', \Illuminate\Support\Str::limit((string) $announcement->excerpt, 158))
 @section('og_type', 'article')
 @if($announcement->attachment_url)
@@ -24,6 +24,11 @@
                 <span class="rounded-full border border-accent bg-surface px-3 py-1 font-medium text-text">
                     {{ $announcement->category }}
                 </span>
+                @if($announcement->period)
+                    <span class="rounded-full border border-border bg-bg-soft px-3 py-1 font-mono text-text-muted">
+                        {{ $announcement->period->cabinet_name }} &middot; {{ $announcement->period->name }}
+                    </span>
+                @endif
                 @if($announcement->is_pinned)
                     <x-status-badge status="completed" label="Disematkan" />
                 @endif

@@ -25,7 +25,10 @@ class WorkProgramController extends Controller
         $selectedStatus = $request->query('status');
 
         $programsQuery = WorkProgram::query()
-            ->with('division')
+            ->with([
+                'division',
+                'activities' => fn ($q) => $q->published()->latest('event_date'),
+            ])
             ->when($period, fn ($q) => $q->where('period_id', $period->id))
             ->when($selectedDivision, function ($q) use ($selectedDivision) {
                 $q->whereHas('division', fn ($dq) => $dq->where('slug', $selectedDivision));

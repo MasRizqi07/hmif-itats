@@ -1,34 +1,31 @@
-/* DESIGN_V2.md section 2 — 3-tier design token architecture (black, pink, white) */
+/* 3-tier token system per DESIGN_V2.md section 2 (black, pink, white). */
 
-/* Tier 1 — Primitives (whitelist only; never referenced directly by components or views) */
+/* Tier 1 primitives: whitelist only; never reference directly in views or components. */
 :root {
-    /* Typography families */
     --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
     --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
     --font-editorial: 'Fraunces Variable', Georgia, serif;
     --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, monospace;
 
-    /* Black and neutrals */
     --p-ink-950: #0F0F10;
     --p-ink-900: #1C1C1C;
     --p-ink-800: #262628;
     --p-ink-700: #333336;
 
-    /* White and neutral grays */
     --p-white: #FFFFFF;
     --p-gray-50: #F6F6F7;
     --p-gray-100: #ECECEE;
     --p-gray-300: #B4B4BA;
     --p-gray-600: #5A5A60;
 
-    /* Identity pink (hue 325.5 deg across contrast-safe lightness stops) */
+    /* Identity pink stops share hue 325.5 deg across WCAG-verified lightness steps. */
     --p-pink-400: #EC50AA;
     --p-pink-500: #E82C98;
     --p-pink-600: #D41783;
     --p-pink-700: #B5126C;
 }
 
-/* Tier 2 — Semantic tokens (light default, dark intentionally designed) */
+/* Tier 2 semantic tokens for light and dark surfaces. */
 :root,
 [data-theme='light'] {
     color-scheme: light;
@@ -86,7 +83,7 @@
     --plate-muted: var(--p-gray-600);
 }
 
-/* Tier 3 — Component tokens */
+/* Tier 3 component tokens. */
 :root {
     --nav-bg: var(--surface);
     --nav-border: var(--border);
@@ -98,7 +95,7 @@
     --ticker-bg: var(--band);
     --ticker-fg: var(--on-band);
 
-    /* Legacy aliases for admin panel — delete when admin is restyled */
+    /* Legacy aliases for admin panel: delete when admin is restyled */
     --color-ink-950: var(--text);
     --color-ink-900: var(--text);
     --color-ink-700: var(--text-muted);

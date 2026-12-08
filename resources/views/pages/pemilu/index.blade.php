@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Pemilu Raya & E-Voting — HMIF ITATS')
+@section('title', 'Pemilu Raya & E-Voting | HMIF ITATS')
 @section('meta_description', 'Sistem E-Voting terverifikasi token sekali pakai dan arsip resmi hasil Pemilu Raya HMIF ITATS.')
 
 @section('content')
@@ -44,7 +44,7 @@
                             @endif
 
                             <p class="font-mono text-xs text-link pt-1">
-                                Jadwal: {{ $election->starts_at->timezone('Asia/Jakarta')->translatedFormat('d M Y, H:i') }} &mdash;
+                                Jadwal: {{ $election->starts_at->timezone('Asia/Jakarta')->translatedFormat('d M Y, H:i') }} s.d.
                                 {{ $election->ends_at->timezone('Asia/Jakarta')->translatedFormat('d M Y, H:i') }} WIB
                             </p>
                         </div>
@@ -144,7 +144,7 @@
                             @endif
                         </div>
 
-                        <div class="font-mono text-xs text-text-muted space-y-1 sm:text-right shrink-0">
+                        <div class="font-mono text-xs text-text-muted space-y-1 sm:text-right shrink-0 tabular-nums">
                             <div>Total suara masuk: <strong class="text-text">{{ $totalVotes }}</strong></div>
                             <div>Total DPT: <strong class="text-text">{{ $totalEligible }}</strong></div>
                         </div>
@@ -161,7 +161,7 @@
                                         <span class="font-mono text-xs font-semibold text-link">
                                             PASLON 0{{ $row['candidate']->candidate_number }}
                                         </span>
-                                        <span class="font-mono text-sm font-bold text-text">
+                                        <span class="font-mono text-sm font-bold text-text tabular-nums">
                                             {{ $row['votes'] }} suara ({{ $pct }}%)
                                         </span>
                                     </div>

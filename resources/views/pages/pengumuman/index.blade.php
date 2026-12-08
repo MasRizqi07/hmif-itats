@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Pengumuman Resmi — HMIF ITATS')
+@section('title', 'Pengumuman Resmi | HMIF ITATS')
 @section('meta_description', 'Papan informasi resmi, jadwal organisasi, keputusan kabinet, dan pengumuman terbaru dari HMIF ITATS.')
 
 @section('content')

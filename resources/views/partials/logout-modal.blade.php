@@ -3,6 +3,7 @@
     data-modal
     role="dialog"
     aria-modal="true"
+    aria-hidden="true"
     aria-labelledby="logoutModalTitle"
     class="hidden fixed inset-0 z-50 items-center justify-center bg-scrim p-4"
 >

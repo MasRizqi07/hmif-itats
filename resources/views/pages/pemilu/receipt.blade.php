@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Bukti Suara Tercatat — HMIF ITATS')
+@section('title', 'Bukti Suara Tercatat | HMIF ITATS')
 @section('meta_description', 'Tanda terima anonim pencatatan surat suara E-Voting HMIF ITATS.')
 
 @section('content')

@@ -4,11 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>@yield('title', 'Dashboard Pengurus') — HMIF ITATS</title>
+    <title>@yield('title', 'Dashboard Pengurus') | HMIF ITATS</title>
     <link rel="icon" type="image/png" href="{{ asset('image/favicon.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-bg text-text">
+    <a
+        href="#admin-main-content"
+        class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-band focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-band-text"
+    >
+        Loncat ke konten utama
+    </a>
     <div class="min-h-screen flex flex-col lg:flex-row">
         <aside class="w-full lg:w-68 bg-band text-band-text flex-shrink-0 border-b lg:border-b-0 lg:border-r border-border">
             <div class="p-5 border-b border-border flex items-center justify-between">
@@ -106,7 +112,7 @@
                 </div>
             </header>
 
-            <main class="flex-1 p-6">
+            <main id="admin-main-content" tabindex="-1" class="flex-1 p-6 focus:outline-none">
                 @include('partials.flash')
                 @yield('content')
             </main>

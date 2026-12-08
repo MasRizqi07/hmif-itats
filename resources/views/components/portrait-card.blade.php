@@ -35,7 +35,7 @@
     @if($hasPhoto)
         @include('partials.responsive-image', [
             'src' => $photoUrl,
-            'alt' => $alt ?? "Potret {$name} — {$position}",
+            'alt' => $alt ?? "Potret {$name}, {$position}",
             'width' => 480,
             'height' => 600,
             'sizes' => $sizes,

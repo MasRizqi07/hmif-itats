@@ -63,7 +63,7 @@
             >
                 <x-icon name="moon" size="16" data-theme-icon="moon" />
                 <x-icon name="sun" size="16" class="hidden" data-theme-icon="sun" />
-                <span data-theme-label>Mode gelap</span>
+                <span data-theme-label class="hidden sm:inline">Mode gelap</span>
             </button>
 
             <div class="hidden lg:flex items-center gap-2">
@@ -78,9 +78,10 @@
                 aria-expanded="false"
                 aria-controls="mobile-nav-panel"
                 aria-label="Buka menu navigasi"
-                class="lg:hidden inline-flex items-center justify-center min-h-11 min-w-11 rounded-full border border-border-input bg-surface text-text hover:bg-bg-soft transition-colors"
+                class="lg:hidden inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 px-3 rounded-full border border-border-input bg-surface text-xs font-semibold text-text hover:bg-bg-soft transition-colors"
             >
-                <x-icon name="menu" size="20" />
+                <x-icon name="menu" size="18" />
+                <span>Menu</span>
             </button>
         </div>
     </div>

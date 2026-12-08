@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Merchandise Resmi — HMIF ITATS')
+@section('title', 'Merchandise Resmi | HMIF ITATS')
 @section('meta_description', 'Katalog atribut dan merchandise resmi HMIF ITATS Kabinet Asakusa beserta status pre-order, ketentuan pemesanan, dan panduan ukuran.')
 
 @php
@@ -25,7 +25,7 @@
 
     <section class="py-14 lg:py-20 bg-bg">
         <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-10">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="{{ count($items) === 2 ? 'grid grid-cols-1 md:grid-cols-2 gap-6' : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6' }}">
                 @foreach($items as $item)
                     @php
                         $photoPath = (string) ($item['photo'] ?? '');
@@ -40,6 +40,8 @@
                     @endphp
                     <x-product-card
                         :name="$item['name']"
+                        :category="$item['category'] ?? null"
+                        :audience="$item['audience'] ?? null"
                         :price-formatted="$displayPrice !== '' ? $displayPrice : null"
                         :status="$item['status_key']"
                         :status-label="$item['status_label']"
@@ -61,7 +63,7 @@
                     <section aria-labelledby="size-chart-{{ $item['slug'] ?? $loop->index }}" class="rounded-[20px] border border-border bg-surface-raised p-6 sm:p-8 shadow-card space-y-4">
                         <div class="space-y-1">
                             <h2 id="size-chart-{{ $item['slug'] ?? $loop->index }}" class="font-display text-xl font-bold text-text">
-                                Panduan Ukuran — {{ $item['name'] }}
+                                Panduan Ukuran: {{ $item['name'] }}
                             </h2>
                             <p class="text-sm font-medium text-link">
                                 {{ $item['size_chart']['note'] ?? 'Periksa tabel ukuran sebelum memesan.' }}
@@ -81,7 +83,7 @@
                                         @endforeach
                                     </tr>
                                 </thead>
-                                <tbody class="divide-y divide-border text-text-muted">
+                                <tbody class="divide-y divide-border text-text-muted tabular-nums">
                                     @foreach($item['size_chart']['rows'] as $row)
                                         <tr>
                                             <th scope="row" class="px-4 py-3 font-medium text-text whitespace-nowrap">{{ $row['label'] }}</th>

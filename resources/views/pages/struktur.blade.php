@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Struktur Organisasi — HMIF ITATS')
+@section('title', 'Struktur Organisasi | HMIF ITATS')
 @section('meta_description', 'Susunan Pelindung, Pembina, Badan Pengurus Harian, dan anggota divisi resmi HMIF ITATS per periode kepengurusan.')
 
 @section('content')
@@ -35,6 +35,17 @@
                             Susunan resmi kepengurusan Himpunan Mahasiswa Teknik Informatika ITATS.
                         @endif
                     </p>
+
+                    @if($selectedPeriod && ($selectedPeriod->tagline || ($selectedPeriod->starts_at && $selectedPeriod->ends_at)))
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-band-muted pt-0.5">
+                            @if($selectedPeriod->tagline)
+                                <span class="text-on-band">{{ $selectedPeriod->tagline }}</span>
+                            @endif
+                            @if($selectedPeriod->starts_at && $selectedPeriod->ends_at)
+                                <span>Masa bakti {{ $selectedPeriod->starts_at->translatedFormat('M Y') }} &ndash; {{ $selectedPeriod->ends_at->translatedFormat('M Y') }}</span>
+                            @endif
+                        </div>
+                    @endif
                 </div>
 
                 @php
@@ -168,22 +179,40 @@
             @if($divisions->isNotEmpty())
                 <div class="space-y-8">
                     @foreach($divisions as $division)
+                        @php
+                            $divTagline = $divisionTaglines[$division->slug] ?? null;
+                            $divShowUrl = ($selectedPeriod && ! $selectedPeriod->is_active)
+                                ? route('divisi.show', ['slug' => $division->slug, 'periode' => $selectedPeriod->name])
+                                : route('divisi.show', $division->slug);
+                        @endphp
                         <article class="rounded-[20px] border border-border bg-surface p-5 sm:p-7 shadow-card space-y-6 min-w-0">
                             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-border min-w-0">
                                 <div class="space-y-2 max-w-[68ch] min-w-0">
-                                    <span class="inline-flex items-center rounded-full border border-border bg-bg-soft px-3 py-1 font-mono text-xs font-medium text-text">
-                                        {{ $division->members->count() }} Pengurus
-                                    </span>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="inline-flex items-center rounded-full border border-border bg-bg-soft px-3 py-1 font-mono text-xs font-medium text-text tabular-nums">
+                                            {{ $division->members->count() }} Pengurus
+                                        </span>
+                                        @if(($division->work_programs_count ?? 0) > 0)
+                                            <span class="inline-flex items-center rounded-full border border-border bg-bg-soft px-3 py-1 font-mono text-xs font-medium text-text-muted tabular-nums">
+                                                {{ $division->work_programs_count }} Program kerja
+                                            </span>
+                                        @endif
+                                    </div>
                                     <h3 class="font-display text-xl sm:text-2xl font-bold text-text break-words">
                                         {{ $division->name }}
                                     </h3>
+                                    @if(! empty($divTagline))
+                                        <p class="font-editorial text-base text-link">
+                                            {{ $divTagline }}
+                                        </p>
+                                    @endif
                                     <p class="text-sm text-text-muted leading-relaxed">
                                         {{ $division->short_description }}
                                     </p>
                                 </div>
 
                                 <div class="shrink-0">
-                                    <x-button variant="secondary" :href="route('divisi.show', $division->slug)">
+                                    <x-button variant="secondary" :href="$divShowUrl">
                                         <span>Lihat proker divisi</span>
                                         <x-icon name="arrow-right" size="16" />
                                     </x-button>
@@ -191,7 +220,7 @@
                             </div>
 
                             @if($division->members->isNotEmpty())
-                                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+                                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
                                     @foreach($division->members as $member)
                                         <x-portrait-card
                                             :name="$member->name"

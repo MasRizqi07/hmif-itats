@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Surat Suara — '.\Illuminate\Support\Str::limit($election->title, 44))
+@section('title', 'Surat Suara | '.\Illuminate\Support\Str::limit($election->title, 44))
 @section('meta_description', 'Bilik suara digital rahasia berverifikasi token sekali pakai HMIF ITATS.')
 
 @section('content')

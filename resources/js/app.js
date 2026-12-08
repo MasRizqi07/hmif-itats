@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Theme synchronization and toggle without page reload
     const root = document.documentElement;
     const themeToggles = Array.from(document.querySelectorAll('[data-theme-toggle]'));
 
@@ -40,7 +39,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Mobile full-panel navigation with focus trap and Escape dismissal
     const mobileBtn = document.querySelector('[data-mobile-menu-toggle]');
     const mobilePanel = document.querySelector('[data-mobile-menu]');
     const mobileClose = document.querySelector('[data-mobile-menu-close]');
@@ -114,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Ticker pause / resume button (WCAG 2.2.2)
+    // WCAG 2.2.2 requires a pause/resume control for continuous ticker motion (>5s).
     document.querySelectorAll('[data-ticker]').forEach((ticker) => {
         const toggle = ticker.querySelector('[data-ticker-toggle]');
         if (!toggle) return;
@@ -143,13 +141,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Move focus to the first invalid form field after validation redirect
     const firstInvalidField = document.querySelector('[data-focus-first-error] [aria-invalid="true"]');
     if (firstInvalidField instanceof HTMLElement) {
         firstInvalidField.focus();
     }
 
-    // Accessible dropdown toggles (used by legacy/admin screens if present)
     document.querySelectorAll('[data-dropdown-toggle]').forEach((trigger) => {
         const targetId = trigger.getAttribute('data-dropdown-toggle');
         const panel = targetId ? document.getElementById(targetId) : null;
@@ -175,14 +171,30 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Modal triggers (e.g., logout confirmation)
+    let activeModalTrigger = null;
+    const modalFocusableSelector =
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+    const closeModal = (modal, restoreFocus = true) => {
+        if (!modal || modal.classList.contains('hidden')) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        modal.setAttribute('aria-hidden', 'true');
+        if (restoreFocus && activeModalTrigger instanceof HTMLElement) {
+            activeModalTrigger.focus();
+        }
+        activeModalTrigger = null;
+    };
+
     document.querySelectorAll('[data-modal-open]').forEach((btn) => {
         btn.addEventListener('click', () => {
             const modal = document.getElementById(btn.getAttribute('data-modal-open'));
             if (modal) {
+                activeModalTrigger = btn;
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
-                const firstFocus = modal.querySelector('button, [href], input');
+                modal.setAttribute('aria-hidden', 'false');
+                const firstFocus = modal.querySelector(modalFocusableSelector);
                 if (firstFocus instanceof HTMLElement) {
                     firstFocus.focus();
                 }
@@ -192,25 +204,44 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('[data-modal-close]').forEach((btn) => {
         btn.addEventListener('click', () => {
-            const modal = btn.closest('[data-modal]');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
+            closeModal(btn.closest('[data-modal]'), true);
+        });
+    });
+
+    document.querySelectorAll('[data-modal]').forEach((modal) => {
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                closeModal(modal, true);
+            }
+        });
+
+        modal.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                closeModal(modal, true);
+                return;
+            }
+
+            if (event.key !== 'Tab') return;
+
+            const focusables = Array.from(modal.querySelectorAll(modalFocusableSelector)).filter(
+                (el) => el instanceof HTMLElement && el.offsetParent !== null,
+            );
+            if (focusables.length === 0) return;
+
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
             }
         });
     });
 
-    document.addEventListener('keydown', (event) => {
-        if (event.key !== 'Escape') return;
-        document.querySelectorAll('[data-modal]').forEach((modal) => {
-            if (!modal.classList.contains('hidden')) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-        });
-    });
-
-    // Accessible interactive tablist handler (x-tabs interactive mode)
     document.querySelectorAll('[data-tabs]').forEach((tablist) => {
         const tabs = Array.from(tablist.querySelectorAll('[data-tab-trigger]'));
         if (tabs.length === 0) return;
@@ -255,6 +286,39 @@ document.addEventListener('DOMContentLoaded', () => {
                     activateTab(tabs[targetIndex], true);
                 }
             });
+        });
+    });
+
+    document.querySelectorAll('[role="tablist"]:not([data-tabs])').forEach((tablist) => {
+        const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+        if (tabs.length < 2) return;
+
+        tabs.forEach((tab, index) => {
+            tab.addEventListener('keydown', (event) => {
+                let targetIndex = null;
+                if (event.key === 'ArrowRight') targetIndex = (index + 1) % tabs.length;
+                if (event.key === 'ArrowLeft') targetIndex = (index - 1 + tabs.length) % tabs.length;
+                if (event.key === 'Home') targetIndex = 0;
+                if (event.key === 'End') targetIndex = tabs.length - 1;
+
+                if (targetIndex !== null && tabs[targetIndex] instanceof HTMLElement) {
+                    event.preventDefault();
+                    tabs[targetIndex].focus();
+                }
+            });
+        });
+    });
+
+    document.querySelectorAll('form').forEach((form) => {
+        if ((form.getAttribute('method') || 'get').toLowerCase() !== 'post') return;
+
+        form.addEventListener('submit', () => {
+            if (typeof form.checkValidity === 'function' && !form.checkValidity()) return;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            if (submitBtn instanceof HTMLButtonElement && !submitBtn.disabled) {
+                submitBtn.disabled = true;
+                submitBtn.setAttribute('aria-busy', 'true');
+            }
         });
     });
 });

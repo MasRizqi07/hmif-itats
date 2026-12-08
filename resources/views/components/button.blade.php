@@ -19,7 +19,7 @@
         default => 'min-h-11 px-5 py-2.5 text-sm',
     };
 
-    $baseClasses = 'inline-flex items-center justify-center gap-2 rounded-full transition-colors duration-200 disabled:opacity-80 disabled:cursor-not-allowed whitespace-nowrap';
+    $baseClasses = 'inline-flex items-center justify-center gap-2 rounded-full transition-[color,background-color,border-color,transform] duration-150 active:translate-y-px motion-reduce:active:translate-y-0 disabled:opacity-80 disabled:cursor-not-allowed whitespace-nowrap';
 @endphp
 
 @if($href && ! $loading)

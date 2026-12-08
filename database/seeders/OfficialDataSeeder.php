@@ -42,6 +42,7 @@ class OfficialDataSeeder extends Seeder
                 'media-humas' => 'CONNECT PEOPLE, SHARE INFORMATION.',
                 'danus' => 'BUILD OPPORTUNITIES, UNLEASH POTENTIAL.',
             ], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
+            'work_program_schedules' => json_encode(WorkProgram::OFFICIAL_METADATA, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
         ]);
 
         Period::query()
@@ -184,27 +185,27 @@ class OfficialDataSeeder extends Seeder
         $advisors = [
             [
                 'name' => "Dr. Mat Syai'in, S.T ., M.T ., Ph.D",
-                'position' => 'Pelindung — Rektor ITATS',
+                'position' => 'Pelindung: Rektor ITATS',
                 'sort_order' => 101,
             ],
             [
                 'name' => 'Ahmad Yusuf Ismail, ST ., M.Sc., Ph.D',
-                'position' => 'Penasihat 1 — Plt. Wakil Rektor 1 Bidang Kemahasiswaan ITATS',
+                'position' => 'Penasihat 1: Plt. Wakil Rektor 1 Bidang Kemahasiswaan ITATS',
                 'sort_order' => 102,
             ],
             [
                 'name' => 'Fahmi Firdaus Alrizal, S.T ., M.T .',
-                'position' => 'Penasihat 2 — Ka. Penalaran Bakat dan Minat ITATS',
+                'position' => 'Penasihat 2: Ka. Penalaran Bakat dan Minat ITATS',
                 'sort_order' => 103,
             ],
             [
                 'name' => 'Dr. Rahmi Rizkiana Putri, S.ST ., M.Kom.',
-                'position' => 'Penasihat 3 — Kepala Program Studi Teknik Informatika ITATS',
+                'position' => 'Penasihat 3: Kepala Program Studi Teknik Informatika ITATS',
                 'sort_order' => 104,
             ],
             [
                 'name' => 'Muchamad Kurniawan, S.Kom., M.Kom',
-                'position' => 'Dosen Penanggung Jawab — Dosen Pembina HMIF ITATS',
+                'position' => 'Dosen Penanggung Jawab: Dosen Pembina HMIF ITATS',
                 'sort_order' => 105,
             ],
         ];

@@ -35,8 +35,10 @@ class SitemapController extends Controller
             ]);
         }
 
+        $seenDivisionSlugs = [];
         if ($period) {
-            Division::query()->where('period_id', $period->id)->get()->each(function (Division $div) use ($urls): void {
+            Division::query()->where('period_id', $period->id)->get()->each(function (Division $div) use ($urls, &$seenDivisionSlugs): void {
+                $seenDivisionSlugs[$div->slug] = true;
                 $urls->push([
                     'loc' => route('divisi.show', $div->slug),
                     'lastmod' => ($div->updated_at ?? now())->toAtomString(),
@@ -44,6 +46,23 @@ class SitemapController extends Controller
                 ]);
             });
         }
+
+        Division::query()
+            ->when($period, fn ($q) => $q->where('period_id', '!=', $period->id))
+            ->orderByDesc('period_id')
+            ->orderBy('sort_order')
+            ->get()
+            ->each(function (Division $div) use ($urls, &$seenDivisionSlugs): void {
+                if (isset($seenDivisionSlugs[$div->slug])) {
+                    return;
+                }
+                $seenDivisionSlugs[$div->slug] = true;
+                $urls->push([
+                    'loc' => route('divisi.show', $div->slug),
+                    'lastmod' => ($div->updated_at ?? now())->toAtomString(),
+                    'priority' => '0.6',
+                ]);
+            });
 
         Activity::query()->published()->latest('event_date')->get()->each(function (Activity $activity) use ($urls): void {
             $urls->push([

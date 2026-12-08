@@ -15,7 +15,6 @@
     --font-editorial: var(--font-editorial);
     --font-mono: var(--font-mono);
 
-    /* Semantic colors */
     --color-bg: var(--bg);
     --color-bg-soft: var(--bg-soft);
     --color-surface: var(--surface);
@@ -40,7 +39,7 @@
     --color-plate-text: var(--plate-text);
     --color-plate-muted: var(--plate-muted);
 
-    /* Legacy aliases for admin panel — delete when admin is restyled */
+    /* Legacy aliases for admin panel: delete when admin is restyled */
     --color-ink-950: var(--text);
     --color-ink-900: var(--text);
     --color-ink-700: var(--text-muted);
@@ -75,6 +74,38 @@
     h1, h2, h3, h4, .font-display {
         font-family: var(--font-display);
         letter-spacing: -0.02em;
+    }
+
+    h1, h2 {
+        text-wrap: balance;
+    }
+
+    a[href],
+    button,
+    summary,
+    select,
+    label[for],
+    label:has(> input[type="checkbox"], > input[type="radio"]),
+    [role="button"],
+    [role="link"],
+    [role="tab"],
+    [role="menuitem"],
+    [role="option"],
+    [role="switch"],
+    input[type="checkbox"],
+    input[type="radio"],
+    input[type="file"],
+    input[type="submit"],
+    input[type="button"],
+    input[type="reset"],
+    input[type="range"],
+    input[type="color"] {
+        cursor: pointer;
+    }
+
+    :disabled,
+    [aria-disabled="true"] {
+        cursor: not-allowed;
     }
 }
 

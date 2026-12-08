@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Program Kerja — HMIF ITATS')
+@section('title', 'Program Kerja | HMIF ITATS')
 @section('meta_description', 'Daftar resmi program kerja kabinet HMIF ITATS lengkap dengan divisi pengampu, kolaborator, dan status pelaksanaan.')
 
 @section('content')
@@ -45,7 +45,7 @@
                 </nav>
             @endif
 
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl tabular-nums">
                 <div class="rounded-[16px] border border-border-on-band px-4 py-3.5">
                     <div class="text-xs text-band-muted">Total program kerja</div>
                     <div class="font-display text-2xl font-bold text-band-text mt-1">{{ $summary['total'] }}</div>
@@ -128,13 +128,18 @@
                     @foreach($programs as $program)
                         @php
                             $rawDesc = (string) ($program->description ?? '');
+                            $meta = $program->officialMetadata();
+                            $linkedActivity = $program->relationLoaded('activities') ? $program->activities->first() : null;
+                            $divHref = ($period && ! $period->is_active && $program->division)
+                                ? route('divisi.show', ['slug' => $program->division->slug, 'periode' => $period->name])
+                                : ($program->division ? route('divisi.show', $program->division->slug) : null);
                         @endphp
                         <article class="rounded-[20px] border border-border bg-surface-raised p-6 shadow-card flex flex-col justify-between gap-5 min-w-0">
                             <div class="space-y-3">
                                 <div class="flex flex-wrap items-center justify-between gap-3">
-                                    @if($program->division)
+                                    @if($program->division && $divHref)
                                         <a
-                                            href="{{ route('divisi.show', $program->division->slug) }}"
+                                            href="{{ $divHref }}"
                                             class="min-h-11 inline-flex items-center text-xs font-semibold text-link hover:underline"
                                         >
                                             {{ $program->division->name }}
@@ -158,19 +163,45 @@
                                 @endif
                             </div>
 
-                            <div class="pt-4 border-t border-border space-y-2 text-xs text-text-muted">
-                                <div class="font-mono flex flex-wrap items-center justify-between gap-2">
+                            <div class="pt-4 border-t border-border space-y-2.5 text-xs text-text-muted">
+                                <div class="font-mono flex flex-wrap items-center justify-between gap-2 tabular-nums">
                                     <span>
                                         @if($program->status === 'completed' && $program->realized_at)
                                             Terlaksana: {{ $program->realized_at->translatedFormat('d F Y') }}
+                                        @elseif($program->target_date)
+                                            Target: {{ $program->target_date->translatedFormat('d F Y') }}
+                                        @elseif(! empty($meta['schedule']))
+                                            Jadwal: {{ $meta['schedule'] }}
                                         @else
-                                            Target: {{ $program->target_date ? $program->target_date->translatedFormat('d F Y') : 'Belum dijadwalkan' }}
+                                            Target: Menunggu penjadwalan
                                         @endif
                                     </span>
                                     @if($program->target_participants)
                                         <span>{{ $program->status === 'completed' ? 'Partisipan' : 'Sasaran' }}: {{ $program->target_participants }} peserta</span>
+                                    @elseif(! empty($meta['scope']))
+                                        <span>Lingkup: {{ $meta['scope'] }}</span>
                                     @endif
                                 </div>
+
+                                @if(! empty($meta['collaborators']) || $linkedActivity)
+                                    <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                                        @if(! empty($meta['collaborators']))
+                                            <span class="text-xs text-text-muted">
+                                                Pelaksana: <strong class="font-semibold text-text">{{ $meta['collaborators'] }}</strong>
+                                            </span>
+                                        @endif
+
+                                        @if($linkedActivity)
+                                            <a
+                                                href="{{ route('kegiatan.show', $linkedActivity->slug) }}"
+                                                class="min-h-11 inline-flex items-center gap-1 text-xs font-semibold text-link hover:underline ml-auto"
+                                            >
+                                                <span>Baca dokumentasi</span>
+                                                <x-icon name="arrow-right" size="14" />
+                                            </a>
+                                        @endif
+                                    </div>
+                                @endif
                             </div>
                         </article>
                     @endforeach

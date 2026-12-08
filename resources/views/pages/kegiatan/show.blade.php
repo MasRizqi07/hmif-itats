@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', \Illuminate\Support\Str::limit($activity->title, 43).' — HMIF ITATS')
+@section('title', \Illuminate\Support\Str::limit($activity->title, 43).' | HMIF ITATS')
 @section('meta_description', \Illuminate\Support\Str::limit((string) $activity->summary, 158))
 @section('og_type', 'article')
 @section('og_image', $activity->cover_url)
@@ -29,6 +29,11 @@
                 <span class="rounded-full border border-border bg-surface px-3 py-1 font-medium text-text">
                     {{ $activity->category }}
                 </span>
+                @if($activity->period)
+                    <span class="rounded-full border border-border bg-bg-soft px-3 py-1 font-mono text-text-muted">
+                        {{ $activity->period->cabinet_name }} &middot; {{ $activity->period->name }}
+                    </span>
+                @endif
                 <time datetime="{{ $activity->event_date->format('Y-m-d') }}" class="font-mono">
                     {{ $activity->event_date->translatedFormat('d F Y') }}
                 </time>
@@ -49,10 +54,10 @@
                     Bagian dari program kerja:
                     <strong class="text-text font-semibold">{{ $activity->workProgram->title }}</strong>
                     @if($activity->workProgram->division)
-                        ({{ $activity->workProgram->division->name }})
+                        (<a href="{{ route('divisi.show', $activity->workProgram->division->slug) }}" class="text-link hover:underline font-medium">{{ $activity->workProgram->division->name }}</a>)
                     @endif
                     @if($activity->workProgram->target_participants)
-                        <span class="font-mono">&middot; {{ $activity->workProgram->target_participants }} peserta</span>
+                        <span class="font-mono tabular-nums">&middot; {{ $activity->workProgram->target_participants }} peserta</span>
                     @endif
                 </p>
             @endif

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Tentang HMIF ITATS — Profil, Visi & Misi')
+@section('title', 'Tentang HMIF ITATS | Profil, Visi & Misi')
 @section('meta_description', 'Profil resmi, visi dan misi Program Studi Teknik Informatika ITATS, arah gerak kabinet, dan Badan Pengurus Harian HMIF ITATS.')
 
 @php
@@ -208,6 +208,112 @@
             @endif
         </div>
     </section>
+
+    @if(! empty($asakusaGallery))
+        <section aria-labelledby="about-mushim-title" class="py-14 lg:py-20 bg-surface border-b border-border">
+            <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-8">
+                <x-section-header
+                    id="about-mushim-title"
+                    title="Dokumentasi MUSHIM & Serah Terima Jabatan"
+                    subtitle="Rekam dokumentasi Musyawarah Himpunan dan peralihan mandat kepengurusan Kabinet Asakusa periode 2026/2027."
+                    action-label="Lihat program kerja"
+                    :action-href="route('proker.index')"
+                />
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    @foreach($asakusaGallery as $docItem)
+                        <x-window-card
+                            :filename="$docItem['filename']"
+                            :date="$docItem['date']"
+                            :image="asset($docItem['path'])"
+                            :alt="$docItem['title'].' HMIF ITATS'"
+                            aspect="aspect-[4/3]"
+                            :img-width="960"
+                            :img-height="720"
+                            sizes="(max-width: 639px) calc(100vw - 32px), 560px"
+                            :title="$docItem['title']"
+                            :summary="$docItem['summary']"
+                        />
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    @if(isset($archivePeriods) && $archivePeriods->isNotEmpty())
+        <section aria-labelledby="about-archive-title" class="py-14 lg:py-20 bg-bg border-b border-border">
+            <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-8">
+                <x-section-header
+                    id="about-archive-title"
+                    title="Arsip Kepengurusan Sebelumnya"
+                    subtitle="Catatan visi, misi, dan capaian kepengurusan HMIF ITATS pada periode terdahulu."
+                />
+
+                <div class="space-y-6">
+                    @foreach($archivePeriods as $archivePeriod)
+                        <article class="rounded-[20px] border border-border bg-surface-raised p-6 sm:p-8 shadow-card space-y-6">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b border-border">
+                                <div class="space-y-1.5">
+                                    <div class="flex flex-wrap items-center gap-2.5">
+                                        <x-status-badge status="archive" label="Arsip periode" />
+                                        @if($archivePeriod->starts_at && $archivePeriod->ends_at)
+                                            <span class="font-mono text-xs text-text-muted">
+                                                {{ $archivePeriod->starts_at->translatedFormat('M Y') }} &ndash; {{ $archivePeriod->ends_at->translatedFormat('M Y') }}
+                                            </span>
+                                        @endif
+                                    </div>
+                                    <h3 class="font-display text-2xl font-bold text-text">
+                                        {{ $archivePeriod->cabinet_name }} &middot; {{ $archivePeriod->name }}
+                                    </h3>
+                                    @if($archivePeriod->tagline)
+                                        <p class="font-editorial text-base text-link">
+                                            &ldquo;{{ $archivePeriod->tagline }}&rdquo;
+                                        </p>
+                                    @endif
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-2.5">
+                                    <x-button variant="secondary" size="sm" :href="route('struktur', ['periode' => $archivePeriod->name])">
+                                        <span>Struktur {{ $archivePeriod->name }}</span>
+                                    </x-button>
+                                    <x-button variant="secondary" size="sm" :href="route('proker.index', ['periode' => $archivePeriod->name])">
+                                        <span>Proker ({{ $archivePeriod->work_programs_count }})</span>
+                                    </x-button>
+                                    @if(($archivePeriod->activities_count ?? 0) > 0)
+                                        <x-button variant="secondary" size="sm" :href="route('kegiatan.index', ['periode' => $archivePeriod->name])">
+                                            <span>Rekap kegiatan ({{ $archivePeriod->activities_count }})</span>
+                                        </x-button>
+                                    @endif
+                                </div>
+                            </div>
+
+                            <div class="grid md:grid-cols-12 gap-6">
+                                @if($archivePeriod->vision)
+                                    <div class="md:col-span-5 space-y-2">
+                                        <div class="font-mono text-xs font-semibold text-text">Visi {{ $archivePeriod->cabinet_name }}</div>
+                                        <p class="text-sm text-text-muted leading-relaxed">
+                                            {{ $archivePeriod->vision }}
+                                        </p>
+                                    </div>
+                                @endif
+
+                                @if(! empty($archivePeriod->mission))
+                                    <div class="{{ $archivePeriod->vision ? 'md:col-span-7' : 'md:col-span-12' }} space-y-2">
+                                        <div class="font-mono text-xs font-semibold text-text">Misi {{ $archivePeriod->cabinet_name }}</div>
+                                        <ol class="list-decimal pl-5 space-y-1.5 text-sm text-text-muted leading-relaxed">
+                                            @foreach((array) $archivePeriod->mission as $archiveMission)
+                                                <li>{{ $archiveMission }}</li>
+                                            @endforeach
+                                        </ol>
+                                    </div>
+                                @endif
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
 
     <x-band-section
         id="about-instagram-title"

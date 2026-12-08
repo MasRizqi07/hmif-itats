@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'HMIF ITATS — Himpunan Mahasiswa Teknik Informatika ITATS')</title>
+    <title>@yield('title', 'HMIF ITATS | Himpunan Mahasiswa Teknik Informatika ITATS')</title>
     <meta name="description" content="@yield('meta_description', 'Portal resmi Himpunan Mahasiswa Teknik Informatika (HMIF) Institut Teknologi Adhi Tama Surabaya: program kerja, kegiatan, pengumuman, dan layanan digital mahasiswa.')">
     <link rel="canonical" href="@yield('canonical', url()->current())">
     <meta property="og:site_name" content="HMIF ITATS">
-    <meta property="og:title" content="@yield('title', 'HMIF ITATS — Himpunan Mahasiswa Teknik Informatika')">
+    <meta property="og:title" content="@yield('title', 'HMIF ITATS | Himpunan Mahasiswa Teknik Informatika')">
     <meta property="og:description" content="@yield('meta_description', 'Portal resmi Himpunan Mahasiswa Teknik Informatika Institut Teknologi Adhi Tama Surabaya.')">
     <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:url" content="{{ url()->current() }}">
@@ -63,7 +63,7 @@
 
     <x-navbar />
 
-    <main id="main-content" class="flex-1">
+    <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none">
         @include('partials.flash')
         @yield('content')
     </main>

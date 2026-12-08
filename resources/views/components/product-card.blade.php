@@ -1,5 +1,7 @@
 @props([
     'name',
+    'category' => null,
+    'audience' => null,
     'price' => null,
     'priceFormatted' => null,
     'status' => 'open',
@@ -23,7 +25,7 @@
     $imgFitClass = $imageFit === 'contain' ? 'h-full w-full object-contain' : 'h-full w-full object-cover';
 @endphp
 
-<article {{ $attributes->merge(['class' => 'rounded-[20px] border border-border bg-surface-raised shadow-card overflow-hidden flex flex-col justify-between']) }}>
+<article {{ $attributes->merge(['class' => 'rounded-[20px] border border-border bg-surface-raised shadow-card overflow-hidden flex flex-col justify-between min-w-0']) }}>
     <div>
         <div class="aspect-[4/3] w-full overflow-hidden bg-bg-soft border-b border-border">
             @if($hasImage)
@@ -37,7 +39,7 @@
                 ])
             @else
                 <div class="h-full w-full bg-band text-band-text p-6 flex flex-col justify-between">
-                    <span class="font-mono text-xs uppercase tracking-wider text-on-band">Koleksi HMIF</span>
+                    <span class="font-mono text-xs uppercase tracking-wider text-on-band">{{ $category ?: 'Koleksi HMIF' }}</span>
                     <div class="space-y-2">
                         <div class="h-1 w-12 rounded-full bg-accent"></div>
                         <div class="font-display text-xl font-bold text-band-text">{{ $name }}</div>
@@ -47,8 +49,13 @@
         </div>
 
         <div class="p-5 sm:p-6 space-y-3">
-            <div class="flex items-start justify-between gap-2 flex-wrap">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
                 <x-status-badge :status="$status" :label="$statusLabel" />
+                @if($category)
+                    <span class="rounded-full border border-border bg-bg-soft px-3 py-0.5 text-xs font-medium text-text-muted">
+                        {{ $category }}
+                    </span>
+                @endif
             </div>
 
             <div class="space-y-1">
@@ -57,11 +64,17 @@
                 </h3>
 
                 @if($displayPrice)
-                    <div class="font-display text-xl font-extrabold text-link tracking-[-0.02em]">
+                    <div class="font-display text-xl font-extrabold text-link tracking-[-0.02em] tabular-nums">
                         {{ $displayPrice }}
                     </div>
                 @endif
             </div>
+
+            @if($audience)
+                <p class="text-xs font-medium text-text bg-bg-soft border border-border rounded-[12px] px-3 py-2 leading-relaxed">
+                    Sasaran: {{ $audience }}
+                </p>
+            @endif
 
             @if($description)
                 <p class="text-sm text-text-muted leading-relaxed">

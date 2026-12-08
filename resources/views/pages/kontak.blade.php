@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Kontak & Aspirasi — HMIF ITATS')
+@section('title', 'Kontak & Aspirasi | HMIF ITATS')
 @section('meta_description', 'Hubungi sekretariat HMIF ITATS atau sampaikan aspirasi, kolaborasi kegiatan, dan pertanyaan seputar himpunan.')
 
 @section('content')
@@ -75,6 +75,28 @@
                                 </dd>
                             </div>
                         @endif
+
+                        @foreach(['GitHub resmi' => $orgSettings['github_url'] ?? '', 'LinkedIn resmi' => $orgSettings['linkedin_url'] ?? '', 'YouTube resmi' => $orgSettings['youtube_url'] ?? ''] as $channelLabel => $channelUrl)
+                            @php
+                                $cleanChannelUrl = trim((string) $channelUrl);
+                            @endphp
+                            @if($cleanChannelUrl !== '' && $cleanChannelUrl !== '#' && str_starts_with($cleanChannelUrl, 'http'))
+                                <div class="space-y-1">
+                                    <dt class="text-xs font-medium text-text-muted">{{ $channelLabel }}</dt>
+                                    <dd>
+                                        <a
+                                            href="{{ $cleanChannelUrl }}"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="min-h-11 inline-flex items-center gap-1.5 font-medium text-link hover:underline break-all"
+                                        >
+                                            <span>{{ $cleanChannelUrl }}</span>
+                                            <x-icon name="arrow-up-right" size="14" />
+                                        </a>
+                                    </dd>
+                                </div>
+                            @endif
+                        @endforeach
                     </dl>
                 </section>
             </div>

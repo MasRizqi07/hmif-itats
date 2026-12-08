@@ -23,7 +23,6 @@ use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\WorkProgramController;
 use Illuminate\Support\Facades\Route;
 
-// Public Portal Routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::redirect('/home', '/', 301);
 
@@ -56,7 +55,7 @@ Route::get('/merchandise', [MerchandiseController::class, 'index'])->name('merch
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
 
-// Public E-Voting Routes (Token-Verified & Anonymous Ballot)
+// Token-verified ballot endpoints remain decoupled from voter identity to preserve secrecy.
 Route::prefix('pemilu')->name('pemilu.')->group(function (): void {
     Route::get('/', [ElectionController::class, 'index'])->name('index');
     Route::post('/request-token', [ElectionController::class, 'requestToken'])
@@ -69,7 +68,6 @@ Route::prefix('pemilu')->name('pemilu.')->group(function (): void {
     Route::get('/receipt', [ElectionController::class, 'receipt'])->name('receipt');
 });
 
-// Authentication Routes
 Route::get('/login', [LoginController::class, 'show'])->name('login');
 Route::redirect('/login-guest', '/login', 301);
 Route::post('/login', [LoginController::class, 'authenticate'])
@@ -77,7 +75,6 @@ Route::post('/login', [LoginController::class, 'authenticate'])
     ->name('login.attempt');
 Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 
-// Admin Console Routes (RBAC Protected)
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role'])->group(function (): void {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Kegiatan & Agenda — HMIF ITATS')
+@section('title', 'Kegiatan & Agenda | HMIF ITATS')
 @section('meta_description', 'Dokumentasi kegiatan, seminar, workshop, pengabdian masyarakat, dan agenda resmi mahasiswa Teknik Informatika ITATS.')
 
 @section('content')
@@ -33,6 +33,7 @@
                         <x-stat-card
                             :value="$statCard['value']"
                             :label="$statCard['label']"
+                            :sublabel="$statCard['sublabel'] ?? null"
                             :period-label="$recapStats['period_label']"
                             :tone="$loop->first ? 'pink' : 'neutral'"
                         />

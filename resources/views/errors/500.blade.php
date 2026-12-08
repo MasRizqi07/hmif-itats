@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Gangguan Server (500) — HMIF ITATS')
+@section('title', 'Gangguan Server (500) | HMIF ITATS')
 @section('meta_description', 'Terjadi kendala sementara pada server portal resmi HMIF ITATS. Silakan coba muat ulang beberapa saat lagi.')
 
 @section('content')
