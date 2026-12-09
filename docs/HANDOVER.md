@@ -60,3 +60,19 @@ Butir di bawah masih menjadi prasyarat operasional pemilik sebelum situs dipubli
 - [ ] **Foto Potret Kabinet Asakusa `2026/2027` (Opsional):** Unggah potret anggota Kabinet Asakusa via panel admin `/admin` bila sudah tersedia; sebelum diunggah, kartu memakai fallback monogram inisial.
 - [ ] **Pembaruan Status Proker & Deskripsi Divisi:** Melalui `/admin/proker`, perbarui status program kerja yang sudah berjalan/terlaksana (mis. MUSHIM 2026 & Open Recruitment 2026), variasikan kalimat pembuka deskripsi empat divisi di `/admin/divisions`, dan tambahkan kegiatan terbaru Kabinet Asakusa bila ada.
 - [ ] **Merchandise & Nomor WhatsApp Danus (`config/merchandise.php`):** Katalog `Official PDH Informatika ITATS` (`Rp 145.000 / pcs`, Google Form PO aktif `30 November – 14 Desember 2026` dengan penutupan otomatis setelah `14 Desember 2026`, ketentuan wajib angkatan 2026, & tabel ukuran `S–3XL`) serta `Official Jacket HMIF ITATS` (`Rp 180.000`, `Informasi pemesanan menyusul.`) telah terpasang; bagian `Pemesanan Khusus` WhatsApp tetap disembunyikan sampai nomor resmi organisasi Danus ditetapkan.
+
+---
+
+## 5. Indeks Dokumen Operasional & Arsitektur
+
+Seluruh panduan harian, tata kelola, dan referensi teknis serah terima tersimpan di dalam repositori:
+
+- **Ringkasan & Arsitektur:** [Status Proyek](PROJECT_STATUS.md) · [Arsitektur Teknis](ARCHITECTURE.md) · [Panduan Deployment](DEPLOYMENT.md)
+- **Operasional Harian (`docs/ops/`):**
+  - [Panduan Admin Website](ops/PANDUAN_ADMIN.md) — matriks izin per peran, tata cara terbit kegiatan/pengumuman/proker/pengurus, dan pergantian kabinet
+  - [SOP Konten dan Keamanan Akun](ops/SOP_KONTEN_DAN_KEAMANAN.md) — aturan 48 jam, kebijakan kata sandi, dan larangan data pribadi
+  - [Runbook Pemilu Raya (E-Voting)](ops/PEMILU_RUNBOOK.md) — jadwal T-60 s.d. T+7, format DPT, masa berlaku token, ekspor CSV audit, dan uji paralel ([parallel-vote-test.mjs](ops/tools/parallel-vote-test.mjs))
+  - [Cadangan, Pemulihan, dan Penanganan Insiden](ops/BACKUP_PEMULIHAN_INSIDEN.md) — jadwal backup, latihan restore, dan prosedur insiden
+  - [Uji Pengguna "5 Mahasiswa"](ops/UJI_PENGGUNA.md) — skenario verifikasi kemudahan akses mahasiswa baru
+  - [Templat Surat Permohonan Subdomain & Hosting](ops/SURAT_PERMOHONAN_HOSTING.md) — pengajuan ke UPT/Pusba kampus
+- **Tata Kelola Repositori:** [Panduan Kontribusi](../CONTRIBUTING.md) · [Kebijakan Keamanan](../SECURITY.md) · [Checklist Go-Live](redesign/GO_LIVE_CHECKLIST.md)

@@ -89,7 +89,10 @@ Antarmuka publik HMIF ITATS dibangun di atas sistem token CSS tiga tingkat yang 
 
 ## Tata Kelola Pengembangan & Dokumentasi
 
-1. Gunakan branch `feature/<nama-fitur>` atau `fix/<nama-perbaikan>` dari `main`.
-2. Jangan pernah meng-commit `.env`, kredensial database, dump data pemilih produksi, maupun berkas PDF/screenshot referensi di `docs/redesign/source/` dan `docs/redesign/reference/`.
-3. Pastikan seluruh test dan CI checks lulus melalui Pull Request sebelum merge ke `main`.
-4. Rujukan operasional utama: [Panduan Deployment](docs/DEPLOYMENT.md), [Handover Pengurus](docs/HANDOVER.md), [Checklist Go-Live](docs/redesign/GO_LIVE_CHECKLIST.md), dan [Changelog Redesain](docs/redesign/CHANGELOG.md).
+1. Gunakan branch `fitur/<nama>` atau `perbaikan/<nama>` dari `main` dan ikuti panduan di [CONTRIBUTING.md](CONTRIBUTING.md).
+2. Jangan pernah meng-commit `.env`, kredensial database, dump data pemilih produksi, maupun berkas sumber/referensi di `docs/redesign/source/` dan `docs/redesign/reference/`.
+3. Pastikan seluruh test dan CI checks lulus melalui Pull Request sebelum merge ke `main`. Pelaporan kerentanan keamanan atau kebocoran data dilakukan secara privat sesuai [SECURITY.md](SECURITY.md).
+4. **Indeks Dokumentasi Proyek & Operasional:**
+   - **Ringkasan & Arsitektur:** [Status Proyek](docs/PROJECT_STATUS.md) · [Arsitektur Teknis](docs/ARCHITECTURE.md) · [Changelog Redesain](docs/redesign/CHANGELOG.md)
+   - **Deployment & Serah Terima:** [Panduan Deployment](docs/DEPLOYMENT.md) · [Handover Pengurus](docs/HANDOVER.md) · [Checklist Go-Live](docs/redesign/GO_LIVE_CHECKLIST.md)
+   - **Operasional (`docs/ops/`):** [Panduan Admin](docs/ops/PANDUAN_ADMIN.md) · [SOP Konten & Keamanan](docs/ops/SOP_KONTEN_DAN_KEAMANAN.md) · [Runbook Pemilu Raya](docs/ops/PEMILU_RUNBOOK.md) · [Backup, Pemulihan & Insiden](docs/ops/BACKUP_PEMULIHAN_INSIDEN.md) · [Uji Pengguna (5 Mahasiswa)](docs/ops/UJI_PENGGUNA.md) · [Templat Surat Hosting](docs/ops/SURAT_PERMOHONAN_HOSTING.md)

@@ -1,0 +1,14 @@
+# Ganti `@<org>/maintainers` dengan slug tim resmi setelah GitHub Organization HMIF ITATS dibuat.
+# Minimal 2 maintainer aktif Divisi 6 (Two-Maintainer Rule).
+
+*                                           @<org>/maintainers
+
+# Area sensitif: e-voting, autentikasi/RBAC, skema, token identitas visual, spesifikasi, dan CI
+/app/Http/Controllers/ElectionController.php       @<org>/maintainers
+/app/Http/Controllers/Admin/ElectionController.php @<org>/maintainers
+/app/Services/VoterIdentifier.php                  @<org>/maintainers
+/app/Http/Middleware/EnsureUserHasRole.php         @<org>/maintainers
+/database/migrations/                              @<org>/maintainers
+/resources/css/tokens.css                          @<org>/maintainers
+/docs/redesign/                                    @<org>/maintainers
+/.github/                                          @<org>/maintainers
