@@ -159,3 +159,10 @@ Daftar lengkap berkas bukti visual, JSON audit, dan skrip verifikasi di bawah do
 | docs/redesign/evidence/V6/merchandise-1280-light.webp | 143.00 | 96e57cca90e74d4c48b32ac28580a18fd3cc1b1835c9e5afeb8a855b90699dfb | 1fa6b1f |
 | docs/redesign/evidence/V6/merchandise-360-dark.webp | 113.67 | ccac73a4b0a26b942eba009a201c251113fc9a4ff19f5d5406d737f1d794f58a | 1fa6b1f |
 | docs/redesign/evidence/V6/merchandise-360-light.webp | 113.16 | 87e676fd5b07088ee7356e1a8b4ea3271a5cebe4fb2c8810213ea92e096ec9ee | 1fa6b1f |
+| docs/ops/img/admin-dashboard.webp | 36.27 | bc9f0162ef5936e0d6c4147e4e4ff827d8b1ce3d986fdf6ae4b88aaa41399f0e | 5adc039 |
+| docs/ops/img/admin-kegiatan.webp | 80.36 | d4f1e9a0fbad247e18b119852d76731e1f30a076d78a61b1d56594d233ff60da | 5adc039 |
+| docs/ops/img/admin-pemilu.webp | 39.65 | 843b6b5b9a94f566893ce1aecb15cb15b478bf8c1a4fb85308ecd253f1b3947d | 5adc039 |
+| docs/ops/img/admin-pengumuman.webp | 46.84 | 0233af838e1ce92033e1cef2f4d599aff385a37f083c50c1b9bdc211dfc837ea | 5adc039 |
+| docs/ops/img/admin-periods.webp | 34.79 | 467cd43a78b48df6e24aa76746b91ab044a2591d8d1b1e0609014b2392b5a247 | 5adc039 |
+| docs/ops/img/admin-proker.webp | 72.70 | 9bee83a0a9ed46b341ca7745d8b38ba845e6115a954a0f64cfe056283260a7ec | 5adc039 |
+| docs/ops/tools/parallel-vote-test.mjs | 8.70 | cf43ddf457b3a237f42441af566494b7230cca0a9ada5a81c086ac66a65ea981 | 5adc039 |
