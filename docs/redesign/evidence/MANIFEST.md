@@ -162,7 +162,15 @@ Daftar lengkap berkas bukti visual, JSON audit, dan skrip verifikasi di bawah do
 | docs/ops/img/admin-dashboard.webp | 36.27 | bc9f0162ef5936e0d6c4147e4e4ff827d8b1ce3d986fdf6ae4b88aaa41399f0e | 5adc039 |
 | docs/ops/img/admin-kegiatan.webp | 80.36 | d4f1e9a0fbad247e18b119852d76731e1f30a076d78a61b1d56594d233ff60da | 5adc039 |
 | docs/ops/img/admin-pemilu.webp | 39.65 | 843b6b5b9a94f566893ce1aecb15cb15b478bf8c1a4fb85308ecd253f1b3947d | 5adc039 |
-| docs/ops/img/admin-pengumuman.webp | 46.84 | 0233af838e1ce92033e1cef2f4d599aff385a37f083c50c1b9bdc211dfc837ea | 5adc039 |
+| docs/ops/img/admin-pengumuman.webp | 47.52 | 26bf6f6889c908390f920cb00f3a58c8a68157b44b1e4cab12d00584514fd874 | 9b338de |
 | docs/ops/img/admin-periods.webp | 34.79 | 467cd43a78b48df6e24aa76746b91ab044a2591d8d1b1e0609014b2392b5a247 | 5adc039 |
 | docs/ops/img/admin-proker.webp | 72.70 | 9bee83a0a9ed46b341ca7745d8b38ba845e6115a954a0f64cfe056283260a7ec | 5adc039 |
 | docs/ops/tools/parallel-vote-test.mjs | 8.70 | cf43ddf457b3a237f42441af566494b7230cca0a9ada5a81c086ac66a65ea981 | 5adc039 |
+| docs/redesign/evidence/V8/admin-pengumuman-1280-light.webp | 47.52 | 26bf6f6889c908390f920cb00f3a58c8a68157b44b1e4cab12d00584514fd874 | 9b338de |
+| docs/redesign/evidence/V8/admin-pengumuman-edit-1280-light.webp | 46.83 | 1704d37e3174559431acb76f17123c566806a97970b287b6e469b3ff60d552d4 | 9b338de |
+| docs/redesign/evidence/V8/pengumuman-detail-flyer-1280-light.webp | 62.49 | cb446d2c73cc59c2e46620eb35e95a2bfcde92b8dd1aad84c2c3b4aa6e674070 | 9b338de |
+| docs/redesign/evidence/V8/pengumuman-detail-flyer-360-dark.webp | 50.79 | 8b50953c14340513235a3455f1b3cfa977a4451c215be1e9b981dc579b99c7d7 | 9b338de |
+| docs/redesign/evidence/V8/pengumuman-flyer-1280-dark.webp | 56.71 | 791992561c7730ff8061ebea115086a291081faff92ea168291fa6ce6fd0c6f7 | 9b338de |
+| docs/redesign/evidence/V8/pengumuman-flyer-1280-light.webp | 57.17 | dea1379ffd646859d6ade8f0f843fbd1e2432ab54393a2ad2997451f66556db1 | 9b338de |
+| docs/redesign/evidence/V8/pengumuman-flyer-360-dark.webp | 48.64 | 11f64b074216d3149a811d9d0ad85d9f42ae77518b929b32df4c671ec4e11d70 | 9b338de |
+| docs/redesign/evidence/V8/pengumuman-flyer-360-light.webp | 48.90 | eccf7260a4d0dadbb22aef53be14f707cdf665bcc1ab29d6071ae1be057a347c | 9b338de |
