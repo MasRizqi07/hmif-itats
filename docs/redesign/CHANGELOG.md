@@ -72,6 +72,17 @@ Mengikuti temuan audit V0–V5 pada [PRD_V2_ADDENDUM.md](PRD_V2_ADDENDUM.md):
 2. **Merchandise Berjangka & Panduan Ukuran (`AC-M1..M6`):** Penjadwalan otomatis jendela pre-order PDH (`2026-11-30` s.d. `2026-12-14` `Asia/Jakarta`), label harga `Rp 145.000 / pcs`, keterangan wajib angkatan 2026, tabel ukuran `S–3XL`, penonaktifan CTA `Official Jacket` dengan keterangan `"Informasi pemesanan menyusul."`, serta label `[CONTOH]` dan poster resmi pada `/_styleguide`.
 3. **Tata Kelola Identitas, Sertijab, & Kebersihan Dokumen (`AC-I1`, `AC-X1`, `AC-X2`, `AC-G1`, `AC-G2`):** Menghapus opsi ganti warna kabinet di [HANDOVER.md](../HANDOVER.md) menjadi aturan permanen Hitam-Pink-Putih, memperjelas status bukti Sertijab `O2` dan risiko riwayat `3beecad`, menambahkan uji otomatis seluruh tautan relatif Markdown pada [ContentHygieneV0Test.php](../../tests/Feature/ContentHygieneV0Test.php), membekukan bukti `V6` ([MANIFEST.md](evidence/MANIFEST.md)), dan menghasilkan lembar tinjauan privasi gambar resolusi tinggi di area `.gitignore`.
 
+---
+
+## Dokumen Operasional & Kesiapan Serah-Terima (`V7` – `V8`)
+
+Mengikuti laporan [V7-report.md](reports/V7-report.md) dan [PRD_V2_ADDENDUM_2.md](PRD_V2_ADDENDUM_2.md):
+
+1. **Paket Operasional & Arsitektur (`V7`):** Menempatkan dan memverifikasi seluruh panduan di `docs/ops/` (`PANDUAN_ADMIN.md`, `SOP_KONTEN_DAN_KEAMANAN.md`, `PEMILU_RUNBOOK.md`, `BACKUP_PEMULIHAN_INSIDEN.md`, `UJI_PENGGUNA.md`, `SURAT_PERMOHONAN_HOSTING.md`), [ARCHITECTURE.md](../ARCHITECTURE.md), [PROJECT_STATUS.md](../PROJECT_STATUS.md), [CONTRIBUTING.md](../../CONTRIBUTING.md), [SECURITY.md](../../SECURITY.md), templat `.github/*`, `6` tangkapan layar admin bebas PII (`docs/ops/img/`), serta skrip ad hoc uji paralel e-voting [parallel-vote-test.mjs](../ops/tools/parallel-vote-test.mjs).
+2. **Unggah Flyer Pengumuman (`AC-A1`, tanpa migrasi):** Menambahkan unggah, pratinjau, ganti, dan hapus flyer (`JPG/PNG/WebP`, maks `4 MB`) di [Admin\AnnouncementController.php](../../app/Http/Controllers/Admin/AnnouncementController.php) dan form `/admin/pengumuman` melalui `MediaService` ke disk `public` (`attachment_path`), menghapus berkas lama saat diganti/dibuang/dihapus, menampilkan catatan privasi pada form, mencatat audit log, dan menampilkannya pada `x-flyer-card`, `x-announcement-row`, dan detail publik (`OperationalReadinessV8Test`).
+3. **Sandi Admin Minimal 12 Karakter (`AC-A2`):** Memperketat batas kata sandi minimum menjadi `12` karakter pada pembuatan akun dan menambahkan rute ubah kata sandi `PATCH /admin/users/{user}/password` di [Admin\UserController.php](../../app/Http/Controllers/Admin/UserController.php) tanpa memaksa akun lama berganti sandi.
+4. **Kesiapan Repositori Organisasi (`AC-A4` – `AC-A7`):** Menghapus `export-ignore` untuk `/.github` dan `CHANGELOG.md` di [.gitattributes](../../.gitattributes), menyesuaikan [ContentHygieneV0Test.php](../../tests/Feature/ContentHygieneV0Test.php) agar tahan pemangkasan `docs/redesign/evidence/` (sambil tetap menggagalkan tautan rusak di luar `evidence/`), memperketat regex RAB di [OfficialDataSeederTest.php](../../tests/Feature/OfficialDataSeederTest.php) menjadi `/\bRp\s?\d/` (tahan hash bundel Vite), memverifikasi dry run pohon bersih 100% lulus, dan memfinalisasi [REPO_ORGANISASI.md](../ops/REPO_ORGANISASI.md).
+
 ## Daftar Tunggu (Di Luar Cakupan)
 
 - Menu admin mobile di 360 px menumpuk di atas konten — di luar cakupan redesain publik dan dijadwalkan pada peningkatan panel admin terpisah.

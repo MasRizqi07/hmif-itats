@@ -2,51 +2,62 @@
 
 @section('title', 'Pengumuman')
 @section('page_title', 'Manajemen Pengumuman')
+@section('page_subtitle', 'Unggah flyer rasio 4:5 (JPG, PNG, atau WebP, maks 4 MB) dan kelola pengumuman resmi HMIF ITATS.')
 
 @section('content')
     <div class="grid lg:grid-cols-12 gap-6">
         <div class="lg:col-span-5">
-            <form method="POST" action="{{ route('admin.pengumuman.store') }}" class="rounded-2xl border border-line bg-white p-6 space-y-4">
+            <form method="POST" action="{{ route('admin.pengumuman.store') }}" enctype="multipart/form-data" class="rounded-2xl border border-line bg-white p-6 space-y-4">
                 @csrf
                 <h2 class="font-display text-lg font-bold">Terbitkan Pengumuman</h2>
                 <div>
-                    <label class="block text-xs font-semibold mb-1">Judul</label>
-                    <input type="text" name="title" required class="w-full rounded-lg border border-line px-3 py-2 text-sm">
+                    <label for="announcement-title" class="block text-xs font-semibold mb-1">Judul</label>
+                    <input id="announcement-title" type="text" name="title" value="{{ old('title') }}" required class="w-full rounded-lg border border-line px-3 py-2 text-sm">
                 </div>
                 <div class="grid sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold mb-1">Kategori</label>
-                        <input type="text" name="category" placeholder="Rekrutmen / Tata Kelola" required class="w-full rounded-lg border border-line px-3 py-2 text-sm">
+                        <label for="announcement-category" class="block text-xs font-semibold mb-1">Kategori</label>
+                        <input id="announcement-category" type="text" name="category" value="{{ old('category') }}" placeholder="Rekrutmen / Tata Kelola" required class="w-full rounded-lg border border-line px-3 py-2 text-sm">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold mb-1">Periode</label>
-                        <select name="period_id" class="w-full rounded-lg border border-line px-3 py-2 text-sm">
+                        <label for="announcement-period" class="block text-xs font-semibold mb-1">Periode</label>
+                        <select id="announcement-period" name="period_id" class="w-full rounded-lg border border-line px-3 py-2 text-sm">
                             <option value="">-- Umum --</option>
                             @foreach($periods as $period)
-                                <option value="{{ $period->id }}">{{ $period->name }}</option>
+                                <option value="{{ $period->id }}" @selected((string) old('period_id') === (string) $period->id)>{{ $period->name }}</option>
                             @endforeach
                         </select>
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold mb-1">Tanggal Terbit (opsional)</label>
-                    <input type="datetime-local" name="published_at" class="w-full rounded-lg border border-line px-3 py-2 text-sm">
+                    <label for="announcement-published-at" class="block text-xs font-semibold mb-1">Tanggal Terbit (opsional)</label>
+                    <input id="announcement-published-at" type="datetime-local" name="published_at" value="{{ old('published_at') }}" class="w-full rounded-lg border border-line px-3 py-2 text-sm">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold mb-1">Ringkasan</label>
-                    <textarea name="excerpt" rows="2" required class="w-full rounded-lg border border-line px-3 py-2 text-sm"></textarea>
+                    <label for="announcement-excerpt" class="block text-xs font-semibold mb-1">Ringkasan</label>
+                    <textarea id="announcement-excerpt" name="excerpt" rows="2" required class="w-full rounded-lg border border-line px-3 py-2 text-sm">{{ old('excerpt') }}</textarea>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold mb-1">Isi Pengumuman</label>
-                    <textarea name="content" rows="5" required class="w-full rounded-lg border border-line px-3 py-2 text-sm"></textarea>
+                    <label for="announcement-content" class="block text-xs font-semibold mb-1">Isi Pengumuman</label>
+                    <textarea id="announcement-content" name="content" rows="5" required class="w-full rounded-lg border border-line px-3 py-2 text-sm">{{ old('content') }}</textarea>
+                </div>
+                <div>
+                    <label for="announcement-flyer" class="block text-xs font-semibold mb-1">Flyer Pengumuman (opsional, JPG/PNG/WebP, maks 4 MB)</label>
+                    <input id="announcement-flyer" type="file" name="flyer" accept="image/jpeg,image/png,image/webp" class="w-full text-xs">
+                    <p class="mt-1.5 text-xs text-text-muted leading-relaxed">
+                        Pastikan tidak ada nomor telepon pribadi, rekening, QR pribadi, atau NPM yang terbaca di gambar.
+                    </p>
+                    @error('flyer')
+                        <p class="mt-1 text-xs font-semibold text-link">{{ $message }}</p>
+                    @enderror
                 </div>
                 <div class="flex flex-wrap gap-4 text-sm">
                     <label class="inline-flex items-center gap-2">
-                        <input type="checkbox" name="is_pinned" value="1" class="rounded border-line">
+                        <input type="checkbox" name="is_pinned" value="1" @checked(old('is_pinned')) class="rounded border-line">
                         <span>Sematkan di atas</span>
                     </label>
                     <label class="inline-flex items-center gap-2">
-                        <input type="checkbox" name="is_published" value="1" checked class="rounded border-line">
+                        <input type="checkbox" name="is_published" value="1" @checked(old('is_published', true)) class="rounded border-line">
                         <span>Publikasikan</span>
                     </label>
                 </div>
@@ -57,13 +68,18 @@
         <div class="lg:col-span-7 space-y-3">
             @foreach($announcements as $item)
                 <div class="rounded-2xl border border-line bg-white p-5 flex flex-wrap items-center justify-between gap-4">
-                    <div>
-                        <div class="font-mono text-xs text-brand-700 font-semibold">
-                            {{ $item->category }} &middot; {{ optional($item->published_at)->translatedFormat('d M Y H:i') }}
-                            @if($item->is_pinned) &middot; PINNED @endif
-                            @if(! $item->is_published) &middot; DRAFT @endif
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        @if($item->attachment_url)
+                            <img src="{{ $item->attachment_url }}" alt="Flyer {{ $item->title }}" class="h-16 w-12 rounded-lg object-cover border border-line bg-bg-soft shrink-0">
+                        @endif
+                        <div class="min-w-0">
+                            <div class="font-mono text-xs text-brand-700 font-semibold">
+                                {{ $item->category }} &middot; {{ optional($item->published_at)->translatedFormat('d M Y H:i') }}
+                                @if($item->is_pinned) &middot; PINNED @endif
+                                @if(! $item->is_published) &middot; DRAFT @endif
+                            </div>
+                            <div class="font-display font-bold text-ink-950 mt-0.5 truncate">{{ $item->title }}</div>
                         </div>
-                        <div class="font-display font-bold text-ink-950 mt-0.5">{{ $item->title }}</div>
                     </div>
                     <div class="flex items-center gap-2">
                         <a href="{{ route('admin.pengumuman.edit', $item) }}" class="rounded-lg border border-line px-3 py-1.5 text-xs font-semibold">Edit</a>

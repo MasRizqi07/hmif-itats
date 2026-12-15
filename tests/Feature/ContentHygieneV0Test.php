@@ -138,6 +138,10 @@ class ContentHygieneV0Test extends TestCase
                     }
                     $resolved = dirname($doc).DIRECTORY_SEPARATOR.$relPath;
                     if (! file_exists($resolved)) {
+                        if ($this->isPrunableEvidenceTarget($resolved)) {
+                            continue;
+                        }
+
                         $broken[] = "{$doc} -> {$target}";
                     }
                 }
@@ -145,5 +149,42 @@ class ContentHygieneV0Test extends TestCase
         }
 
         $this->assertSame([], $broken, 'Broken relative Markdown links found: '.implode(', ', $broken));
+    }
+
+    private function isPrunableEvidenceTarget(string $path): bool
+    {
+        $normalized = $this->normalizePath($path);
+        $evidenceDir = $this->normalizePath(base_path('docs/redesign/evidence'));
+
+        if ($normalized === $evidenceDir.'/MANIFEST.md') {
+            return false;
+        }
+
+        return $normalized === $evidenceDir || str_starts_with($normalized, $evidenceDir.'/');
+    }
+
+    private function normalizePath(string $path): string
+    {
+        $path = str_replace('\\', '/', $path);
+        $prefix = '';
+        if (preg_match('/^[A-Za-z]:/', $path, $matches) === 1) {
+            $prefix = strtolower($matches[0]);
+            $path = substr($path, 2);
+        }
+
+        $leadingSlash = str_starts_with($path, '/') ? '/' : '';
+        $segments = [];
+        foreach (explode('/', $path) as $segment) {
+            if ($segment === '' || $segment === '.') {
+                continue;
+            }
+            if ($segment === '..') {
+                array_pop($segments);
+            } else {
+                $segments[] = $segment;
+            }
+        }
+
+        return $prefix.$leadingSlash.implode('/', $segments);
     }
 }

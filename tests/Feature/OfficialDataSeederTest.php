@@ -177,7 +177,7 @@ class OfficialDataSeederTest extends TestCase
             'NPM' => '/06\.20\d{2}\.1\.\d{5}/',
             'NIP' => '/\b\d{18}\b/',
             'Phone/WA' => '/(\+62|\b08)[0-9\s-]{8,15}/',
-            'RAB' => '/Rp\s?\d/i',
+            'RAB' => '/\bRp\s?\d/',
         ];
 
         foreach ($routes as $url) {

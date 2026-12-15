@@ -40,7 +40,7 @@ Semua peran aktif dapat membuka `/admin` (**Ringkasan Sistem**). Izin modul lain
 | **Pengurus (Tanpa NPM)** | Nama, jabatan, divisi atau BPH Inti / jajaran pembina, urutan, dan foto profil |
 | **Program Kerja** | Daftar program kerja per periode & divisi, status pelaksanaan, target/realisasi tanggal, dan target peserta |
 | **Kegiatan & Agenda** | Kegiatan berfoto sampul, kategori, tanggal, lokasi, tautan pendaftaran, dan status terbit/draft |
-| **Pengumuman Resmi** | Pengumuman berbasis teks (judul, kategori, ringkasan, isi, jadwal terbit, sematkan, status terbit/draft) |
+| **Pengumuman Resmi** | Pengumuman berflyer (JPG/PNG/WebP maks 4 MB) atau teks, jadwal terbit, sematkan, status terbit/draft |
 | **Pesan Kontak** | Pesan masuk dari formulir `/kontak`, tombol **Tandai Dibaca**, dan **Hapus** |
 | **E-Voting & DPT** | Manajemen sesi pemilu, kandidat, impor DPT CSV, perubahan status sesi, dan ekspor CSV audit (lihat [PEMILU_RUNBOOK.md](PEMILU_RUNBOOK.md)) |
 | **Akun & Role Pengurus** | Membuat akun pengurus, mengubah peran, serta mengaktifkan/menonaktifkan akun (hanya `super_admin`) |
@@ -80,9 +80,7 @@ Semua peran aktif dapat membuka `/admin` (**Ringkasan Sistem**). Izin modul lain
 
 ### 3.2 Menerbitkan pengumuman (`Pengumuman Resmi`)
 
-> **Catatan penting perilaku aplikasi saat ini:** Formulir **Pengumuman Resmi** di panel admin (`/admin/pengumuman`) hanya menerima konten teks dan **belum memiliki kolom unggah gambar/flyer** (kolom `attachment_path` di basis data hanya dipakai untuk arsip flyer hasil impor `legacy:import`). Pengumuman baru dari panel admin otomatis tampil rapi dengan tata letak teks. Apabila di kemudian hari gambar flyer ditambahkan melalui pembaruan aset oleh Divisi 6, **pastikan tidak ada nomor telepon pribadi, rekening, QR pribadi, atau NPM yang terbaca** (rasio disarankan 4:5).
-
-1. Buka **Pengumuman Resmi** (`/admin/pengumuman`) lalu isi formulir **Terbitkan Pengumuman**:
+1. Buka **Pengumuman Resmi** (`/admin/pengumuman`) lalu isi formulir **Terbitkan Pengumuman** (atau klik **Edit** untuk mengganti/menghapus flyer pada pengumuman yang sudah ada):
 
 | Label di Panel | Nama Field | Wajib | Aturan & Batas Panjang |
 |---|---|---|---|
@@ -92,10 +90,12 @@ Semua peran aktif dapat membuka `/admin` (**Ringkasan Sistem**). Izin modul lain
 | **Tanggal Terbit (opsional)** | `published_at` | Tidak | Input `datetime-local` (`YYYY-MM-DDTHH:MM`). Jika dikosongkan, otomatis diisi waktu saat ini. Pengumuman bertanggal masa depan baru tampil di publik saat waktu tersebut tercapai |
 | **Ringkasan** | `excerpt` | Ya | Teks, maks **320 karakter** |
 | **Isi Pengumuman** | `content` | Ya | Teks, maks **15.000 karakter** |
+| **Flyer Pengumuman (opsional, JPG/PNG/WebP, maks 4 MB)** | `flyer` | Tidak | Satu berkas gambar **JPG, PNG, atau WebP** maks **4 MB (4.096 KB)**, rasio potret 4:5 disarankan; diproses lewat `MediaService` ke JPEG progresif lebar maks **1200 px** di `storage/app/public/announcements/` dan tampil otomatis di beranda (`x-flyer-card`), daftar (`/pengumuman`), dan halaman detail. Pada halaman **Edit**, flyer saat ini ditampilkan bersama pilihan **Ganti Flyer** dan centang **Hapus flyer saat ini** (`remove_flyer`); berkas lama otomatis dihapus dari disk saat diganti, dibuang, atau saat pengumuman dihapus |
 | **Sematkan di atas** | `is_pinned` | Tidak | Memprioritaskan pengumuman di bagian atas dan di kartu beranda bila tidak ada pemilu/kegiatan mendatang |
 | **Publikasikan** | `is_published` | Bawaan aktif | Hapus centang jika ingin menyimpan sebagai `DRAFT` |
 
-2. Klik **Simpan Pengumuman**. Gunakan **Sematkan di atas** hanya untuk satu atau dua pengumuman terpenting agar tampilan beranda tetap fokus.
+2. **Sebelum mengunggah flyer: pastikan tidak ada nomor telepon pribadi, rekening, QR pribadi, atau NPM yang terbaca di gambar.** Tutup bagian sensitif tersebut sebelum diunggah.
+3. Klik **Simpan Pengumuman**. Gunakan **Sematkan di atas** hanya untuk satu atau dua pengumuman terpenting agar tampilan beranda tetap fokus.
 
 ![Formulir Terbitkan Pengumuman dan daftar contoh di panel admin](img/admin-pengumuman.webp)
 
@@ -148,7 +148,7 @@ Periksa **Pesan Kontak** (`/admin/pesan`, 20 pesan per halaman) minimal dua kali
 
 ### 3.7 Akun pengurus & pengaturan portal (`super_admin` saja)
 
-- **Akun & Role Pengurus (`/admin/users`):** isi `Nama` (maks 120), `Email` (unik, maks 160), `Kata Sandi Awal` (validasi form menerima min 10 karakter, namun **wajib isi minimal 12 karakter sesuai SOP**), dan `Role`, lalu klik **Buat Akun**. Gunakan **Ubah** untuk mengganti peran dan **Nonaktifkan** / **Aktifkan** untuk mencabut/memulihkan akses (sistem mencegah Anda menonaktifkan atau menurunkan peran akun sendiri).
+- **Akun & Role Pengurus (`/admin/users`):** isi `Nama` (maks 120), `Email` (unik, maks 160), `Kata Sandi Awal (min 12 karakter)` (divalidasi sistem minimal **12 karakter** selaras dengan SOP dan `DatabaseSeeder`), dan `Role`, lalu klik **Buat Akun**. Untuk mengganti kata sandi akun yang sudah ada, buka **Ubah kata sandi (min 12 karakter)** pada kartu akun terkait, masukkan sandi baru minimal **12 karakter**, lalu klik **Simpan Sandi** (akun lama tidak dipaksa berganti sandi sampai diubah). Gunakan **Ubah** untuk mengganti peran dan **Nonaktifkan** / **Aktifkan** untuk mencabut/memulihkan akses (sistem mencegah Anda menonaktifkan atau menurunkan peran akun sendiri).
 - **Pengaturan Portal (`/admin/settings`):** mengatur identitas organisasi, kontak resmi, tautan sosial (tautan yang dikosongkan otomatis disembunyikan di footer agar tidak menjadi tautan mati), serta `Headline Hero Beranda` (maks 180) dan `Subjudul Hero Beranda` (maks 320).
 
 ## 4. Pergantian kabinet

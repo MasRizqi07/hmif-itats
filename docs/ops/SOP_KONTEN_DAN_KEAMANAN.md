@@ -9,13 +9,13 @@
 5. **Gambar:**
    - **Foto sampul kegiatan (`/admin/kegiatan`):** lanskap, ukuran berkas asli maksimal **3 MB** (sistem mengompresi otomatis ke JPEG lebar maks 1400 px).
    - **Foto profil pengurus (`/admin/members`) & kandidat pemilu (`/admin/pemilu`):** potret rasio 4:5 disarankan, ukuran asli maksimal **2 MB** (sistem mengompresi ke JPEG lebar maks 600 px / 700 px).
-   - **Flyer pengumuman:** form admin `/admin/pengumuman` saat ini berbasis teks (belum memiliki unggah berkas flyer). Bila flyer ditambahkan lewat pembaruan aset oleh Divisi 6, pakai rasio 4:5, hindari teks penting di tepi, dan pastikan bersih dari data pribadi.
+   - **Flyer pengumuman (`/admin/pengumuman`):** rasio potret 4:5 disarankan, format **JPG, PNG, atau WebP**, ukuran asli maksimal **4 MB** (sistem mengompresi ke JPEG lebar maks 1200 px); hindari teks penting di tepi dan pastikan bersih dari nomor pribadi, rekening, QR pribadi, atau NPM.
 6. **Kebijakan koreksi:** kesalahan diperbaiki segera dan dicatat di grup pengurus. Hapus konten hanya bila melanggar privasi atau tidak akurat secara fatal.
 7. **Identitas visual tetap:** Hitam, Pink, Putih. Poster Instagram memakai kit warna yang sama (lihat [DESIGN_V2.md](../redesign/DESIGN_V2.md) bagian 2).
 
 ## B. Akun dan kata sandi
 
-1. Kata sandi unik, **minimal 12 karakter** (meskipun form `/admin/users` menerima validasi minimum 10 karakter, seluruh akun pengurus wajib mengikuti standar SOP minimal 12 karakter; `DatabaseSeeder` memaksa minimal 12 karakter), disimpan di pengelola kata sandi tim. **Dilarang** mengirim kata sandi lewat WhatsApp, catatan tak terenkripsi, atau Git.
+1. Kata sandi unik, **minimal 12 karakter** (ditegakkan di `DatabaseSeeder` maupun form buat/ubah kata sandi pada `/admin/users`), disimpan di pengelola kata sandi tim. **Dilarang** mengirim kata sandi lewat WhatsApp, catatan tak terenkripsi, atau Git.
 2. Akun `super_admin` maksimal **2 orang**. Akun redaksi konten memakai `admin_kominfo`, pengelolaan struktur/proker memakai `admin_sekretariat`, dan pengelolaan e-voting memakai `panitia_pemilu` (matriks lengkap di [PANDUAN_ADMIN.md](PANDUAN_ADMIN.md)).
 3. **Daur hidup akun:** dibuat saat pengurus dilantik; dinonaktifkan (`Nonaktifkan`) di hari yang sama saat demisioner atau keluar. Akun nonaktif otomatis diputus sesinya oleh middleware `EnsureUserHasRole`.
 4. GitHub: 2FA wajib untuk semua anggota organisasi; hanya Divisi 6 dan Kahim yang punya hak admin repositori.

@@ -75,4 +75,5 @@ Seluruh panduan harian, tata kelola, dan referensi teknis serah terima tersimpan
   - [Cadangan, Pemulihan, dan Penanganan Insiden](ops/BACKUP_PEMULIHAN_INSIDEN.md) — jadwal backup, latihan restore, dan prosedur insiden
   - [Uji Pengguna "5 Mahasiswa"](ops/UJI_PENGGUNA.md) — skenario verifikasi kemudahan akses mahasiswa baru
   - [Templat Surat Permohonan Subdomain & Hosting](ops/SURAT_PERMOHONAN_HOSTING.md) — pengajuan ke UPT/Pusba kampus
+  - [Panduan Pemindahan ke Repositori Organisasi](ops/REPO_ORGANISASI.md) — langkah snapshot riwayat bersih, verifikasi pohon bersih, dan pengaturan GitHub Organization
 - **Tata Kelola Repositori:** [Panduan Kontribusi](../CONTRIBUTING.md) · [Kebijakan Keamanan](../SECURITY.md) · [Checklist Go-Live](redesign/GO_LIVE_CHECKLIST.md)

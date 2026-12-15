@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Announcement;
 use App\Models\Period;
 use App\Services\AuditLogger;
+use App\Services\MediaService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -13,6 +14,8 @@ use Illuminate\View\View;
 
 class AnnouncementController extends Controller
 {
+    public function __construct(private readonly MediaService $media) {}
+
     public function index(): View
     {
         $periods = Period::query()->orderByDesc('is_active')->orderByDesc('name')->get();
@@ -30,7 +33,16 @@ class AnnouncementController extends Controller
             'published_at' => ['nullable', 'date'],
             'excerpt' => ['required', 'string', 'max:320'],
             'content' => ['required', 'string', 'max:15000'],
+            'flyer' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+        ], [
+            'flyer.image' => 'Berkas flyer harus berupa gambar (JPG, PNG, atau WebP).',
+            'flyer.mimes' => 'Format flyer yang didukung hanya JPG, PNG, atau WebP.',
+            'flyer.max' => 'Ukuran berkas flyer maksimal 4 MB.',
         ]);
+
+        $attachmentPath = $request->hasFile('flyer')
+            ? $this->media->storeImage($request->file('flyer'), 'announcements', 1200)
+            : null;
 
         $announcement = Announcement::create([
             'period_id' => $validated['period_id'] ?? null,
@@ -40,11 +52,17 @@ class AnnouncementController extends Controller
             'published_at' => $validated['published_at'] ?? now(),
             'excerpt' => $validated['excerpt'],
             'content' => $validated['content'],
+            'attachment_path' => $attachmentPath,
             'is_pinned' => $request->boolean('is_pinned'),
             'is_published' => $request->boolean('is_published', true),
         ]);
 
-        AuditLogger::record('announcement.created', "Menerbitkan pengumuman {$announcement->title}", $announcement);
+        AuditLogger::record(
+            'announcement.created',
+            "Menerbitkan pengumuman {$announcement->title}",
+            $announcement,
+            ['flyer' => $attachmentPath !== null ? 'uploaded' : 'none']
+        );
 
         return redirect()->route('admin.pengumuman.index')->with('success', 'Pengumuman berhasil ditambahkan.');
     }
@@ -65,7 +83,25 @@ class AnnouncementController extends Controller
             'published_at' => ['nullable', 'date'],
             'excerpt' => ['required', 'string', 'max:320'],
             'content' => ['required', 'string', 'max:15000'],
+            'flyer' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+        ], [
+            'flyer.image' => 'Berkas flyer harus berupa gambar (JPG, PNG, atau WebP).',
+            'flyer.mimes' => 'Format flyer yang didukung hanya JPG, PNG, atau WebP.',
+            'flyer.max' => 'Ukuran berkas flyer maksimal 4 MB.',
         ]);
+
+        $attachmentPath = $pengumuman->attachment_path;
+        $flyerAction = 'unchanged';
+
+        if ($request->hasFile('flyer')) {
+            $this->media->deleteIfManaged($pengumuman->attachment_path);
+            $attachmentPath = $this->media->storeImage($request->file('flyer'), 'announcements', 1200);
+            $flyerAction = $pengumuman->attachment_path ? 'replaced' : 'uploaded';
+        } elseif ($request->boolean('remove_flyer') && $pengumuman->attachment_path) {
+            $this->media->deleteIfManaged($pengumuman->attachment_path);
+            $attachmentPath = null;
+            $flyerAction = 'removed';
+        }
 
         $pengumuman->update([
             'period_id' => $validated['period_id'] ?? null,
@@ -75,11 +111,17 @@ class AnnouncementController extends Controller
             'published_at' => $validated['published_at'] ?? $pengumuman->published_at ?? now(),
             'excerpt' => $validated['excerpt'],
             'content' => $validated['content'],
+            'attachment_path' => $attachmentPath,
             'is_pinned' => $request->boolean('is_pinned'),
             'is_published' => $request->boolean('is_published'),
         ]);
 
-        AuditLogger::record('announcement.updated', "Memperbarui pengumuman {$pengumuman->title}", $pengumuman);
+        AuditLogger::record(
+            'announcement.updated',
+            "Memperbarui pengumuman {$pengumuman->title}",
+            $pengumuman,
+            ['flyer' => $flyerAction]
+        );
 
         return redirect()->route('admin.pengumuman.index')->with('success', 'Pengumuman berhasil diperbarui.');
     }
@@ -87,9 +129,11 @@ class AnnouncementController extends Controller
     public function destroy(Announcement $pengumuman): RedirectResponse
     {
         $title = $pengumuman->title;
+        $hadFlyer = $pengumuman->attachment_path !== null;
+        $this->media->deleteIfManaged($pengumuman->attachment_path);
         $pengumuman->delete();
 
-        AuditLogger::record('announcement.deleted', "Menghapus pengumuman {$title}");
+        AuditLogger::record('announcement.deleted', "Menghapus pengumuman {$title}", null, ['had_flyer' => $hadFlyer]);
 
         return redirect()->route('admin.pengumuman.index')->with('success', 'Pengumuman berhasil dihapus.');
     }

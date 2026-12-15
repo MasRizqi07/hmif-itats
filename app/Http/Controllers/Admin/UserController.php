@@ -25,8 +25,11 @@ class UserController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'email', 'max:160', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:10'],
+            'password' => ['required', 'string', 'min:12'],
             'role' => ['required', Rule::in(array_keys(User::ROLES))],
+        ], [
+            'password.required' => 'Kata sandi wajib diisi.',
+            'password.min' => 'Kata sandi minimal 12 karakter sesuai kebijakan keamanan HMIF ITATS.',
         ]);
 
         $user = User::create([
@@ -41,6 +44,24 @@ class UserController extends Controller
         AuditLogger::record('user.created', "Menambahkan akun pengurus {$user->email} ({$user->role})", $user);
 
         return redirect()->route('admin.users.index')->with('success', 'Akun pengurus baru berhasil dibuat.');
+    }
+
+    public function updatePassword(Request $request, User $user): RedirectResponse
+    {
+        $validated = $request->validate([
+            'password' => ['required', 'string', 'min:12'],
+        ], [
+            'password.required' => 'Kata sandi baru wajib diisi.',
+            'password.min' => 'Kata sandi minimal 12 karakter sesuai kebijakan keamanan HMIF ITATS.',
+        ]);
+
+        $user->update([
+            'password' => Hash::make($validated['password']),
+        ]);
+
+        AuditLogger::record('user.password_updated', "Memperbarui kata sandi akun pengurus {$user->email}", $user);
+
+        return redirect()->route('admin.users.index')->with('success', "Kata sandi akun {$user->email} berhasil diperbarui.");
     }
 
     public function toggleActive(Request $request, User $user): RedirectResponse

@@ -11,7 +11,7 @@ Dokumen ini memetakan arsitektur aplikasi **Portal HMIF ITATS** berdasarkan kode
 | **Backend & Framework** | PHP `>= 8.2`, Laravel `12.x` (`composer.json`), SSR Blade penuh tanpa SPA/framework JS |
 | **Frontend & Aset** | Tailwind CSS `v4` (`@tailwindcss/vite`), Vite `^7`, font lokal `@fontsource-variable` (`Bricolage Grotesque`, `Instrument Sans`, `Fraunces`), dan 1 skrip vanilla ([resources/js/app.js](../resources/js/app.js)) |
 | **Basis Data** | Produksi wajib **MySQL/MariaDB (InnoDB)** (mendukung `SELECT ... FOR UPDATE`); pengujian lokal/CI memakai SQLite |
-| **Middleware & Routing** | [routes/web.php](../routes/web.php) (`74` rute di `local`, `73` di `production`), alias middleware `role` → [EnsureUserHasRole.php](../app/Http/Middleware/EnsureUserHasRole.php) di [bootstrap/app.php](../bootstrap/app.php), rute kesehatan `/up` |
+| **Middleware & Routing** | [routes/web.php](../routes/web.php) (`75` rute di `local`, `74` di `production`), alias middleware `role` → [EnsureUserHasRole.php](../app/Http/Middleware/EnsureUserHasRole.php) di [bootstrap/app.php](../bootstrap/app.php), rute kesehatan `/up` |
 | **Layanan Domain (`app/Services/`)** | [VoterIdentifier.php](../app/Services/VoterIdentifier.php) (normalisasi, HMAC-SHA256 via `APP_KEY`, masking), [MediaService.php](../app/Services/MediaService.php) (kompresi GD JPEG progresif kualitas 82 ke disk `public`), [AuditLogger.php](../app/Services/AuditLogger.php) (pencatatan mutasi admin ke `activity_logs`) |
 | **View Composer Global** | [AppServiceProvider.php](../app/Providers/AppServiceProvider.php) membagikan `$orgSettings`, `$activePeriod`, dan `$openElection` sekali per request (di-cache pada `request()->attributes`) ke `layouts.*`, `partials.*`, `components.*`, dan `pages.*` |
 | **Konfigurasi Katalog** | [config/merchandise.php](../config/merchandise.php) dievaluasi menurut tanggal zona `Asia/Jakarta` di [MerchandiseController.php](../app/Http/Controllers/MerchandiseController.php) |
@@ -87,7 +87,7 @@ Seluruh grup `/admin` dilindungi `middleware(['auth', 'role'])`. Izin lanjutan d
 | `role:super_admin,admin_sekretariat` | `/admin/periods*`, `/admin/divisions*`, `/admin/members*`, `/admin/proker*` | CRUD (`index`, `store`, `edit`, `update`, `destroy`; khusus `periods` memakai `activate` tanpa `destroy`) |
 | `role:super_admin,admin_sekretariat,admin_kominfo` | `/admin/kegiatan*`, `/admin/pengumuman*`, `/admin/pesan*` | CRUD kegiatan & pengumuman; daftar, `read`, dan `destroy` pesan kontak |
 | `role:super_admin,panitia_pemilu` | `/admin/pemilu*` | Daftar, buat draft, detail, ubah status (`PATCH /status`), tambah kandidat (`POST /candidates`), impor DPT CSV (`POST /voters-import`), ekspor CSV audit (`GET /export`) |
-| `role:super_admin` | `/admin/users*`, `/admin/settings` | Buat akun, ubah role (`PATCH /role`), aktif/nonaktifkan (`PATCH /toggle`), sunting pengaturan portal (`GET`/`PUT /settings`) |
+| `role:super_admin` | `/admin/users*`, `/admin/settings` | Buat akun, ubah role (`PATCH /role`), ubah kata sandi min 12 karakter (`PATCH /password`), aktif/nonaktifkan (`PATCH /toggle`), sunting pengaturan portal (`GET`/`PUT /settings`) |
 
 ---
 
@@ -102,7 +102,7 @@ Terdapat `12` berkas migrasi di `database/migrations/` yang membentuk `7` tabel 
 | `board_members` | `period_id` (cascade), `division_id` nullable (nullOnDelete) | **Tidak memiliki kolom NPM/NIP/telepon.** `division_id = NULL` + `is_core = true` adalah BPH Inti; `division_id = NULL` + `is_core = false` adalah Pelindung/Penasihat/Pembina |
 | `work_programs` | `period_id`, `division_id` (cascade); unik `(period_id, slug)` | Status: `planned`, `in_progress`, `completed` |
 | `activities` | `period_id` (cascade), `work_program_id` nullable (nullOnDelete); `slug` unik | Validasi tanggal `2020-01-01` s.d. `2035-12-31` |
-| `announcements` | `period_id` nullable (nullOnDelete); `slug` unik | `attachment_path` untuk arsip flyer `legacy:import`; `published_at` mendukung penjadwalan terbit |
+| `announcements` | `period_id` nullable (nullOnDelete); `slug` unik | `attachment_path` untuk flyer unggahan panel admin (`MediaService`, disk `public`) maupun arsip `legacy:import`; `published_at` mendukung penjadwalan terbit |
 | `contact_messages` | — | Menyimpan pesan dari `/kontak` (`status`: `unread`/`read`) |
 | `organization_settings` | `key` unik (`80`) | Key-value ter-cache (`OrganizationSetting::allCached()`); menyimpan teks portal, tagline divisi, jadwal proker, Visi/Misi Prodi, dan penanda `legacy_import_reboot_completed_at` |
 | `activity_logs` | `user_id` → `users` nullable (nullOnDelete) | Jejak audit mutasi admin (login, logout, CRUD, status pemilu, ekspor audit) |
@@ -219,11 +219,11 @@ sequenceDiagram
 
 ### 7.1 Suite Pengujian PHPUnit (`tests/`)
 
-Total `18` berkas tes (`17` Feature + `1` Unit, `78` kasus tes):
+Total `19` berkas tes (`18` Feature + `1` Unit, `82` kasus tes):
 
 | Kategori | Berkas Tes |
 |---|---|
-| **Keamanan & RBAC Admin** | `AdminRbacTest`, `DatabaseSeederSecurityTest` |
+| **Keamanan, RBAC & Operasional** | `AdminRbacTest`, `DatabaseSeederSecurityTest`, `OperationalReadinessV8Test` (flyer pengumuman `AC-A1`, sandi min 12 karakter `AC-A2`, unggah sampul kegiatan & potret pengurus `AC-A3`) |
 | **E-Voting & Alur Panitia** | `EVotingSecurityTest`, `AdminElectionWorkflowTest` |
 | **Data Resmi & Arsip Legacy** | `OfficialDataSeederTest`, `LegacyImportV3Test`, `ContentRestorationV4Test` |
 | **Desain, Token & Komponen** | `ThemeTokensV1Test`, `ComponentsV2Test`, `StatStripComponentTest`, `StyleguideTest`, `AntiSlopComprehensiveUpgradeTest` |
