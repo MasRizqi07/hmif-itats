@@ -76,7 +76,7 @@ Mengikuti temuan audit V0–V5 pada [PRD_V2_ADDENDUM.md](PRD_V2_ADDENDUM.md):
 
 ## Dokumen Operasional & Kesiapan Serah-Terima (`V7` – `V8`)
 
-Mengikuti laporan [V7-report.md](reports/V7-report.md) dan [PRD_V2_ADDENDUM_2.md](PRD_V2_ADDENDUM_2.md):
+Mengikuti laporan [V7-report.md](reports/V7-report.md), [V8-report.md](reports/V8-report.md), dan [PRD_V2_ADDENDUM_2.md](PRD_V2_ADDENDUM_2.md):
 
 1. **Paket Operasional & Arsitektur (`V7`):** Menempatkan dan memverifikasi seluruh panduan di `docs/ops/` (`PANDUAN_ADMIN.md`, `SOP_KONTEN_DAN_KEAMANAN.md`, `PEMILU_RUNBOOK.md`, `BACKUP_PEMULIHAN_INSIDEN.md`, `UJI_PENGGUNA.md`, `SURAT_PERMOHONAN_HOSTING.md`), [ARCHITECTURE.md](../ARCHITECTURE.md), [PROJECT_STATUS.md](../PROJECT_STATUS.md), [CONTRIBUTING.md](../../CONTRIBUTING.md), [SECURITY.md](../../SECURITY.md), templat `.github/*`, `6` tangkapan layar admin bebas PII (`docs/ops/img/`), serta skrip ad hoc uji paralel e-voting [parallel-vote-test.mjs](../ops/tools/parallel-vote-test.mjs).
 2. **Unggah Flyer Pengumuman (`AC-A1`, tanpa migrasi):** Menambahkan unggah, pratinjau, ganti, dan hapus flyer (`JPG/PNG/WebP`, maks `4 MB`) di [Admin\AnnouncementController.php](../../app/Http/Controllers/Admin/AnnouncementController.php) dan form `/admin/pengumuman` melalui `MediaService` ke disk `public` (`attachment_path`), menghapus berkas lama saat diganti/dibuang/dihapus, menampilkan catatan privasi pada form, mencatat audit log, dan menampilkannya pada `x-flyer-card`, `x-announcement-row`, dan detail publik (`OperationalReadinessV8Test`).
