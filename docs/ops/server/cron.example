@@ -1,0 +1,16 @@
+# ==============================================================================
+# Contoh Entri Crontab — Portal HMIF ITATS
+# STATUS: UNVERIFIED (butuh server) — belum diuji di daemon cron Linux nyata.
+# Pasang sebagai user aplikasi (bukan root bila memungkinkan), mis. `crontab -e`.
+# Sesuaikan jalur /var/www/hmif-itats dan /etc/hmif-itats sesuai server.
+# ==============================================================================
+
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+CRON_TZ=Asia/Jakarta
+
+# 1. Laravel task scheduler (wajib tiap menit)
+* * * * * cd /var/www/hmif-itats && /usr/bin/php artisan schedule:run >> /var/www/hmif-itats/storage/logs/scheduler.log 2>&1
+
+# 2. Cadangan database harian jam 02:15 WIB (retensi 14 harian + 8 mingguan)
+15 2 * * * MYSQL_DEFAULTS_FILE=/etc/hmif-itats/my-backup.cnf DB_NAME=hmif_itats BACKUP_ROOT=/var/backups/hmif-itats /var/www/hmif-itats/docs/ops/server/backup-db.sh >> /var/log/hmif-itats-backup.log 2>&1

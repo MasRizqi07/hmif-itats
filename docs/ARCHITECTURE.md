@@ -219,11 +219,11 @@ sequenceDiagram
 
 ### 7.1 Suite Pengujian PHPUnit (`tests/`)
 
-Total `19` berkas tes (`18` Feature + `1` Unit, `82` kasus tes):
+Total `20` berkas tes (`19` Feature + `1` Unit, `86` kasus tes):
 
 | Kategori | Berkas Tes |
 |---|---|
-| **Keamanan, RBAC & Operasional** | `AdminRbacTest`, `DatabaseSeederSecurityTest`, `OperationalReadinessV8Test` (flyer pengumuman `AC-A1`, sandi min 12 karakter `AC-A2`, unggah sampul kegiatan & potret pengurus `AC-A3`) |
+| **Keamanan, RBAC & Operasional** | `AdminRbacTest`, `DatabaseSeederSecurityTest`, `OperationalReadinessV8Test` (flyer pengumuman `AC-A1`, sandi min 12 karakter `AC-A2`, unggah sampul kegiatan & potret pengurus `AC-A3`), `FinalHandoverV9Test` (hapus foto tanpa mengganti `AC-B5`, menu admin `< 1024 px` `AC-B6`, `<datalist>` kategori & pita Gabung HMIF case-insensitive `AC-B7`) |
 | **E-Voting & Alur Panitia** | `EVotingSecurityTest`, `AdminElectionWorkflowTest` |
 | **Data Resmi & Arsip Legacy** | `OfficialDataSeederTest`, `LegacyImportV3Test`, `ContentRestorationV4Test` |
 | **Desain, Token & Komponen** | `ThemeTokensV1Test`, `ComponentsV2Test`, `StatStripComponentTest`, `StyleguideTest`, `AntiSlopComprehensiveUpgradeTest` |

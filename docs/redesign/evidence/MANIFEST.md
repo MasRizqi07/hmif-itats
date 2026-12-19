@@ -174,3 +174,9 @@ Daftar lengkap berkas bukti visual, JSON audit, dan skrip verifikasi di bawah do
 | docs/redesign/evidence/V8/pengumuman-flyer-1280-light.webp | 57.17 | dea1379ffd646859d6ade8f0f843fbd1e2432ab54393a2ad2997451f66556db1 | 9b338de |
 | docs/redesign/evidence/V8/pengumuman-flyer-360-dark.webp | 48.64 | 11f64b074216d3149a811d9d0ad85d9f42ae77518b929b32df4c671ec4e11d70 | 9b338de |
 | docs/redesign/evidence/V8/pengumuman-flyer-360-light.webp | 48.90 | eccf7260a4d0dadbb22aef53be14f707cdf665bcc1ab29d6071ae1be057a347c | 9b338de |
+| docs/redesign/evidence/V9/admin-kegiatan-edit-1280-light.webp | 42.55 | af04e5f113a5ce251bf069ba364d73f04825859762e92fa6654dbd41920bbabb | a164cd9 |
+| docs/redesign/evidence/V9/admin-members-edit-360-dark.webp | 21.88 | 8413da89c96f7c6056bc07d9916439dc09e598cafc98a57f92c024cb2968f52b | a164cd9 |
+| docs/redesign/evidence/V9/admin-menu-closed-360-light.webp | 20.57 | 2b7ec11d4a51c6880b6cbc4fbb16b313262a5478c6c0c4d6d8298002c0a78de5 | a164cd9 |
+| docs/redesign/evidence/V9/admin-menu-desktop-1280-light.webp | 36.41 | 1135fc3c998a1d5afcb1e0e17e48b5c00ae973d1af625e702d4087f3443851b7 | a164cd9 |
+| docs/redesign/evidence/V9/admin-menu-open-360-dark.webp | 35.83 | b8dfb57ec1ab3faebec4664d2cec692e24649cd392c4d414b0c2d03c7f0d5af9 | a164cd9 |
+| docs/redesign/evidence/V9/home-gabung-hmif-1280-light.webp | 186.14 | 05fe8dae7d5a4af9cbdce365171a0f027ba1ab0efc82ba2dbf7ebedf965f7360 | a164cd9 |

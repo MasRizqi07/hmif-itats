@@ -48,6 +48,8 @@ Semua peran aktif dapat membuka `/admin` (**Ringkasan Sistem**). Izin modul lain
 
 ![Tampilan Ringkasan Sistem dan menu panel admin HMIF ITATS](img/admin-dashboard.webp)
 
+> **Catatan tampilan HP (`< 1024 px`):** pada layar sempit, menu samping otomatis diringkas ke tombol **Menu** di kanan atas agar konten langsung terlihat. Klik **Menu** untuk membuka/menutup daftar menu, atau tekan `Esc` untuk menutup dan mengembalikan fokus ke tombol **Menu**. Pada layar desktop (`>= 1024 px`), menu samping tampil tetap di sebelah kiri.
+
 ## 3. Tugas rutin
 
 ### 3.1 Menerbitkan kegiatan (`Kegiatan & Agenda`)
@@ -59,20 +61,20 @@ Semua peran aktif dapat membuka `/admin` (**Ringkasan Sistem**). Izin modul lain
 | **Periode** | `period_id` | Ya | Pilih periode kepengurusan yang tersedia |
 | **Terkait Proker (opsional)** | `work_program_id` | Tidak | Pilih proker terkait atau `-- Tidak terikat --` |
 | **Judul Kegiatan** | `title` | Ya | Teks, maks **180 karakter** (slug URL dibuat otomatis) |
-| **Kategori** | `category` | Ya | Teks bebas, maks **64 karakter** (contoh: `Akademik`, `Kaderisasi`, `Sosial`, `Minat & Bakat`, `Kemahasiswaan`, `Organisasi`, `Kompetisi`, `Rekrutmen`) |
+| **Kategori** | `category` | Ya | Teks dengan saran otomatis (`<datalist>`), maks **64 karakter** (saran bawaan: `Rekrutmen`, `Akademik`, `Kaderisasi`, `Kompetisi`, `Sosial`, `Minat & Bakat`, `Kemahasiswaan`, `Kegiatan`) |
 | **Tanggal Kegiatan** | `event_date` | Ya | Input kalender `YYYY-MM-DD`, rentang tervalidasi **2020-01-01 s.d. 2035-12-31** |
 | **Lokasi** | `location` | Tidak | Teks, maks **180 karakter** |
 | **Ringkasan Singkat** | `summary` | Ya | Teks, maks **320 karakter** (tampil di kartu daftar & meta deskripsi) |
 | **Konten Lengkap** | `content` | Ya | Teks, maks **15.000 karakter** |
 | **Link Pendaftaran (opsional)** | `registration_url` | Tidak | URL valid (`https://...`), maks **255 karakter** |
-| **Foto Sampul (opsional, maks 3 MB)** | `cover` | Tidak | Berkas gambar maks **3 MB (3.072 KB)**; otomatis dikonversi/dikompresi ke JPEG progresif lebar maks **1400 px** di `storage/app/public/activities/`. Tanpa foto, memakai foto cadangan bawaan |
+| **Foto Sampul (opsional, maks 3 MB)** | `cover` | Tidak | Berkas gambar maks **3 MB (3.072 KB)**; otomatis dikonversi/dikompresi ke JPEG progresif lebar maks **1400 px** di `storage/app/public/activities/`. Pada halaman **Edit**, tersedia pratinjau dan kotak centang **Hapus foto saat ini** (`remove_cover`) untuk menghapus berkas dari disk tanpa mengganti; halaman publik kembali ke gambar bawaan |
 | **Publikasikan langsung** | `is_published` | Bawaan aktif | Dicentang otomatis saat tambah; **hapus centang jika ingin menyimpan sebagai `(DRAFT)` dulu** |
 
 2. Klik **Simpan Kegiatan**. Jika masih perlu tinjauan, hapus centang **Publikasikan langsung** terlebih dahulu, lalu centang **Publikasikan** di halaman **Edit** setelah foto dan tanggal dipastikan benar. Pratinjau di `/kegiatan`.
 3. **Kategori & pemicu pita `"Gabung HMIF"` di beranda:**
    - Pita gelap bagian bawah beranda (dan tombol sekunder di hero saat ada kegiatan terbit) otomatis berubah dari *"Ikuti kabar terbaru"* menjadi **"Gabung HMIF"** apabila terdapat kegiatan **terbit** dengan `Tanggal Kegiatan >= hari ini` yang memenuhi salah satu kriteria:
-     1. **Kategori** diisi tepat **`Rekrutmen`**, atau
-     2. **Judul Kegiatan** mengandung kata **`Open Recruitment`** atau **`Rekrutmen`**.
+     1. **Kategori** bernilai **`Rekrutmen`** (pencocokan **tidak peka huruf besar/kecil dan mengabaikan spasi tepi**, mis. `rekrutmen`, ` Rekrutmen `, `REKRUTMEN`), atau
+     2. **Judul Kegiatan** mengandung kata **`Open Recruitment`** atau **`Rekrutmen`** (tidak peka huruf).
    - Jika **Link Pendaftaran** diisi, tombol `"Gabung HMIF"` mengarah ke URL tersebut; jika kosong, mengarah ke halaman detail `/kegiatan/{slug}`.
 4. **Kartu "Sedang berlangsung" di beranda (`resolveNowCard`):** sistem memilih otomatis satu sorotan teratas berdasarkan urutan prioritas: (1) Pemilu yang sedang dibuka dalam jadwal, (2) Kegiatan terbit terdekat dengan tanggal hari ini atau mendatang, (3) Pengumuman terbit yang disematkan (`Sematkan di atas`), (4) Kegiatan terbit terakhir, atau (5) Kartu perkenalan kabinet apabila belum ada kegiatan maupun pengumuman.
 
@@ -85,7 +87,7 @@ Semua peran aktif dapat membuka `/admin` (**Ringkasan Sistem**). Izin modul lain
 | Label di Panel | Nama Field | Wajib | Aturan & Batas Panjang |
 |---|---|---|---|
 | **Judul** | `title` | Ya | Teks, maks **180 karakter** |
-| **Kategori** | `category` | Ya | Teks bebas, maks **64 karakter** (contoh: `Rekrutmen`, `Tata Kelola`, `Pemilu`, `Akademik`, `Kompetisi`, `Sosial`) |
+| **Kategori** | `category` | Ya | Teks dengan saran otomatis (`<datalist>`), maks **64 karakter** (saran bawaan: `Rekrutmen`, `Tata Kelola`, `Akademik`, `Kompetisi`, `Pelatihan`, `Organisasi`, `Sosial`, `Pemilu`, `Merchandise`, `Kegiatan`) |
 | **Periode** | `period_id` | Tidak | Pilih `-- Umum --` atau periode tertentu |
 | **Tanggal Terbit (opsional)** | `published_at` | Tidak | Input `datetime-local` (`YYYY-MM-DDTHH:MM`). Jika dikosongkan, otomatis diisi waktu saat ini. Pengumuman bertanggal masa depan baru tampil di publik saat waktu tersebut tercapai |
 | **Ringkasan** | `excerpt` | Ya | Teks, maks **320 karakter** |
@@ -134,7 +136,7 @@ Semua peran aktif dapat membuka `/admin` (**Ringkasan Sistem**). Izin modul lain
 | **Jabatan** | `position` | Ya | Teks, maks **120 karakter** (contoh: `Ketua Umum`, `Koordinator Divisi`, `Anggota`) |
 | **Urutan** | `sort_order` | Ya | Angka bulat **0 s.d. 999** (bawaan `1`; angka kecil tampil lebih dulu) |
 | **Termasuk BPH Inti** | `is_core` | Tidak | Centang untuk BPH Inti (tampil di kelompok BPH pada `/struktur` dan `/about`). Jika divisi kosong **dan** tidak dicentang, tampil di kelompok Pelindung/Penasihat/Pembina |
-| **Foto Profil (opsional, maks 2 MB)** | `photo` | Tidak | Berkas gambar maks **2 MB (2.048 KB)**, rasio potret 4:5 disarankan; otomatis dikompresi JPEG lebar maks **600 px** di `storage/app/public/members/`. Tanpa foto, publik menampilkan monogram inisial |
+| **Foto Profil (opsional, maks 2 MB)** | `photo` | Tidak | Berkas gambar maks **2 MB (2.048 KB)**, rasio potret 4:5 disarankan; otomatis dikompresi JPEG lebar maks **600 px** di `storage/app/public/members/`. Pada halaman **Edit**, tersedia pratinjau dan kotak centang **Hapus foto saat ini** (`remove_photo`) untuk menghapus berkas dari disk tanpa mengganti; halaman publik otomatis kembali ke monogram inisial |
 
 2. Klik **Simpan Pengurus** / **Simpan**. **Jangan mengisi NPM, NIP, nomor telepon, atau email pribadi di kolom mana pun.**
 
