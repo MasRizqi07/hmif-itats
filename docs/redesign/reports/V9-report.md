@@ -239,7 +239,44 @@ Status AC-B8: **`VERIFIED`** (dokumen siap pakai). Status AC-B9: **`PARTIAL` —
 
 ## 6. AC-B10 — Dry Run Pohon Bersih Ulang (Di Luar Repositori)
 
-*(Akan diisi dengan keluaran mentah langsung dari eksekusi AC-B10 segera setelah commit laporan ini diverifikasi di pohon bersih.)*
+Dry run dijalankan di folder sementara di luar repositori menggunakan perintah persis [docs/ops/REPO_ORGANISASI.md](../../ops/REPO_ORGANISASI.md) dengan `composer.lock` terbaru (pasca AC-B1), `docs/redesign/evidence/**` dipangkas kecuali `MANIFEST.md`, termasuk `Copy-Item .env.example .env` + `php artisan key:generate`, lalu folder sementara dihapus bersih:
+
+```text
+CLEAN_TREE_FILES_BEFORE_INSTALL: 499
+CLEAN_TREE_BYTES_BEFORE_INSTALL: 20252752 (19.31 MiB)
+EXISTS[.github\workflows\ci.yml]: True | EXISTS[.github\CODEOWNERS]: True
+EXISTS[docs\redesign\CHANGELOG.md]: True | EXISTS[docs\redesign\PRD_V2_ADDENDUM_3.md]: True
+EXISTS[docs\redesign\evidence\MANIFEST.md]: True | EXISTS[docs\ops\REPO_ORGANISASI.md]: True
+EXISTS[docs\ops\STAGING_TEST.md]: True | EXISTS[docs\ops\server\* (4 berkas)]: True
+ABSENT[docs\redesign\source, reference, legacy/raw, legacy/intake, legacy/review-sheets, LICENSE]: True
+
+COMPOSER_INSTALL_EXIT: 0
+COMPOSER_AUDIT_EXIT: 0 (No security vulnerability advisories found.)
+NPM_CI_EXIT: 0
+NPM_AUDIT_EXIT: 0 (found 0 vulnerabilities)
+NPM_BUILD_EXIT: 0 (built in 256ms)
+KEY_GEN_EXIT: 0 (Application key set successfully.)
+PINT_EXIT: 0 ({"tool":"pint","result":"passed"})
+Tests:    86 passed (4138 assertions)
+Duration: 47.30s
+ARTISAN_TEST_EXIT: 0
+
+PDF_SOURCES_SCANNED: 3 (PDF_REF_COUNTS_IN_MEMORY: npm_tokens=68 nip_tokens=1 phone_tokens=40)
+CLEAN_TREE_TEXT_FILES_SCANNED: 266
+PDF_REF_MATCH_COUNTS: npm=0 nip=0 phone=0
+NPM_FILENAME_COUNT: 0
+PII_SCAN_EXIT: 0
+
+STAGED_FILES_COUNT: 499 | STAGED_IGNORED_LEAKS: 0 | GIT_COMMIT_EXIT: 0
+--- git count-objects -vH (initial loose) ---
+count: 567 | size: 17.57 MiB
+--- git count-objects -vH (after gc) ---
+in-pack: 567 | packs: 1 | size-pack: 17.50 MiB
+V9_DRY_RUN_STATUS: ALL_PASSED
+CLEANUP_DEST_EXISTS: False
+```
+
+Status AC-B10: **`VERIFIED`**.
 
 ---
 
@@ -252,7 +289,7 @@ php vendor/bin/pint --test                  -> {"tool":"pint","result":"passed"}
 npm run build                               -> built in 245ms (app-D6lYB_fN.css 54.00 kB, app-CNELFNJG.js 7.50 kB) (exit 0)
 composer audit --locked --no-interaction    -> No security vulnerability advisories found. (exit 0)
 npm audit --omit=dev                        -> found 0 vulnerabilities (exit 0)
-php artisan test                            -> 86 passed (4137 assertions) (exit 0)
+php artisan test                            -> 86 passed (4138 assertions) (exit 0)
 ```
 
 ### 7.2 Audit Kontras DOM (`0` Pelanggaran pada 140 Kombinasi)
