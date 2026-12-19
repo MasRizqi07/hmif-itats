@@ -14,14 +14,29 @@ use Illuminate\View\View;
 
 class AnnouncementController extends Controller
 {
+    /** @var list<string> */
+    private const DEFAULT_CATEGORIES = [
+        'Rekrutmen',
+        'Tata Kelola',
+        'Akademik',
+        'Kompetisi',
+        'Pelatihan',
+        'Organisasi',
+        'Sosial',
+        'Pemilu',
+        'Merchandise',
+        'Kegiatan',
+    ];
+
     public function __construct(private readonly MediaService $media) {}
 
     public function index(): View
     {
         $periods = Period::query()->orderByDesc('is_active')->orderByDesc('name')->get();
         $announcements = Announcement::query()->with('period')->orderByDesc('is_pinned')->latest('published_at')->get();
+        $categorySuggestions = $this->categorySuggestions();
 
-        return view('admin.pengumuman.index', compact('periods', 'announcements'));
+        return view('admin.pengumuman.index', compact('periods', 'announcements', 'categorySuggestions'));
     }
 
     public function store(Request $request): RedirectResponse
@@ -48,7 +63,7 @@ class AnnouncementController extends Controller
             'period_id' => $validated['period_id'] ?? null,
             'title' => $validated['title'],
             'slug' => $this->uniqueSlug($validated['title']),
-            'category' => $validated['category'],
+            'category' => trim($validated['category']),
             'published_at' => $validated['published_at'] ?? now(),
             'excerpt' => $validated['excerpt'],
             'content' => $validated['content'],
@@ -70,8 +85,9 @@ class AnnouncementController extends Controller
     public function edit(Announcement $pengumuman): View
     {
         $periods = Period::query()->orderByDesc('is_active')->orderByDesc('name')->get();
+        $categorySuggestions = $this->categorySuggestions();
 
-        return view('admin.pengumuman.edit', compact('pengumuman', 'periods'));
+        return view('admin.pengumuman.edit', compact('pengumuman', 'periods', 'categorySuggestions'));
     }
 
     public function update(Request $request, Announcement $pengumuman): RedirectResponse
@@ -107,7 +123,7 @@ class AnnouncementController extends Controller
             'period_id' => $validated['period_id'] ?? null,
             'title' => $validated['title'],
             'slug' => $pengumuman->title !== $validated['title'] ? $this->uniqueSlug($validated['title'], $pengumuman->id) : $pengumuman->slug,
-            'category' => $validated['category'],
+            'category' => trim($validated['category']),
             'published_at' => $validated['published_at'] ?? $pengumuman->published_at ?? now(),
             'excerpt' => $validated['excerpt'],
             'content' => $validated['content'],
@@ -150,5 +166,19 @@ class AnnouncementController extends Controller
         }
 
         return $slug;
+    }
+
+    /** @return list<string> */
+    private function categorySuggestions(): array
+    {
+        $existing = Announcement::query()
+            ->whereNotNull('category')
+            ->distinct()
+            ->pluck('category')
+            ->map(fn ($value): string => trim((string) $value))
+            ->filter()
+            ->all();
+
+        return array_values(array_unique(array_merge(self::DEFAULT_CATEGORIES, $existing)));
     }
 }

@@ -112,6 +112,58 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    const adminMenuBtn = document.querySelector('[data-admin-menu-toggle]');
+    const adminMenuPanel = document.querySelector('[data-admin-menu-panel]');
+    if (adminMenuBtn && adminMenuPanel) {
+        const desktopMq = window.matchMedia('(min-width: 1024px)');
+        const isAdminOpen = () => !adminMenuPanel.classList.contains('hidden') && !desktopMq.matches;
+
+        const closeAdminMenu = (restoreFocus = true) => {
+            if (desktopMq.matches) return;
+            adminMenuPanel.classList.add('hidden');
+            adminMenuBtn.setAttribute('aria-expanded', 'false');
+            if (restoreFocus && adminMenuBtn instanceof HTMLElement) {
+                adminMenuBtn.focus();
+            }
+        };
+
+        const openAdminMenu = () => {
+            if (desktopMq.matches) return;
+            adminMenuPanel.classList.remove('hidden');
+            adminMenuBtn.setAttribute('aria-expanded', 'true');
+            const firstLink = adminMenuPanel.querySelector('a[href], button:not([disabled])');
+            if (firstLink instanceof HTMLElement) {
+                firstLink.focus();
+            }
+        };
+
+        adminMenuBtn.addEventListener('click', () => {
+            if (isAdminOpen()) {
+                closeAdminMenu(true);
+            } else {
+                openAdminMenu();
+            }
+        });
+
+        adminMenuPanel.querySelectorAll('a[href]').forEach((link) => {
+            link.addEventListener('click', () => closeAdminMenu(false));
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && isAdminOpen()) {
+                event.preventDefault();
+                closeAdminMenu(true);
+            }
+        });
+
+        desktopMq.addEventListener?.('change', (event) => {
+            if (event.matches) {
+                adminMenuPanel.classList.add('hidden');
+                adminMenuBtn.setAttribute('aria-expanded', 'false');
+            }
+        });
+    }
+
     // WCAG 2.2.2 requires a pause/resume control for continuous ticker motion (>5s).
     document.querySelectorAll('[data-ticker]').forEach((ticker) => {
         const toggle = ticker.querySelector('[data-ticker-toggle]');

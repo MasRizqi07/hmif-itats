@@ -118,9 +118,9 @@ class HomeController extends Controller
             ->published()
             ->whereDate('event_date', '>=', today())
             ->where(function ($query): void {
-                $query->where('category', 'Rekrutmen')
-                    ->orWhere('title', 'like', '%Open Recruitment%')
-                    ->orWhere('title', 'like', '%Rekrutmen%');
+                $query->whereRaw('LOWER(TRIM(category)) = ?', ['rekrutmen'])
+                    ->orWhereRaw('LOWER(title) LIKE ?', ['%open recruitment%'])
+                    ->orWhereRaw('LOWER(title) LIKE ?', ['%rekrutmen%']);
             })
             ->orderBy('event_date')
             ->orderBy('id')

@@ -7,7 +7,7 @@
 @section('content')
     <div class="grid lg:grid-cols-12 gap-6">
         <div class="lg:col-span-5">
-            <form method="POST" action="{{ route('admin.pengumuman.store') }}" enctype="multipart/form-data" class="rounded-2xl border border-line bg-white p-6 space-y-4">
+            <form method="POST" action="{{ route('admin.pengumuman.store') }}" enctype="multipart/form-data" class="rounded-2xl border border-line bg-surface p-6 space-y-4">
                 @csrf
                 <h2 class="font-display text-lg font-bold">Terbitkan Pengumuman</h2>
                 <div>
@@ -17,7 +17,12 @@
                 <div class="grid sm:grid-cols-2 gap-3">
                     <div>
                         <label for="announcement-category" class="block text-xs font-semibold mb-1">Kategori</label>
-                        <input id="announcement-category" type="text" name="category" value="{{ old('category') }}" placeholder="Rekrutmen / Tata Kelola" required class="w-full rounded-lg border border-line px-3 py-2 text-sm">
+                        <input id="announcement-category" type="text" name="category" list="announcement-categories" value="{{ old('category') }}" placeholder="Rekrutmen / Tata Kelola" required class="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-text">
+                        <datalist id="announcement-categories">
+                            @foreach($categorySuggestions as $suggestion)
+                                <option value="{{ $suggestion }}"></option>
+                            @endforeach
+                        </datalist>
                     </div>
                     <div>
                         <label for="announcement-period" class="block text-xs font-semibold mb-1">Periode</label>
@@ -61,19 +66,19 @@
                         <span>Publikasikan</span>
                     </label>
                 </div>
-                <button type="submit" class="w-full rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white">Simpan Pengumuman</button>
+                <button type="submit" class="w-full rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary">Simpan Pengumuman</button>
             </form>
         </div>
 
         <div class="lg:col-span-7 space-y-3">
             @foreach($announcements as $item)
-                <div class="rounded-2xl border border-line bg-white p-5 flex flex-wrap items-center justify-between gap-4">
+                <div class="rounded-2xl border border-line bg-surface p-5 flex flex-wrap items-center justify-between gap-4">
                     <div class="flex items-center gap-3.5 min-w-0">
                         @if($item->attachment_url)
                             <img src="{{ $item->attachment_url }}" alt="Flyer {{ $item->title }}" class="h-16 w-12 rounded-lg object-cover border border-line bg-bg-soft shrink-0">
                         @endif
                         <div class="min-w-0">
-                            <div class="font-mono text-xs text-brand-700 font-semibold">
+                            <div class="font-mono text-xs text-link font-semibold">
                                 {{ $item->category }} &middot; {{ optional($item->published_at)->translatedFormat('d M Y H:i') }}
                                 @if($item->is_pinned) &middot; PINNED @endif
                                 @if(! $item->is_published) &middot; DRAFT @endif

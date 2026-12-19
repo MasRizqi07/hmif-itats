@@ -7,7 +7,7 @@
 @section('content')
     <div class="grid lg:grid-cols-12 gap-6">
         <div class="lg:col-span-5">
-            <form method="POST" action="{{ route('admin.kegiatan.store') }}" enctype="multipart/form-data" class="rounded-2xl border border-line bg-white p-6 space-y-4">
+            <form method="POST" action="{{ route('admin.kegiatan.store') }}" enctype="multipart/form-data" class="rounded-2xl border border-line bg-surface p-6 space-y-4">
                 @csrf
                 <h2 class="font-display text-lg font-bold">Tambah Kegiatan</h2>
                 <div class="grid sm:grid-cols-2 gap-3">
@@ -35,8 +35,14 @@
                 </div>
                 <div class="grid sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold mb-1">Kategori</label>
-                        <input type="text" name="category" placeholder="Akademik / Kaderisasi / Sosial" required class="w-full rounded-lg border border-line px-3 py-2 text-sm">
+                        <label for="activity-category" class="block text-xs font-semibold mb-1">Kategori</label>
+                        <input id="activity-category" type="text" name="category" list="activity-categories" value="{{ old('category') }}" placeholder="Rekrutmen / Akademik / Kaderisasi" required class="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-text">
+                        <datalist id="activity-categories">
+                            @foreach($categorySuggestions as $suggestion)
+                                <option value="{{ $suggestion }}"></option>
+                            @endforeach
+                        </datalist>
+                        <p class="mt-1 text-xs text-text-muted">Kategori Rekrutmen (tidak peka huruf) otomatis menampilkan pita Gabung HMIF di beranda untuk kegiatan yang akan datang.</p>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold mb-1">Tanggal Kegiatan</label>
@@ -67,17 +73,17 @@
                     <input type="checkbox" name="is_published" value="1" checked class="rounded border-line">
                     <span>Publikasikan langsung</span>
                 </label>
-                <button type="submit" class="w-full rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white">Simpan Kegiatan</button>
+                <button type="submit" class="w-full rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary">Simpan Kegiatan</button>
             </form>
         </div>
 
         <div class="lg:col-span-7 space-y-3">
             @foreach($activities as $activity)
-                <div class="rounded-2xl border border-line bg-white p-4 flex flex-wrap items-center justify-between gap-4">
+                <div class="rounded-2xl border border-line bg-surface p-4 flex flex-wrap items-center justify-between gap-4">
                     <div class="flex items-center gap-3.5 min-w-0">
                         <img src="{{ $activity->cover_url }}" alt="{{ $activity->title }}" class="h-16 w-24 rounded-lg object-cover border border-line flex-shrink-0">
                         <div class="min-w-0">
-                            <div class="font-mono text-xs text-brand-700 font-semibold">
+                            <div class="font-mono text-xs text-link font-semibold">
                                 {{ $activity->category }} &middot; {{ $activity->event_date->translatedFormat('d M Y') }}
                                 @if(! $activity->is_published)
                                     <span class="text-text-muted">(DRAFT)</span>

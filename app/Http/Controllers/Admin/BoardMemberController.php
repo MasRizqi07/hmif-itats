@@ -72,12 +72,19 @@ class BoardMemberController extends Controller
             'position' => ['required', 'string', 'max:120'],
             'sort_order' => ['required', 'integer', 'min:0', 'max:999'],
             'photo' => ['nullable', 'image', 'max:2048'],
+            'remove_photo' => ['nullable', 'boolean'],
         ]);
 
         $photoPath = $member->photo_path;
+        $photoAction = 'unchanged';
         if ($request->hasFile('photo')) {
             $this->media->deleteIfManaged($member->photo_path);
             $photoPath = $this->media->storeImage($request->file('photo'), 'members', 600);
+            $photoAction = $member->photo_path ? 'replaced' : 'uploaded';
+        } elseif ($request->boolean('remove_photo') && $member->photo_path) {
+            $this->media->deleteIfManaged($member->photo_path);
+            $photoPath = null;
+            $photoAction = 'removed';
         }
 
         $member->update([
@@ -90,7 +97,12 @@ class BoardMemberController extends Controller
             'sort_order' => $validated['sort_order'],
         ]);
 
-        AuditLogger::record('member.updated', "Memperbarui pengurus {$member->name}", $member);
+        AuditLogger::record(
+            'member.updated',
+            "Memperbarui pengurus {$member->name}",
+            $member,
+            ['photo' => $photoAction]
+        );
 
         return redirect()->route('admin.members.index')->with('success', 'Data pengurus berhasil diperbarui.');
     }

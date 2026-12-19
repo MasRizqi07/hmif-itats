@@ -15,6 +15,18 @@ use Illuminate\View\View;
 
 class ActivityController extends Controller
 {
+    /** @var list<string> */
+    private const DEFAULT_CATEGORIES = [
+        'Rekrutmen',
+        'Akademik',
+        'Kaderisasi',
+        'Kompetisi',
+        'Sosial',
+        'Minat & Bakat',
+        'Kemahasiswaan',
+        'Kegiatan',
+    ];
+
     public function __construct(private readonly MediaService $media) {}
 
     public function index(): View
@@ -22,8 +34,9 @@ class ActivityController extends Controller
         $periods = Period::query()->orderByDesc('is_active')->orderByDesc('name')->get();
         $programs = WorkProgram::query()->with('division')->latest('id')->get();
         $activities = Activity::query()->with(['period', 'workProgram'])->latest('event_date')->get();
+        $categorySuggestions = $this->categorySuggestions();
 
-        return view('admin.kegiatan.index', compact('periods', 'programs', 'activities'));
+        return view('admin.kegiatan.index', compact('periods', 'programs', 'activities', 'categorySuggestions'));
     }
 
     public function store(Request $request): RedirectResponse
@@ -50,7 +63,7 @@ class ActivityController extends Controller
             'work_program_id' => $validated['work_program_id'] ?? null,
             'title' => $validated['title'],
             'slug' => $this->uniqueSlug($validated['title']),
-            'category' => $validated['category'],
+            'category' => trim($validated['category']),
             'event_date' => $validated['event_date'],
             'location' => $validated['location'] ?? null,
             'summary' => $validated['summary'],
@@ -69,8 +82,9 @@ class ActivityController extends Controller
     {
         $periods = Period::query()->orderByDesc('is_active')->orderByDesc('name')->get();
         $programs = WorkProgram::query()->with('division')->latest('id')->get();
+        $categorySuggestions = $this->categorySuggestions();
 
-        return view('admin.kegiatan.edit', compact('kegiatan', 'periods', 'programs'));
+        return view('admin.kegiatan.edit', compact('kegiatan', 'periods', 'programs', 'categorySuggestions'));
     }
 
     public function update(Request $request, Activity $kegiatan): RedirectResponse
@@ -86,12 +100,19 @@ class ActivityController extends Controller
             'content' => ['required', 'string', 'max:15000'],
             'registration_url' => ['nullable', 'url', 'max:255'],
             'cover' => ['nullable', 'image', 'max:3072'],
+            'remove_cover' => ['nullable', 'boolean'],
         ]);
 
         $coverPath = $kegiatan->cover_image;
+        $coverAction = 'unchanged';
         if ($request->hasFile('cover')) {
             $this->media->deleteIfManaged($kegiatan->cover_image);
             $coverPath = $this->media->storeImage($request->file('cover'), 'activities', 1400);
+            $coverAction = $kegiatan->cover_image ? 'replaced' : 'uploaded';
+        } elseif ($request->boolean('remove_cover') && $kegiatan->cover_image) {
+            $this->media->deleteIfManaged($kegiatan->cover_image);
+            $coverPath = null;
+            $coverAction = 'removed';
         }
 
         $kegiatan->update([
@@ -99,7 +120,7 @@ class ActivityController extends Controller
             'work_program_id' => $validated['work_program_id'] ?? null,
             'title' => $validated['title'],
             'slug' => $kegiatan->title !== $validated['title'] ? $this->uniqueSlug($validated['title'], $kegiatan->id) : $kegiatan->slug,
-            'category' => $validated['category'],
+            'category' => trim($validated['category']),
             'event_date' => $validated['event_date'],
             'location' => $validated['location'] ?? null,
             'summary' => $validated['summary'],
@@ -109,7 +130,12 @@ class ActivityController extends Controller
             'is_published' => $request->boolean('is_published'),
         ]);
 
-        AuditLogger::record('activity.updated', "Memperbarui kegiatan {$kegiatan->title}", $kegiatan);
+        AuditLogger::record(
+            'activity.updated',
+            "Memperbarui kegiatan {$kegiatan->title}",
+            $kegiatan,
+            ['cover' => $coverAction]
+        );
 
         return redirect()->route('admin.kegiatan.index')->with('success', 'Kegiatan berhasil diperbarui.');
     }
@@ -137,5 +163,19 @@ class ActivityController extends Controller
         }
 
         return $slug;
+    }
+
+    /** @return list<string> */
+    private function categorySuggestions(): array
+    {
+        $existing = Activity::query()
+            ->whereNotNull('category')
+            ->distinct()
+            ->pluck('category')
+            ->map(fn ($value): string => trim((string) $value))
+            ->filter()
+            ->all();
+
+        return array_values(array_unique(array_merge(self::DEFAULT_CATEGORIES, $existing)));
     }
 }

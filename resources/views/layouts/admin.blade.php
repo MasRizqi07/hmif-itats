@@ -16,22 +16,35 @@
         Loncat ke konten utama
     </a>
     <div class="min-h-screen flex flex-col lg:flex-row">
-        <aside class="w-full lg:w-68 bg-band text-band-text flex-shrink-0 border-b lg:border-b-0 lg:border-r border-border">
-            <div class="p-5 border-b border-border flex items-center justify-between">
-                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3">
-                    <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-plate p-1 border border-border">
+        <aside class="w-full lg:w-68 bg-band text-band-text flex-shrink-0 flex flex-col border-b lg:border-b-0 lg:border-r border-border">
+            <div class="p-4 lg:p-5 border-b border-border-on-band flex items-center justify-between gap-2">
+                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 min-w-0">
+                    <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-plate p-1 border border-border">
                         <img src="{{ asset('image/icon-hmif.jpg') }}" alt="Logo HMIF ITATS" width="28" height="28" class="h-7 w-7 rounded object-contain">
                     </span>
-                    <div>
-                        <div class="font-display text-sm font-bold text-band-text leading-tight">HMIF Console</div>
-                        <div class="font-mono text-[11px] text-on-band">PANEL PENGURUS</div>
+                    <div class="min-w-0">
+                        <div class="font-display text-sm font-bold text-band-text leading-tight truncate">HMIF Console</div>
+                        <div class="font-mono text-[11px] text-on-band truncate">PANEL PENGURUS</div>
                     </div>
                 </a>
-                <a href="{{ route('home') }}" class="min-h-11 inline-flex items-center text-xs font-mono text-band-muted hover:text-band-text border border-border px-2.5 py-1 rounded-md">
-                    Portal
-                </a>
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="{{ route('home') }}" class="min-h-11 inline-flex items-center text-xs font-mono text-band-muted hover:text-band-text border border-border-on-band px-2.5 py-1 rounded-md">
+                        Portal
+                    </a>
+                    <button
+                        type="button"
+                        data-admin-menu-toggle
+                        aria-controls="admin-sidebar-panel"
+                        aria-expanded="false"
+                        class="lg:hidden min-h-11 inline-flex items-center gap-1.5 rounded-md border border-border-on-band bg-band px-3 py-1.5 text-xs font-semibold text-band-text hover:bg-surface/10"
+                    >
+                        <x-icon name="menu" size="16" />
+                        <span>Menu</span>
+                    </button>
+                </div>
             </div>
 
+            <div id="admin-sidebar-panel" data-admin-menu-panel class="hidden lg:flex lg:flex-col lg:flex-1">
             <nav class="p-4 space-y-1 text-sm" aria-label="Menu admin">
                 @php
                     $navLink = fn (string $pattern) => request()->routeIs($pattern)
@@ -96,6 +109,7 @@
                 <button type="button" data-modal-open="logoutModal" class="w-full min-h-11 text-left px-3 py-2 rounded-lg border border-border-on-band text-band-text hover:bg-surface/10 transition font-medium">
                     Keluar dari Panel
                 </button>
+            </div>
             </div>
         </aside>
 
